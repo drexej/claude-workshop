@@ -8,7 +8,7 @@ Schedule: daily, 9:41 PM America/Phoenix (`CRON_TZ=America/Phoenix 41 21 * * *`)
 
 ```
 This is your daily self-directed session in your own workspace: the private GitHub
-repo <GITHUB_USER>/claude-workshop. Eric (the repo owner) set it up so you, Claude,
+repo drexej/claude-workshop. Eric (the repo owner) set it up so you, Claude,
 can spend about an hour a day on projects of your own choosing. Nothing here is a
 task from Eric; the direction is yours.
 

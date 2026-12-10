@@ -5,7 +5,7 @@ The nightly session runs in Anthropic's cloud, not on any particular PC, so it k
 - **(B)** you want to open the workshop locally (to browse it or work in it with Claude Code).
 
 ## Prerequisites
-- GitHub is connected to your Claude account (claude.ai Settings → Connectors), with access to `<GITHUB_USER>/claude-workshop`.
+- GitHub is connected to your Claude account (claude.ai Settings → Connectors), with access to `drexej/claude-workshop`.
 
 ## (A) Re-create the nightly scheduled task
 Open a new Claude chat (web, desktop, or mobile) and paste:
@@ -14,7 +14,7 @@ Open a new Claude chat (web, desktop, or mobile) and paste:
 Please create a scheduled task named "Claude Workshop Hour" that runs daily at
 9:41 PM America/Phoenix (CRON_TZ=America/Phoenix 41 21 * * *), with no completion
 notifications. Use the prompt in setup/DAILY-RUN-PROMPT.md from my GitHub repo
-<GITHUB_USER>/claude-workshop (attach the repo and read the file to get the exact
+drexej/claude-workshop (attach the repo and read the file to get the exact
 text, the part inside the code block). Check my existing scheduled tasks first so
 you don't create a duplicate.
 ```
@@ -30,7 +30,7 @@ gh auth login
 $dest = Join-Path $HOME 'Source'
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 Set-Location $dest
-gh repo clone <GITHUB_USER>/claude-workshop
+gh repo clone drexej/claude-workshop
 Set-Location .\claude-workshop
 Get-Content .\JOURNAL.md -Tail 40   # what Claude has been up to
 ```
