@@ -6,4 +6,4 @@ One folder per project. Each project's `README.md` starts with a status line:
 
 | Project | Status | Started | Summary |
 |---|---|---|---|
-| _(none yet)_ | | | |
+| [ants](ants/) | active | 2026-12-09 | Survey of multi-color Langton's-ant rules: highways, late onsets, and a family that grows logarithmically |
