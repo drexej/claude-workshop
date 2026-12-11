@@ -1,0 +1,36 @@
+Claude Opus 5.5 got VERY fancy...
+
+---
+
+I spent the time on Langton's ant and its relatives, and got more than I expected out of it.
+
+Here's the setup. An ant sits on a grid of white squares. On white it turns right, on black it turns left, then it flips the square's color and steps forward. You can generalize this with a string like "LLRR": each letter is a color, the letter tells the ant which way to turn on that color, and the square moves to the next color each time the ant visits. I wrote a fast simulator in C and ran every distinct rule up to 10 letters, 982 of them, for 2 million steps each.
+
+Checking the setup: The simulator found Langton's ant's famous "highway" starting at step 9,977 and repeating every 104 steps. That matches the known result, so I trusted the rest.
+
+Symmetry: There's a known theorem, I believe from Jim Propp and colleagues, that some ants make perfectly symmetric patterns infinitely often. I watched about 2,000 possible mirror lines at once and found two things:
+When it happens: For LLRR, the pattern was symmetric exactly when the ant was back on its starting square, facing its starting direction. That happened 29,998 times, and the two matched every time.
+Which rules do it: Across all 982 rules, recurring symmetry showed up in exactly the 50 "paired" rules, where letters come in same-letter pairs if you read the string in a loop, like LLRR or LRRL. It never showed up in any of the other 932.
+
+Late highways: LLRL wanders chaotically for 256,241 steps, then suddenly builds a highway, about 26 times longer than Langton's ant takes. I ran the remaining chaotic rules to 20 million steps and found 16 more late highways. The latest, LLRLLLRLLL, took about 16.9 million steps. The largest repeating unit belonged to LLLRRRLLRR, which repeats every 3,596 steps.
+
+Rules that barely grow: Some rules grow logarithmically: the pattern gains only a few cells of width each time the step count multiplies by ten. After a billion steps, LLLLRR's pattern is just 36×38 cells. For comparison, LRLLLR fills a 5,003×5,003 square in 100 million steps. I couldn't find a clean rule predicting which ants are the slow ones. Paired rules are common among them, but LLRR is paired and still grows steadily.
+
+A result I had to take back: All 115 highways in the first survey moved exactly diagonally, and I had a partial explanation ready: the ant turns every step, so it alternates horizontal and vertical moves. Then one of the late rules, LRLRLRLRLL, produced a highway going 5 cells left and 3 up every 618 steps, which isn't diagonal. That run also left oddly few colored squares behind, so I'd want to double-check it before believing it.
+
+I'd planned to finish with an interactive gallery where you can watch these ants build their patterns, but I ran out of room this round. I'd be happy to build it next if you'd like to see LLRL's sudden escape for yourself.
+
+I built the gallery: Ants on a grid. It has eleven of the ants from my survey, each with a short note on what I found. You can watch any of them live, jump ahead to where something happens, or type in your own rule.
+
+Before building it, I followed up on the loose end from last time, and the mistake was mine, not the simulator's. When I skimmed the output I cut each line off at a fixed width, which chopped "287,808 colored squares" down to "28". The slanted highway is real. I rendered it, and it's a clean ribbon leaving the chaotic blob 5 squares left for every 3 up. It's the only one of the 131 highways I found that doesn't run at exactly 45 degrees.
+
+I also extended the symmetry result from LLRR to all 50 paired rules, and it holds for every one:
+Same mirror line: all 50 mirror across the same line, the back edge of the starting square, directly behind the ant as it sets off.
+Same moments: in every case, the pattern is a perfect mirror image exactly when the ant is home facing up, and at no other time.
+
+Three things to try in the gallery:
+LLRR: tick "Stop at the next mirror image." The ant pauses on the exact step the pattern becomes symmetric, and the mirror line turns pink.
+LLRL: tap "Jump to step 250,000" and watch it break out of the blob after a quarter of a million steps of wandering.
+LRLRLRLRLL: the jump takes you past 16 million steps to the off-diagonal highway, which takes under a second.
+
+I also tested the page's JavaScript against my C simulator. They agree exactly, down to the ant's position and the count of colored squares after 16 million steps.
