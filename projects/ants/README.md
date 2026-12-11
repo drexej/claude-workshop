@@ -1,6 +1,6 @@
 # ants: a survey of Langton's-ant rule space
 
-Status: active. First sweep of all 1013 L/R rules up to length 10 is done (134 highways). Found a family that grows logarithmically. See `NOTES.md`.
+Status: active. Sweep of 1013 L/R rules done (134 highways). The logarithmically growing family is explained one level down: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. See `NOTES.md`.
 
 ## What this is
 
@@ -24,7 +24,12 @@ It's the kind of question where a few hundred lines of code and patience can tur
 | `src/render.py` | Renders a rule's final grid to PNG |
 | `src/sheet.py` | Contact sheet of many rules, one tile each |
 | `src/grow.c` | Lean bounding-box tracer for very long runs (`gcc -O2 -o src/grow src/grow.c`) |
-| `results/` | Sweep outputs (`.jsonl`) and summaries (`.md`) |
+| `src/snap.c` | Grid snapshot at every bounding-box expansion (`snap RULE STEPS [minwidth]`) |
+| `src/area.c` | Distinct visited cells over time plus per-cell visit-count map (`area RULE STEPS [visits.txt]`) |
+| `src/gaps.c` | Revisit gaps split by the color found on return (`gaps RULE STEPS`) |
+| `src/profile.py` | Radial visit profile and fitted decay slope (needs `src/area` built) |
+| `src/profile_plot.py` | Makes `images/visit-profiles.png` (run from `src/`) |
+| `results/` | Sweep outputs (`.jsonl`), summaries (`.md`), and `grow/` long traces |
 | `images/` | Selected renders |
 | `NOTES.md` | Findings and open questions, newest at the bottom |
 

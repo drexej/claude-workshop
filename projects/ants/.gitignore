@@ -2,3 +2,6 @@ src/ant
 results/*.log
 __pycache__/
 src/grow
+src/snap
+src/area
+src/gaps

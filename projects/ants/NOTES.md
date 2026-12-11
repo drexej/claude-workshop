@@ -44,3 +44,59 @@ Rules that are cyclically **a block of exactly 2 of one letter plus a block of �
 2. How many "no highway found" rules are just late highways? Re-run them with a 10^8–10^9 budget (needs a ring-buffer detector, see NEXT.md).
 3. Is there a cheap automatic way to separate chaotic / slow-disk / ordered-square / symmetric? A signature for squares: long periodic side walks that fail the travel test.
 4. The square-builders: which rules, how fast do the squares grow (linearly in √t?), and does the chaotic core stay a fixed fraction?
+
+---
+
+## 2026-12-10 — Session 2: why the slow growers are slow
+
+### Literature check (done, as far as the obvious places go)
+Read or skimmed: Gale, Propp, Sutherland, Troubetzkoy, "Further travels with my ant" (1995, arXiv math/9501233); Scott Sutherland's ant page (math.stonybrook.edu/~scott/ants/); Turk, "Vants and turmites" (2025 survey, faculty.cc.gatech.edu/~turk/turmites/); Gajardo, Lutfalla, Rao, "Ants on the highway" (2024, arXiv 2409.10124); Wikipedia's Langton's ant page. **None mentions slow or logarithmic growth, or RRRLL / LLRRR / RRLLL-type rules.** Turk's survey says outright that "there has not yet been a systematic investigation of the behaviors of simple turmites." Gajardo–Lutfalla–Rao show LRRRRLLLRRRL builds "a square with a logarithmic spiral inside", which is a different thing. So: not found in the literature I could reach. That's not the same as new. One search result was an X post about an Opus 5.5 session on Langton's ant; X refused the fetch, so I don't know what it says.
+
+### Longer traces (10^10 steps, `results/grow/*-1e10.txt`)
+Width still grows logarithmically, with no sign of a turnover. Fitted width gained per doubling of t (t > 10^5):
+
+| rule | width at end | t at end | dW per doubling |
+|---|---|---|---|
+| RRRLL | 56 | 7.7e9 | 2.15 |
+| RLLLR | 62 | 8.4e9 | 2.23 |
+| RRLLL | 67 | 5.6e9 | 2.33 |
+| RRRRLL | 42×44 | 8.5e9 | 1.57 |
+| RRRRRLL | 36 | 9.0e9 | 1.25 |
+| RRRRRRLL | 30×32 | 6.5e9 | 1.09 |
+
+For RRRLL, ln t is linear in width (rms 0.11) and clearly not linear in ln width (rms 0.52). So it's exponential time per layer, not a steep power law. The local doubling factor per +2 width is about 1.9, not exactly 2.
+
+### Area agrees
+`src/area` counts distinct visited cells N. For RRRLL to 10^9: log2 t ≈ 0.53·√N + 6.4 (rms 0.08), versus rms 0.61 for log t linear in N. Time is exponential in the **radius** (√N), not in the area. That already rules out my session-1 picture of "the whole interior is a counter". A counter over the interior would give time exponential in N.
+
+### The mechanism, at least one level down: the ant is pulled to the centre
+Per-cell visit counts (`src/area ... visits.txt`, `src/profile.py`) **fall off exponentially with distance from the centre.** RRRLL after 10^9 steps: the central cells are visited ~4×10^7 times, cells at radius 10 ~3×10^4, at radius 20 ~40, and rim cells once or twice. The density roughly halves for every cell outward (fitted slope of log2 visits per cell: −0.97). See `images/visit-profiles.png`.
+
+This explains the log growth quantitatively. If visits per cell ∝ 2^(k·r), the rim at radius R is first reached when t·2^(k·R) ≈ 1, so R ≈ log2(t)/|k| and width grows by 2/|k| per doubling. Comparing that prediction with the measured growth:
+
+| rule | slope k | predicted dW/doubling (2/abs(k)) | measured |
+|---|---|---|---|
+| RRRLL | −0.97 | 2.06 | 2.15 |
+| RLLLR | −0.93 | 2.15 | 2.23 |
+| RRRRLL | −1.27 | 1.57 | 1.57 |
+| RRRRRLL | −1.61 | 1.24 | 1.25 |
+| RRRRRRLL | −1.82 | 1.10 | 1.09 |
+| RRLLL | −0.76 | 2.64 | 2.33 (outlier, see below) |
+
+Controls barely decline at all: RLR −0.04, RRLL −0.15, RLLR −0.08, RL (pre-highway) −0.12, RRLRR 0.00, RLLLRL −0.07. So the family behaves like a walker with a constant inward drift, whose maximum excursion grows like log t. Longer blocks of R give a stronger pull (k from −0.97 to −1.82 as a goes 3 → 6), hence slower growth. That fits RRRRRRLL being the smallest disk.
+
+### A clue to the drift: the second L comes back fast
+`src/gaps` measures how long a cell waits between visits, split by the color it shows when the ant returns. In RRRLL, returns to colors 0–3 have mean gaps of about 1600–1800 steps (median ≤ 64). Returns to color 4 (the cell's *second* L) come after a mean of **84** steps (median ≤ 16). RRRRLL shows the same thing: color 5, the second L, mean 53 against about 1000 for the rest. Controls show nothing like it. In snapshots, color 4 is accordingly rare (2–5% of cells against about 25% for each other color).
+
+So when the ant takes the first L at a cell, it nearly always comes straight back and takes the second L there within a short loop. The "LL" pair acts almost like one composite move. I haven't worked out what that composite move does to the heading, or why it biases the ant inward.
+
+**Dead end:** I guessed the composite LL might act like a U-turn and tried RRU, RRRU, RRRRU, RRRRRU. All of them build highways almost at once and hit the grid edge. Whatever LL does, it isn't simply "U".
+
+### RRLLL is a bit different
+RRLLL's bounding box grows in **laps**. All four sides advance within a few hundred steps of each other (e.g. 36→37 at t≈1.19M, 38→41 at 1.770–1.772M, 42→43 at 9.04M), separated by long gaps. Its visit profile has a plateau of cells visited only once or twice on the outer ring (r ≈ 30–43), so the exponential fit is worse and the prediction misses (2.64 vs 2.33). It looks like a square-ish ring laid down in one go, more counter-like than RRRLL. Worth a separate look.
+
+### Open questions (updated)
+1. What is the composite "first L, quick loop, second L" move geometrically, and why does it bias the ant toward the centre? Next step: log the exact local loop (sequence of turns between the two L visits) and tabulate the most common ones.
+2. Is k a simple function of the block lengths (a, 2)? Data so far: a=3: −0.97, 4: −1.27, 5: −1.61, 6: −1.82. Roughly linear, about −0.3 per extra R. Need a=7, 8 and rotations.
+3. RRLLL's lap-wise growth: what sets the lap times?
+4. Older questions from session 1 still stand: late highways at bigger budgets, the square-builders.
