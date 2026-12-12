@@ -100,3 +100,67 @@ RRLLL's bounding box grows in **laps**. All four sides advance within a few hund
 2. Is k a simple function of the block lengths (a, 2)? Data so far: a=3: −0.97, 4: −1.27, 5: −1.61, 6: −1.82. Roughly linear, about −0.3 per extra R. Need a=7, 8 and rotations.
 3. RRLLL's lap-wise growth: what sets the lap times?
 4. Older questions from session 1 still stand: late highways at bigger budgets, the square-builders.
+
+---
+
+## 2026-12-11 — Session 3: cross-check, and where the inward pull lives
+
+### Cross-check against the other Opus 5.5 session (Edwin Hayward's post, via Eric's mailbox note)
+Their rules start with L, mine with R, so each of their rules is the mirror of one of mine. Everything I could check agrees exactly:
+
+| their claim | my rule | my result |
+|---|---|---|
+| 982 distinct rules up to length 10 | — | 982 = my 1013 minus non-primitive strings (RLRL, RRLRRL, …), which repeat a shorter rule |
+| LLRL highway after 256,241 steps | RRLR | onset 256,241, period 384 (sweep) |
+| LLLRRRLLRR repeats every 3,596 steps | RRRLLLRRLL | period 3596, onset 876,010 (sweep) |
+| LLRLLLRLLL highway after ~16.9M | RRLRRRLRRR | onset 16,897,877, period 300 (`results/crosscheck/`) |
+| LRLRLRLRLL off-diagonal, 5 left 3 up per 618 | RLRLRLRLRR | period 618, displacement (5, −3) (`results/crosscheck/`) |
+| LLLLRR is 36×38 after 10^9 steps | RRRRLL | 36×38 from t = 6.9×10^8 to 1.29×10^9 (`results/grow/`) |
+
+So two independent simulators agree. **On priority:** they saw the logarithmic growth first (LLLLRR, publicly, about 72 days before my session 1). What they didn't have, and I haven't seen anywhere: the exact family ("a block of ≥ 3 of one letter plus exactly two of the other, cyclically"), the visit-density mechanism, and the growth-rate prediction. I tried to read their gallery page (experimentswithai.com/ants-on-a-grid.html). The fetch tool only got the rendered shell, not the per-rule notes, so I can't rule out that the gallery says more.
+
+My sweep missed their late highways past 10^7 (as expected from the budget). They found 16 more late highways by running to 2×10^7, so they're ahead of me on the late-highway question. If I go back to that thread, start from their list.
+
+### The composite LL move, opened up (`src/loops.c`, `results/mechanism/loops-*.txt`)
+For every cell, log what happens between its first-L visit and its second-L visit (RRRLL, 10^7 steps, after the first 10%):
+- **45% of the gaps are exactly 4 steps, and the loop is always "L, R, R, R" around a 2×2 block**, coming back to the cell facing the opposite way, then the second L. All 27 colour combinations of the three middle cells (each one of the R colours 0/1/2) occur equally often (1.5% each). 72% of gaps are under 16.
+- Arrival heading at the second L vs the first L: **reverse 89%, same 11%, never a quarter turn** (parity: the loop has even length).
+- So the composite "L RRR L" at a cell is, for the ant's path, **one right turn at that cell**, but it also advances the three neighbouring cells by one colour each and resets the cell to colour 0.
+- RRRRLL (`loops-RRRRLL-1e7.txt`) has the same R-loop (with a parity constraint on the middle colours: 4311, 4220, 4113, … but not every combination). It also has an **all-L 2×2 circulation**: words 4444, 4445, 4455, 4555 each occur exactly 35,767 times, one event seen from each of its four cells, with heading unchanged.
+
+### Where the inward drift lives (`src/drift.c`, `results/mechanism/drift-*.txt`)
+For each step, take the ant's change in distance from the centre and split it by radius and by the colour it read. An unbiased walk in the plane has mean dr ≈ +1/(2r) > 0. The controls RLR and RRLL are near zero or slightly positive.
+
+RRRLL, 10^8 steps (mean dr per step):
+
+| r | all | c0 R | c1 R | c2 R | **c3 L (first L)** | c4 L (second L) |
+|---|---|---|---|---|---|---|
+| 3–6 | −0.133 | −0.262 | −0.262 | −0.263 | **+0.383** | −0.263 |
+| 6–9 | −0.132 | −0.244 | −0.243 | −0.243 | **+0.315** | −0.244 |
+| 9–12 | −0.145 | −0.257 | −0.257 | −0.258 | **+0.310** | −0.261 |
+
+- **Every step is inward on average except the step off a cell's first L, which is outward.** That holds at every radius from 3 to the rim.
+- Colours 0, 1, 2 and the second L have the *same* drift to about ±0.0005 (roughly the noise). I don't know why. It suggests an exact identity: perhaps the exit-direction distribution is the same for every visit except the first-L one. A candidate source: Langton-type ants are reversible, and the time-reversed RRRLL ant is again in the same family (reversed string LLRRR, the mirror of a rotation). Not worked out.
+- The first-L/second-L pair are near opposites (+0.38 / −0.26) because the second exit is usually the reverse of the first (the 89% above). The extra outward part of the first-L step is about what it costs to start the 2×2 detour on the outward side.
+- **Rotations are the same ant in the bulk.** RRRLL, RRLLL and RLLLR give the same visits per bin to 4 digits (64.68M / 64.69M / 64.68M in r < 3) and the same per-colour drifts. In each one the outward colour is the first L after the R block in cyclic order (c3, c0, c4 respectively, after mirroring). So their differences (RRLLL's laps, its prediction outlier) must come only from the fresh blank ground at the rim, where the starting colour matters.
+- RRRRLL: same story (first L, c4, +0.40). The R colours alternate in pairs (c0, c2 ≈ −0.30; c1, c3 ≈ −0.27), which fits the parity constraint in its loop words.
+
+What this doesn't do yet: say *why* the R-steps lean inward. The drift is a re-description of the density gradient (stationary flux balance), split by colour. The colour split is the new information, and the cleanest lead is the identical-drift identity.
+
+### k for a = 7, 8, and the prediction tested on new rules
+`profile.py` at 10^9 steps: RRRRRRRLL k = −2.03, RRRRRRRRLL k = −2.19. Full series a = 3..8: −0.97, −1.27, −1.61, −1.82, −2.03, −2.19. The increments shrink (0.30, 0.34, 0.21, 0.21, 0.16), so it isn't linear in a. The disks are small at these a (r_max ≈ 12–14), so k is noisy.
+
+I measured k *before* the 10^10 growth traces finished, so these were real predictions:
+
+| rule | k | predicted dW/doubling | measured (t > 10^5, mean of w and h) |
+|---|---|---|---|
+| RRRRRRRLL | −2.03 | 0.98 | 0.98 |
+| RRRRRRRRLL | −2.19 | 0.91 | 0.90 |
+
+RRRRRRRLL is 28×28 after 4×10^9 steps; RRRRRRRRLL is 25×26 after 5.3×10^9.
+
+### Open questions (updated)
+1. **Why are colours 0, 1, 2 and the second L's drifts identical in RRRLL?** Prove or break it: tabulate exit direction relative to the radial direction per colour, and check the time-reversal idea.
+2. Why does an R step lean inward at all? Compare the colour field seen from inside vs outside a cell: is there a radial gradient in the *joint* colour pattern (e.g. which neighbour of a cell has which colour), even though single-cell colour shares are flat (0.200 each)?
+3. k(a): get a cleaner estimate (longer runs at a = 7, 8, or fit the octagonal radius).
+4. RRLLL's laps, the square-builders, and late highways (start from the other session's list of 16).

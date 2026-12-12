@@ -1,0 +1,87 @@
+# rule RRRLL steps 10000000 centre offset (0.50, 0.50)
+# LL pairs counted (t > steps/10): 1799893; with gap > 32: 189605
+# gap histogram (gap in [2^b, 2^(b+1)))
+gap        4-7            817954  0.454
+gap        8-15           481560  0.268
+gap       16-31           277612  0.154
+gap       32-63           137644  0.076
+gap       64-127           53080  0.029
+gap      128-255           15233  0.008
+gap      256-511            7120  0.004
+gap      512-1023           4148  0.002
+gap     1024-2047           2421  0.001
+gap     2048-4095           1357  0.001
+gap     4096-8191            753  0.000
+gap     8192-16383           500  0.000
+gap    16384-32767           195  0.000
+gap    32768-65535           141  0.000
+gap    65536-131071          105  0.000
+gap   131072-262143           49  0.000
+gap   262144-524287           13  0.000
+gap   524288-1048575           8  0.000
+# arrival heading at 2nd L relative to arrival heading at 1st L
+same         201404  0.112
+right             0  0.000
+reverse     1598489  0.888
+left              0  0.000
+# exit-radius change (2nd-L exit minus 1st-L exit) by cell radius, and baseline per-step radial change
+r= 0  LLpairs    515086  mean dr -0.808   | all steps     2575425 mean dr +0.1944
+r= 1  LLpairs    344025  mean dr -0.358   | all steps     1720121 mean dr +0.0506
+r= 2  LLpairs    434429  mean dr -0.731   | all steps     2172140 mean dr -0.1148
+r= 3  LLpairs    188411  mean dr -0.802   | all steps      942042 mean dr -0.1717
+r= 4  LLpairs    126932  mean dr -0.431   | all steps      634654 mean dr -0.0711
+r= 5  LLpairs     76171  mean dr -0.627   | all steps      380915 mean dr -0.1415
+r= 6  LLpairs     52072  mean dr -0.643   | all steps      260830 mean dr -0.1534
+r= 7  LLpairs     28766  mean dr -0.456   | all steps      145531 mean dr -0.1013
+r= 8  LLpairs     12905  mean dr -0.509   | all steps       66253 mean dr -0.1156
+r= 9  LLpairs      8677  mean dr -0.658   | all steps       45079 mean dr -0.1516
+r=10  LLpairs      5037  mean dr -0.642   | all steps       26308 mean dr -0.1565
+r=11  LLpairs      2372  mean dr -0.344   | all steps       12525 mean dr -0.0855
+r=12  LLpairs      1771  mean dr -0.685   | all steps        9665 mean dr -0.1602
+r=13  LLpairs       724  mean dr -0.725   | all steps        3972 mean dr -0.1736
+r=14  LLpairs       487  mean dr -0.580   | all steps        2701 mean dr -0.1246
+r=15  LLpairs       202  mean dr -0.798   | all steps        1198 mean dr -0.1907
+r=16  LLpairs        60  mean dr -1.000   | all steps         495 mean dr -0.2890
+r=17  LLpairs         2  mean dr -0.870   | all steps         134 mean dr -0.3960
+# words not tabulated (table full): 0
+# 329299 distinct loop words (gap <= 32); top 40: count frac len word  [heading change dist]
+    27450 0.015  4 3202                              [s0 r0 u27450 l0]
+    27379 0.015  4 3011                              [s0 r0 u27379 l0]
+    27370 0.015  4 3222                              [s0 r0 u27370 l0]
+    27335 0.015  4 3220                              [s0 r0 u27335 l0]
+    27283 0.015  4 3211                              [s0 r0 u27283 l0]
+    27269 0.015  4 3100                              [s0 r0 u27269 l0]
+    27262 0.015  4 3110                              [s0 r0 u27262 l0]
+    27149 0.015  4 3112                              [s0 r0 u27149 l0]
+    27126 0.015  4 3120                              [s0 r0 u27126 l0]
+    27115 0.015  4 3121                              [s0 r0 u27115 l0]
+    27108 0.015  4 3002                              [s0 r0 u27108 l0]
+    27081 0.015  4 3212                              [s0 r0 u27081 l0]
+    27067 0.015  4 3221                              [s0 r0 u27067 l0]
+    27063 0.015  4 3122                              [s0 r0 u27063 l0]
+    27048 0.015  4 3200                              [s0 r0 u27048 l0]
+    27043 0.015  4 3012                              [s0 r0 u27043 l0]
+    27031 0.015  4 3022                              [s0 r0 u27031 l0]
+    27025 0.015  4 3000                              [s0 r0 u27025 l0]
+    26987 0.015  4 3111                              [s0 r0 u26987 l0]
+    26975 0.015  4 3021                              [s0 r0 u26975 l0]
+    26967 0.015  4 3010                              [s0 r0 u26967 l0]
+    26966 0.015  4 3001                              [s0 r0 u26966 l0]
+    26955 0.015  4 3210                              [s0 r0 u26955 l0]
+    26930 0.015  4 3101                              [s0 r0 u26930 l0]
+    26912 0.015  4 3102                              [s0 r0 u26912 l0]
+    26810 0.015  4 3020                              [s0 r0 u26810 l0]
+    26677 0.015  4 3201                              [s0 r0 u26677 l0]
+    20841 0.012  4 3334                              [s20841 r0 u0 l0]
+    20841 0.012  4 3333                              [s20841 r0 u0 l0]
+    20841 0.012  4 3344                              [s20841 r0 u0 l0]
+    20841 0.012  4 3444                              [s20841 r0 u0 l0]
+     1662 0.001 12 323333444401                      [s0 r0 u1662 l0]
+     1652 0.001 12 312333344440                      [s0 r0 u1652 l0]
+     1649 0.001 12 302333344440                      [s0 r0 u1649 l0]
+     1640 0.001 12 323333444402                      [s0 r0 u1640 l0]
+     1640 0.001 12 322333344440                      [s0 r0 u1640 l0]
+     1603 0.001 12 323333444400                      [s0 r0 u1603 l0]
+      818 0.000  4 3343                              [s818 r0 u0 l0]
+      818 0.000  4 3434                              [s818 r0 u0 l0]
+      793 0.000  4 3433                              [s793 r0 u0 l0]
