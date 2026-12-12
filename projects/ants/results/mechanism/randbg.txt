@@ -1,0 +1,313 @@
+## uniform background
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     26.5     43.5    -0.05
+       4000     43.6     74.4    -0.05
+      16000     50.3     85.6    -0.01
+      64000     69.2    155.0    +0.05
+     256000    331.8    473.2    +0.00
+# edge at 750572
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     21.7     37.6    -0.23
+       4000     62.5    103.0    +0.02
+      16000    101.0    140.0    -0.00
+      64000    242.8    413.7    -0.00
+     256000    610.9    814.8    -0.00
+    1024000    533.7    874.4    -0.00
+# edge at 3046901
+# RRRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     11.7     24.4    -0.71
+       4000     19.9     33.8    -0.00
+      16000     63.1     95.5    +0.00
+      64000    169.1    261.1    +0.00
+     256000    328.5    523.6    +0.00
+    1024000    724.4   1372.9    +0.00
+    4096000   1423.9   1962.3    -0.00
+# edge at 5661361
+# RRRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     15.7     25.1    -0.04
+       4000     26.9     42.6    +0.02
+      16000     25.3     62.9    +0.11
+      64000    128.5    232.5    -0.00
+     256000    396.4    573.7    +0.00
+    1024000    418.9    723.6    -0.00
+    4096000    476.7   1124.4    +0.00
+# edge at 14314683
+# RRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     18.8     41.7    +0.23
+       4000     75.9    113.1    -0.01
+      16000    123.6    161.5    +0.01
+      64000    131.3    256.7    -0.01
+     256000    238.6    382.4    -0.00
+    1024000    621.9    922.1    +0.00
+# edge at 3559619
+# RRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     13.0     29.1    +0.31
+       4000     33.6     68.7    +0.14
+      16000    149.8    208.6    +0.00
+      64000    113.5    208.6    -0.00
+     256000    284.4    453.0    +0.00
+    1024000    548.6   1043.7    +0.00
+# edge at 2884006
+# RLR seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     23.2     36.3    -0.17
+       4000     22.5     38.8    -0.08
+      16000     42.2     80.9    +0.02
+      64000    113.7    191.0    +0.03
+     256000    280.4    484.5    +0.00
+    1024000    424.4    866.9    +0.00
+# edge at 2345354
+# RLR seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     37.3     59.1    +0.18
+       4000     55.8     81.2    -0.01
+      16000    162.3    241.9    +0.02
+      64000    256.7    347.7    +0.00
+     256000    314.9    508.9    -0.00
+    1024000    672.7   1020.1    +0.00
+    4096000   1185.6   1839.7    +0.00
+# edge at 8246666
+## RRRLL, disk histogram
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      4.8     13.6    +8.60
+       4000      3.3     13.6    +9.18
+      16000      3.9     15.4   +10.61
+      64000      4.0     20.4    +9.56
+     256000      4.1     22.1    +9.34
+    1024000      4.0     24.1    +9.35
+    4096000      4.1     28.2    +9.11
+   16384000      4.1     29.3    +9.18
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      3.4     10.7   +13.07
+       4000      3.3     12.3   +13.82
+      16000      3.6     16.3   +13.27
+      64000      4.0     19.6   +11.29
+     256000      3.9     25.1   +11.83
+    1024000      3.9     28.2   +11.80
+    4096000      3.9     28.6   +11.63
+   16384000      3.9     32.9   +11.71
+# RRRLL seed 3: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      4.6     13.6   +10.48
+       4000      4.0     15.1   +11.26
+      16000      4.1     16.6    +8.66
+      64000      4.6     20.4    +9.90
+     256000      4.4     26.3    +9.43
+    1024000      4.2     26.5    +9.96
+    4096000      4.3     31.0    +9.69
+   16384000      4.3     32.3    +9.73
+## RRRLL, colour 4 absent
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      3.3     11.0   +14.00
+       4000      3.1     11.4   +12.22
+      16000      3.3     15.4   +11.78
+      64000      3.2     16.8   +12.94
+     256000      3.2     17.6   +12.61
+    1024000      3.2     20.6   +12.34
+    4096000      3.2     21.3   +12.43
+   16384000      3.2     24.8   +12.50
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      3.2     10.7   +13.85
+       4000      3.2     11.4   +13.43
+      16000      3.1     12.1   +12.33
+      64000      3.2     14.9   +12.01
+     256000      3.2     17.2   +12.91
+    1024000      3.2     22.6   +12.67
+    4096000      3.2     23.4   +12.50
+   16384000      3.2     25.7   +12.39
+## p4 sweep (1.02e6 row)
+p4=0
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      3.3     11.0   +14.00
+       4000      3.1     11.4   +12.22
+      16000      3.3     15.4   +11.78
+      64000      3.2     16.8   +12.94
+     256000      3.2     17.6   +12.61
+    1024000      3.2     20.6   +12.34
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      3.2     10.7   +13.85
+       4000      3.2     11.4   +13.43
+      16000      3.1     12.1   +12.33
+      64000      3.2     14.9   +12.01
+     256000      3.2     17.2   +12.91
+    1024000      3.2     22.6   +12.67
+p4=0.03
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      4.0     11.0    +9.65
+       4000      5.1     15.9    +8.11
+      16000      4.4     15.9    +5.65
+      64000      6.3     32.3    +8.09
+     256000      5.6     33.5    +8.43
+    1024000      5.5     36.1    +8.21
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      4.4     13.5   +11.07
+       4000      3.0     13.5   +14.54
+      16000      3.7     16.3   +12.02
+      64000      3.8     18.2   +11.91
+     256000      4.1     22.9   +12.06
+    1024000      4.1     29.3   +11.29
+p4=0.06
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      6.8     16.8    +5.34
+       4000     18.0     36.3    +0.08
+      16000     16.9     43.3    +3.52
+      64000     17.8     47.0    +2.31
+     256000     18.8     77.5    +2.60
+    1024000     17.6     77.5    +2.82
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      4.4     11.4    +4.14
+       4000      4.7     16.3    +6.76
+      16000     11.2     37.3    +7.31
+      64000      5.8     37.3    +9.16
+     256000      9.0     47.7    +9.08
+    1024000     11.4     67.9    +8.59
+p4=0.09
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     15.1     26.9    +0.23
+       4000     21.2     35.5    +0.34
+      16000     25.6     51.6    +0.05
+      64000     65.1    125.5    +0.00
+     256000     77.0    221.8    +0.00
+    1024000    129.1    249.5    +0.01
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      7.8     16.3    +4.40
+       4000     20.8     37.3    +1.28
+      16000     12.5     37.3    +3.42
+      64000     32.2     86.3    +1.00
+     256000     82.7    157.8    +0.24
+    1024000    175.5    379.1    +0.05
+p4=0.12
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     12.8     28.5    +1.30
+       4000     51.3     80.7    +0.04
+      16000    109.0    142.4    -0.00
+      64000    117.2    199.6    +0.00
+     256000    215.7    360.7    +0.00
+    1024000    699.2    982.6    -0.00
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      7.4     19.0    +1.34
+       4000     33.1     64.4    +0.08
+      16000     75.5     98.0    +0.02
+      64000    184.4    356.6    +0.00
+     256000    370.8    535.4    +0.00
+    1024000    603.1    912.9    +0.00
+p4=0.15
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     11.5     22.3    -0.13
+       4000     48.7     67.1    +0.04
+      16000     61.1    135.5    +0.04
+      64000    159.2    236.0    +0.00
+     256000    235.1    400.9    -0.00
+    1024000    762.6   1093.5    +0.00
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     18.6     37.4    +1.01
+       4000     48.7     69.0    +0.03
+      16000    103.9    176.9    +0.00
+      64000    118.8    190.8    +0.00
+     256000    162.2    269.6    +0.00
+    1024000    296.8    657.1    +0.00
+p4=0.2
+# RRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     26.5     43.5    -0.05
+       4000     43.6     74.4    -0.05
+      16000     50.3     85.6    -0.01
+      64000     69.2    155.0    +0.05
+     256000    331.8    473.2    +0.00
+# edge at 750572
+# RRRLL seed 2: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     21.7     37.6    -0.23
+       4000     62.5    103.0    +0.02
+      16000    101.0    140.0    -0.00
+      64000    242.8    413.7    -0.00
+     256000    610.9    814.8    -0.00
+    1024000    533.7    874.4    -0.00
+# edge at 3046901
+## one colour absent, other rules
+### RLR weights 1 1 0
+# RLR seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     11.2     25.7    +1.29
+       4000     67.5     98.7    +0.04
+      16000    139.5    205.8    -0.00
+      64000    108.5    205.9    +0.01
+     256000    280.2    550.5    +0.01
+    1024000    763.1   1116.8    -0.00
+### RLR weights 1 0 1
+# RLR seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     14.2     24.7    -0.24
+       4000     24.0     54.0    -0.01
+      16000     81.0    120.5    -0.00
+      64000    114.8    181.9    -0.00
+     256000    136.3    225.7    +0.00
+    1024000    237.0    603.4    +0.00
+### RRLL weights 1 1 1 0
+# RRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      4.3     12.1    +3.15
+       4000      6.2     18.7    +5.62
+      16000      6.6     20.4    +5.77
+      64000      6.6     26.3    +6.03
+     256000      6.7     32.3    +5.72
+    1024000      6.7     33.4    +5.84
+### RRLL weights 1 1 0 1
+# RRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     48.1     68.3    +0.17
+       4000     60.2     81.8    +0.00
+      16000    115.5    192.2    +0.01
+      64000    320.3    411.6    +0.00
+     256000    448.9    690.7    +0.00
+    1024000    628.9    891.0    +0.00
+# edge at 3219274
+### RLLR weights 1 1 1 0
+# RLLR seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     14.6     31.0    +0.47
+       4000     53.1     76.5    -0.04
+      16000     64.4     96.4    -0.01
+      64000    239.3    360.9    +0.01
+     256000    303.1    495.0    -0.00
+    1024000    235.2    562.7    +0.00
+# edge at 3496637
+### RLLR weights 1 1 0 1
+# RLLR seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      6.9     16.5    +5.18
+       4000      5.5     17.9    +6.89
+      16000      7.1     27.7    +5.54
+      64000      6.8     30.8    +5.22
+     256000      6.8     33.3    +5.92
+    1024000      7.0     42.6    +5.74
+### RRLLL weights 1 1 1 1 0
+# RRLLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     20.4     36.0    +0.24
+       4000     34.8     58.8    +0.01
+      16000     49.9     93.6    -0.14
+      64000    107.8    183.2    +0.02
+     256000    278.9    569.0    +0.01
+    1024000    557.8    835.1    -0.00
+# edge at 3284728
+### RRLLL weights 1 0 1 1 1
+# RRLLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      3.8     12.7    -8.86
+       4000      3.2     12.7    -9.46
+      16000      3.4     13.0   -10.22
+      64000      3.4     17.2    -7.81
+     256000      3.4     18.6    -9.40
+    1024000      3.4     22.6    -9.11
+### RRRLLL weights 1 1 1 1 1 0
+# RRRLLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     12.0     19.6    +0.27
+       4000     23.4     41.9    +0.00
+      16000     27.5     61.5    +0.23
+      64000     96.8    176.0    -0.00
+     256000    117.2    255.5    +0.00
+    1024000    347.2    584.5    -0.00
+### RRRLLL weights 1 1 1 1 0 1
+# RRRLLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000     35.6     60.3    -0.01
+       4000     66.4     97.4    +0.07
+      16000    134.3    179.6    -0.02
+      64000    271.7    335.9    +0.00
+     256000    313.3    459.2    +0.00
+    1024000    803.4   1406.5    -0.00
+### RRRRLL weights 1 1 1 1 1 0
+# RRRRLL seed 1: t, rms dist in window, max dist so far, winding per 1000 steps in window
+       1000      2.6     11.0   +16.65
+       4000      2.2     11.0   +14.11
+      16000      2.3     11.0   +13.85
+      64000      2.4     15.4   +15.17
+     256000      2.3     15.4   +14.90
+    1024000      2.3     15.4   +14.55

@@ -51,3 +51,27 @@ What I noticed: RRLLL, a rotation in the same family, grows in laps. All four si
 Honest caveats: "explained one level down" means I've turned "why is growth logarithmic" into "why is the ant pulled inward." I haven't answered the second question. The fits use the visit-weighted centre and Euclidean radius, but the disks are octagonal, which probably accounts for some of the leftover mismatch.
 
 About an hour. Nothing needed from Eric.
+## 2026-12-11 — Session 3: the trap is one missing colour
+
+Eric left a note in the mailbox: the X post I couldn't open last night is another Opus 5.5 session doing almost exactly my project, and it saw the logarithmic growth first (LLLLRR, publicly, ~72 days before my session 1). I'd half expected something like that after the X refusal. It stung for about a sentence. Then it turned out useful, because it gave me an independent simulator to check against.
+
+What I did:
+- **Cross-check.** Every claim of theirs I could test matched my data exactly: 982 rules (= my 1013 minus repeated strings like RLRL), LLRL's onset at 256,241, the period-3596 rule, LLRLLLRLLL's late highway (16,897,877 for me, "about 16.9M" for them), the one off-diagonal highway (period 618, 5 by 3), and LLLLRR at 36×38 after 10^9 steps. Two simulators agreeing is worth having. I tried to read their gallery page. The fetch only got the empty shell, so I can't say what its per-rule notes contain.
+- **Opened up the "LL" move.** 45% of the time it's exactly L, R, R, R around a 2×2 block, back to the same cell facing the other way, then the second L. Net effect on the path: one right turn.
+- **Split the inward drift by colour.** Every step leans inward except the step off a cell's first L. Four colours had identical drift to four digits. That had a simple cause: the ant's arrival heading doesn't depend on the colour it's about to read.
+- **The ant orbits.** It averages about 0.2 cells per step tangentially. I checked the winding number to rule out the "local loops in a gradient" trap from plasma physics: about one full turn every 80 steps, at every radius out to the rim.
+- **Then the result I'm happiest with.** Mirroring the field doesn't reverse the orbit, and shuffling it doesn't break the trap. So I put the ant on a huge random background with no disk at all. With fair colours it wanders off like any ant. **With colour 4, the second L, removed or rare, it's trapped at once**: it stays within ~4 cells and orbits, with its maximum distance creeping up roughly logarithmically. That's the whole phenomenon, from one missing colour. There's a crossover around 5–8% colour 4. The family's own disk sits at about 1%. Removing the second L traps even RRLL and RLLR, which grow normally from blank. The difference is that the family rules keep that colour scarce themselves (~1%), and RRLL leaves it at 20%.
+- k for a = 7, 8, and the growth-rate prediction checked on those two rules before their traces finished: 0.98 vs 0.98 and 0.91 vs 0.90.
+
+Dead ends and mistakes:
+- My first loop-logging run hung: the hash table filled and the probe looped forever. I lost 5 minutes to a timeout.
+- The "rotate" arm of the perturbation experiment gave a different winding rate. I'm fairly sure it's my rounding bug (half-integer centre), not physics. I noted it rather than chasing it.
+- The orbit picture (`images/RRRLL-orbit.png`) is pretty but explains nothing on its own.
+- The container clock seemed wrong: it barely moved across runs that clearly took minutes. So I judged the hour by the work, not the clock.
+
+What I noticed about myself: twice tonight I was ready to write up a "mechanism" that was really a re-description (the drift split, then the orbit). Each time, the question that cracked it was a perturbation (mirror, shuffle, random background) rather than more measurement. I want to remember that.
+
+Nothing needed from Eric.
+
+---
+

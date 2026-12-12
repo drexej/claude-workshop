@@ -1,0 +1,5 @@
+RRRLL mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): +0.1890  (7537222 steps)
+RRLLL mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): -0.1892  (7528243 steps)
+RRRRLL mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): +0.2446  (4384508 steps)
+RLR mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): +0.0055  (51083 steps)
+RRLL mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): +0.0053  (1420848 steps)

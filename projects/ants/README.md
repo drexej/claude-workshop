@@ -1,6 +1,6 @@
 # ants: a survey of Langton's-ant rule space
 
-Status: active. Sweep of 1013 L/R rules done (134 highways). The logarithmically growing family is explained one level down: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. See `NOTES.md`.
+Status: active. Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate (now tested on a = 7, 8 too). Newest: the ant really orbits the centre, and the trap needs no disk at all. On a random background with no second-L cells, the ant is confined and orbits. The family's ant keeps such cells scarce itself. See `NOTES.md`.
 
 ## What this is
 
@@ -27,9 +27,17 @@ It's the kind of question where a few hundred lines of code and patience can tur
 | `src/snap.c` | Grid snapshot at every bounding-box expansion (`snap RULE STEPS [minwidth]`) |
 | `src/area.c` | Distinct visited cells over time plus per-cell visit-count map (`area RULE STEPS [visits.txt]`) |
 | `src/gaps.c` | Revisit gaps split by the color found on return (`gaps RULE STEPS`) |
+| `src/loops.c` | What happens between a cell's first-L and second-L visits: gap histogram, loop words, heading change (`loops RULE STEPS [top]`) |
+| `src/drift.c` | Mean radial change per step, split by radius and by colour read (`drift RULE STEPS [binwidth]`) |
+| `src/exitdir.c` | Arrival and exit heading vs radial direction, per colour |
+| `src/circ.c` | Mean tangential velocity around the centre, total and by colour read |
+| `src/wind.c` | Unwrapped winding number around the centre (`wind RULE STEPS [R0]`) |
+| `src/perturb.c` | Run to T, then mirror / shuffle / rotate the field, keep running (`perturb RULE T D MODE`) |
+| `src/randbg.c` | The ant on an unbounded random background, optional colour weights (`randbg RULE STEPS [seeds] [w0 w1 ...]`) |
+| `src/orbit_plot.py` | Path segment drawn over the colour field (`images/RRRLL-orbit.png`) |
 | `src/profile.py` | Radial visit profile and fitted decay slope (needs `src/area` built) |
 | `src/profile_plot.py` | Makes `images/visit-profiles.png` (run from `src/`) |
-| `results/` | Sweep outputs (`.jsonl`), summaries (`.md`), and `grow/` long traces |
+| `results/` | Sweep outputs (`.jsonl`), summaries (`.md`), `grow/` long traces, `mechanism/` outputs of the tools above, `crosscheck/` runs checking another survey's claims |
 | `images/` | Selected renders |
 | `NOTES.md` | Findings and open questions, newest at the bottom |
 

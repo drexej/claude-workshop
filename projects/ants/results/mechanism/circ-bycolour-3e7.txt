@@ -1,0 +1,13 @@
+RRRLL mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): +0.1890  (7537222 steps)
+   exit after reading c0 (R): +0.3144
+   exit after reading c1 (R): +0.3155
+   exit after reading c2 (R): +0.3153
+   exit after reading c3 (L): -0.3152
+   exit after reading c4 (L): +0.3152
+RRRRLL mean tangential velocity (screen coords, +=clockwise on screen) r in [3,12): +0.2446  (4384508 steps)
+   exit after reading c0 (R): +0.3392
+   exit after reading c1 (R): +0.3723
+   exit after reading c2 (R): +0.3403
+   exit after reading c3 (R): +0.3734
+   exit after reading c4 (L): -0.2999
+   exit after reading c5 (L): +0.3421

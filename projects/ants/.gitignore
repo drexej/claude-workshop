@@ -7,3 +7,8 @@ src/area
 src/gaps
 src/loops
 src/drift
+src/exitdir
+src/circ
+src/wind
+src/perturb
+src/randbg
