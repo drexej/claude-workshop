@@ -1,0 +1,95 @@
+# twoant RRRLL 40000 3000000 300 0 MODE 12 on bg {0,3}: mode 1 = A ran 40000 steps first, mode 0 = control (no A)
+== mode 1
+seed 1: A end (202,314) |373|, B start (300,0): TRAP@20000(Astart 304, Aend 331, Bstart 4) free@60000 TRAP@180000(Astart 2, Aend 371, Bstart 299)
+seed 2: A end (-110,-26) |113|, B start (300,0): EDGE@721630
+seed 3: A end (160,-132) |207|, B start (300,0): TRAP@40000(Astart 298, Aend 194, Bstart 5) free@960000 TRAP@980000(Astart 299, Aend 193, Bstart 3)
+seed 4: A end (-2,-4) |4|, B start (300,0): EDGE@1223706
+seed 5: A end (-136,-304) |333|, B start (300,0): TRAP@80000(Astart 2, Aend 333, Bstart 302) free@100000 TRAP@140000(Astart 1, Aend 334, Bstart 299) free@520000 TRAP@540000(Astart 2, Aend 335, Bstart 300)
+seed 6: A end (22,104) |106|, B start (300,0): EDGE@1039332
+seed 7: A end (-204,92) |224|, B start (300,0): TRAP@580000(Astart 302, Aend 515, Bstart 6) free@620000 EDGE@1690365
+seed 8: A end (-98,-578) |586|, B start (300,0): TRAP@140000(Astart 1, Aend 586, Bstart 299) free@760000 TRAP@780000(Astart 4, Aend 585, Bstart 297) free@1500000 TRAP@1520000(Astart 2, Aend 588, Bstart 299)
+seed 9: A end (78,-306) |316|, B start (300,0): EDGE@546842
+seed 10: A end (-86,238) |253|, B start (300,0): TRAP@60000(Astart 300, Aend 454, Bstart 1) free@140000 TRAP@160000(Astart 301, Aend 453, Bstart 2)
+seed 11: A end (-210,302) |368|, B start (300,0): TRAP@180000(Astart 2, Aend 366, Bstart 300) free@220000 TRAP@240000(Astart 2, Aend 370, Bstart 299)
+seed 12: A end (-234,-488) |541|, B start (300,0): EDGE@1100718
+== mode 0
+seed 1: A end (0,0) |0|, B start (300,0): TRAP@20000(Astart 304, Aend 304, Bstart 4) free@60000 EDGE@866277
+seed 2: A end (0,0) |0|, B start (300,0): EDGE@721630
+seed 3: A end (0,0) |0|, B start (300,0): TRAP@40000(Astart 298, Aend 298, Bstart 5) free@960000 TRAP@980000(Astart 299, Aend 299, Bstart 3)
+seed 4: A end (0,0) |0|, B start (300,0): EDGE@1223706
+seed 5: A end (0,0) |0|, B start (300,0): TRAP@800000(Astart 301, Aend 301, Bstart 2) free@1240000 TRAP@1260000(Astart 302, Aend 302, Bstart 2) free@1300000 TRAP@1360000(Astart 300, Aend 300, Bstart 2)
+seed 6: A end (0,0) |0|, B start (300,0): EDGE@1094148
+seed 7: A end (0,0) |0|, B start (300,0): TRAP@580000(Astart 302, Aend 302, Bstart 6) free@620000 EDGE@1690365
+seed 8: A end (0,0) |0|, B start (300,0): EDGE@1136248
+seed 9: A end (0,0) |0|, B start (300,0): EDGE@546842
+seed 10: A end (0,0) |0|, B start (300,0): TRAP@60000(Astart 300, Aend 300, Bstart 1) free@140000 TRAP@160000(Astart 301, Aend 301, Bstart 2)
+seed 11: A end (0,0) |0|, B start (300,0): TRAP@600000(Astart 301, Aend 301, Bstart 3) free@800000 TRAP@820000(Astart 300, Aend 300, Bstart 2)
+seed 12: A end (0,0) |0|, B start (300,0): EDGE@1167750
+== T1=1, B at (60,0), 16 seeds, 1e6 steps
+seed 1: A end (1,0) |1|, B start (60,0): EDGE@678857
+seed 2: A end (1,0) |1|, B start (60,0): EDGE@697234
+seed 3: A end (1,0) |1|, B start (60,0): TRAP@260000(Astart 61, Aend 60, Bstart 1)
+seed 4: A end (1,0) |1|, B start (60,0): TRAP@40000(Astart 61, Aend 60, Bstart 1) free@320000
+seed 5: A end (-1,0) |1|, B start (60,0): TRAP@20000(Astart 58, Aend 59, Bstart 2) free@400000 TRAP@420000(Astart 62, Aend 63, Bstart 2)
+seed 6: A end (-1,0) |1|, B start (60,0): TRAP@20000(Astart 65, Aend 66, Bstart 5) free@860000
+seed 7: A end (-1,0) |1|, B start (60,0): TRAP@80000(Astart 61, Aend 62, Bstart 1) free@100000 TRAP@120000(Astart 62, Aend 63, Bstart 2) free@220000 TRAP@240000(Astart 62, Aend 63, Bstart 3) free@540000 TRAP@560000(Astart 60, Aend 61, Bstart 2)
+seed 8: A end (1,0) |1|, B start (60,0):
+seed 9: A end (1,0) |1|, B start (60,0): TRAP@0(Astart 67, Aend 66, Bstart 7) free@80000 TRAP@120000(Astart 61, Aend 60, Bstart 1)
+seed 10: A end (1,0) |1|, B start (60,0): TRAP@20000(Astart 62, Aend 61, Bstart 2) free@700000 TRAP@720000(Astart 62, Aend 61, Bstart 2)
+seed 11: A end (1,0) |1|, B start (60,0): TRAP@580000(Astart 61, Aend 60, Bstart 4) free@620000 TRAP@640000(Astart 60, Aend 59, Bstart 2)
+seed 12: A end (1,0) |1|, B start (60,0):
+seed 13: A end (1,0) |1|, B start (60,0):
+seed 14: A end (-1,0) |1|, B start (60,0): TRAP@40000(Astart 61, Aend 62, Bstart 1) free@240000 TRAP@260000(Astart 60, Aend 61, Bstart 2) free@360000 TRAP@380000(Astart 60, Aend 61, Bstart 1)
+seed 15: A end (1,0) |1|, B start (60,0):
+seed 16: A end (1,0) |1|, B start (60,0): EDGE@435385
+== T1=100, B at (60,0), 16 seeds, 1e6 steps
+seed 1: A end (0,-2) |2|, B start (60,0): EDGE@678857
+seed 2: A end (4,-10) |11|, B start (60,0): EDGE@697234
+seed 3: A end (8,-4) |9|, B start (60,0): TRAP@260000(Astart 61, Aend 53, Bstart 1)
+seed 4: A end (10,-14) |17|, B start (60,0): TRAP@40000(Astart 61, Aend 53, Bstart 1) free@320000
+seed 5: A end (0,10) |10|, B start (60,0): TRAP@20000(Astart 58, Aend 59, Bstart 2) free@400000 TRAP@420000(Astart 62, Aend 63, Bstart 2)
+seed 6: A end (-8,-8) |11|, B start (60,0): TRAP@20000(Astart 65, Aend 74, Bstart 5) free@860000
+seed 7: A end (4,0) |4|, B start (60,0): TRAP@80000(Astart 61, Aend 57, Bstart 1) free@100000 TRAP@120000(Astart 62, Aend 58, Bstart 2) free@220000 TRAP@240000(Astart 62, Aend 58, Bstart 3) free@540000 TRAP@560000(Astart 60, Aend 56, Bstart 2)
+seed 8: A end (8,-14) |16|, B start (60,0):
+seed 9: A end (0,-8) |8|, B start (60,0): TRAP@0(Astart 67, Aend 67, Bstart 7) free@80000 TRAP@180000(Astart 59, Aend 60, Bstart 1) free@380000 EDGE@954574
+seed 10: A end (10,-14) |17|, B start (60,0): TRAP@20000(Astart 62, Aend 54, Bstart 2) free@700000 TRAP@720000(Astart 62, Aend 54, Bstart 2)
+seed 11: A end (-8,-6) |10|, B start (60,0): TRAP@580000(Astart 61, Aend 69, Bstart 4) free@620000 TRAP@640000(Astart 60, Aend 68, Bstart 2)
+seed 12: A end (2,16) |16|, B start (60,0):
+seed 13: A end (2,8) |8|, B start (60,0):
+seed 14: A end (-8,-10) |13|, B start (60,0): TRAP@40000(Astart 61, Aend 69, Bstart 1) free@260000 TRAP@280000(Astart 61, Aend 69, Bstart 1) free@360000 TRAP@380000(Astart 60, Aend 69, Bstart 1)
+seed 15: A end (-4,-4) |6|, B start (60,0):
+seed 16: A end (6,4) |7|, B start (60,0): EDGE@435385
+== T1=1000, B at (60,0), 16 seeds, 1e6 steps
+seed 1: A end (2,28) |28|, B start (60,0): EDGE@678857
+seed 2: A end (34,-32) |47|, B start (60,0): EDGE@697234
+seed 3: A end (10,-14) |17|, B start (60,0): TRAP@260000(Astart 61, Aend 53, Bstart 1)
+seed 4: A end (6,4) |7|, B start (60,0): TRAP@40000(Astart 61, Aend 55, Bstart 1) free@320000
+seed 5: A end (-46,-2) |46|, B start (60,0): TRAP@20000(Astart 58, Aend 104, Bstart 2) free@400000 TRAP@420000(Astart 62, Aend 108, Bstart 2)
+seed 6: A end (2,20) |20|, B start (60,0): TRAP@20000(Astart 65, Aend 66, Bstart 5) free@860000
+seed 7: A end (18,24) |30|, B start (60,0): TRAP@80000(Astart 61, Aend 49, Bstart 1) free@100000 TRAP@120000(Astart 62, Aend 50, Bstart 2) free@220000 TRAP@240000(Astart 62, Aend 48, Bstart 3) free@560000 TRAP@580000(Astart 62, Aend 50, Bstart 2)
+seed 8: A end (0,-108) |108|, B start (60,0):
+seed 9: A end (-82,-36) |90|, B start (60,0): TRAP@0(Astart 67, Aend 153, Bstart 7) free@80000 EDGE@736334
+seed 10: A end (-30,-44) |53|, B start (60,0): TRAP@20000(Astart 62, Aend 102, Bstart 2) free@700000 TRAP@720000(Astart 62, Aend 102, Bstart 2)
+seed 11: A end (-38,-36) |52|, B start (60,0): TRAP@580000(Astart 61, Aend 105, Bstart 1) free@620000 TRAP@640000(Astart 53, Aend 1, Bstart 105)
+seed 12: A end (20,0) |20|, B start (60,0):
+seed 13: A end (-12,58) |59|, B start (60,0):
+seed 14: A end (-40,4) |40|, B start (60,0): TRAP@40000(Astart 1, Aend 39, Bstart 61) free@860000 TRAP@880000(Astart 2, Aend 41, Bstart 60)
+seed 15: A end (-12,14) |18|, B start (60,0): TRAP@140000(Astart 11, Aend 28, Bstart 60)
+seed 16: A end (2,-6) |6|, B start (60,0): EDGE@435385
+== T1=10000, B at (60,0), 16 seeds, 1e6 steps
+seed 1: A end (58,78) |97|, B start (60,0): EDGE@678857
+seed 2: A end (-122,-158) |200|, B start (60,0): EDGE@697234
+seed 3: A end (-106,-112) |154|, B start (60,0): TRAP@220000(Astart 1, Aend 154, Bstart 61) free@260000 TRAP@280000(Astart 2, Aend 155, Bstart 61)
+seed 4: A end (0,0) |0|, B start (60,0):
+seed 5: A end (-122,-226) |257|, B start (60,0): TRAP@20000(Astart 58, Aend 289, Bstart 2) free@400000 TRAP@420000(Astart 62, Aend 291, Bstart 2)
+seed 6: A end (0,2) |2|, B start (60,0): TRAP@20000(Astart 65, Aend 65, Bstart 5) free@860000
+seed 7: A end (66,92) |113|, B start (60,0): TRAP@20000(Astart 61, Aend 91, Bstart 1) free@140000 TRAP@160000(Astart 63, Aend 96, Bstart 5) free@600000 TRAP@620000(Astart 62, Aend 93, Bstart 2)
+seed 8: A end (-28,-230) |232|, B start (60,0):
+seed 9: A end (12,-42) |44|, B start (60,0): TRAP@20000(Astart 60, Aend 64, Bstart 0) free@80000 TRAP@100000(Astart 1, Aend 43, Bstart 61) free@180000 TRAP@200000(Astart 2, Aend 44, Bstart 58)
+seed 10: A end (-76,84) |113|, B start (60,0): TRAP@20000(Astart 62, Aend 161, Bstart 2) free@700000 TRAP@720000(Astart 62, Aend 161, Bstart 2)
+seed 11: A end (-212,-82) |227|, B start (60,0): TRAP@120000(Astart 61, Aend 285, Bstart 1) free@140000 TRAP@380000(Astart 227, Aend 0, Bstart 284)
+seed 12: A end (80,-212) |227|, B start (60,0):
+seed 13: A end (2,2) |3|, B start (60,0): TRAP@20000(Astart 61, Aend 59, Bstart 1)
+seed 14: A end (30,122) |126|, B start (60,0): TRAP@40000(Astart 1, Aend 125, Bstart 61) free@860000 TRAP@880000(Astart 2, Aend 127, Bstart 60)
+seed 15: A end (2,104) |104|, B start (60,0): TRAP@140000(Astart 11, Aend 115, Bstart 60)
+seed 16: A end (-128,62) |142|, B start (60,0): EDGE@436073

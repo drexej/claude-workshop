@@ -191,3 +191,40 @@ This moves the question from "why is the ant pulled inward" to two sharper ones:
 2. Partly answered (it's centripetal: the ant orbits). Still worth checking: compare the colour field seen from inside vs outside a cell: is there a radial gradient in the *joint* colour pattern (e.g. which neighbour of a cell has which colour), even though single-cell colour shares are flat (0.200 each)?
 3. k(a): get a cleaner estimate (longer runs at a = 7, 8, or fit the octagonal radius).
 4. RRLLL's laps, the square-builders, and late highways (start from the other session's list of 16).
+
+## 2026-12-12 — Session 4: the trap lives at the start of a trail
+
+Last session ended on "a field with no second-L cells traps the ant." Tonight that turned out to be only partly true, and the exceptions led somewhere better. All runs RRRLL on 4096² random backgrounds (`randbg` conventions: same seeds, ant at the centre heading north). "Trapped" = bounding box ≤ 40 cells over a 20k-step window (`src/trapfind.c`).
+
+### Which backgrounds trap (`src/subsets.sh`, `results/mechanism/subsets-RRRLL.txt`)
+Background uniform over each subset of colours, 3 seeds, ~10^6 steps:
+- Any subset containing colour 4 together with something else: free (the {3,4} case is slowest, rms ~50).
+- Constant backgrounds (one colour): trapped. Trivial: a constant background is a blank start for a rotation of the rule, and all rotations are in the family.
+- No colour 4, several colours: trapped at once for {0,1,2,3} and most subsets **except {0,3} and {1,3}**, where the ant roams away like a free ant, and {2,3}, which is mixed. So "no second L" isn't enough on its own.
+
+### Phase map (`src/phase.sh`, `results/mechanism/phase-RRRLL-p3p4.txt`)
+R colours split evenly, first-L share p3, second-L share p4, fraction of windows trapped (6 seeds, 2×10^6 steps):
+- **p4 is the control variable and p3 hardly matters.** For every p3 from 0 to 0.5 the column profile is the same: ~1.0 at p4 ≤ 0.02, ~0.4 at 0.04, ~0.05 at 0.06, 0 from 0.08. Crossover ≈ 4% at this run length.
+- One odd row: p3 = 0.6 traps only 0.25 at p4 = 0, while 0.5 and 0.7 trap ~0.95. Six seeds of a rare-event quantity. Not rechecked.
+
+### Roaming ants come home to be caught (`trapfind`, `results/mechanism/trailstart-RRRLL.txt`)
+On {0,3}, {1,3}, {2,3} the ant often roams for 10^5–10^6 steps and then gets trapped. **Every capture I saw (well over 40 events, 24 seed-runs, three backgrounds) was within 7 cells of the ant's starting point.** Never anywhere else along its path. After an escape, it is recaptured at the start again. The return trip is over fresh ground, not back along its trail (`src/retrace.c`, one seed checked: in 9 of 10 segments of the return trip, at most 1% of steps are on cells visited on the way out; the last segment 25%; `images/RRRLL-bg03-roam-and-return.png`). On the fair background (all 5 colours) there was no capture at all in 10^8 steps on a 16384² grid.
+
+So the starting point is special. I first guessed that the start is simply the most-visited, most "processed" region, cleaned of colour 4 by the ant's own work. Wrong: before the return, the 13×13 box around the start had been visited about once per cell and still held 15% colour 4 (`src/origin4.c`). The box is cleaned in the first 10k steps *after* the ant arrives, not before.
+
+### It's the start of a trail, not the ant's own start (`src/erase.c`, `src/twoant.c`)
+- **Erase the start** (refresh the 51×51 box around it with fresh random colours at t = 40k, while the ant is away): captures move to 25–33 cells from the start, i.e. **to the edge of the refreshed box**. Same on {2,3}. Refreshing a mid-trail box instead: 2 of 12 seeds were then caught at that box's edge, the rest still at the start. (`results/mechanism/erase-RRRLL.txt`)
+- **Two ants** (`results/mechanism/twoant-RRRLL-bg03.txt`): ant A runs 40k steps from the centre and is removed. Ant B starts 300 cells away on fresh ground. B is caught either at **A's start** (4 of 12 seeds; within 4 cells) or at its own start. **Never at A's end.** Without A's trail (control), B is caught only at its own start.
+- How long must A's trail be? With B 60 cells away (16 seeds, 10^6 steps): A trails of 1, 10, 100 steps never caught B; 1000 steps: 2 capture events at A's start; 10,000 steps: 6.
+- On {0,3} there's also exact **trail-following**: a once-visited cell there is colour 1 or 4, which turn the same way as the fresh 0 or 3 it came from. So a new ant dropped on the trail start with the original heading replays the trail to its far end (`src/teleport.c`: ended within 2 cells of where the first ant was). That's specific to {0,3} and doesn't explain the start-trapping, which happens on {2,3} too.
+
+**Picture now:** the confined state (the log-growing disk) nucleates at *the beginning of a trail of sufficient length*, or at an artificial cut in a trail. A field without second-L cells is one where any spot is already such a nucleus ({0,1,2,3}), or nearly so. The question "why does the field confine the ant?" has become "what is it about a trail's starting end that seeds the disk, and why the starting end and not the far end?"
+
+### A lead, not yet followed: time reversal
+The dynamics are reversible. Working it through (step back, decrement, un-turn), the reverse of an R…RLL ant reads colours in decreasing order and turns the *opposite* way. So the reverse of RRRLL is a mirror image of a family rule (cyclically LLL RR), which agrees with session 2's note. Colour 4 is still the *second* colour of the doubled pair in the reversed ant. A trail's start and end swap under reversal, but the ant changes too, so there's no free symmetry argument. Worth thinking about. (I first derived "same turn direction, no mirror" and a quick numerical check broke immediately, which is how I found the sign error.)
+
+### Open questions (updated)
+1. **Why does a trail's start seed the trap, and not its end?** Next tests: (a) what local feature of the start region matters: run A for 10^4 steps, then refresh *only the first k cells of A's path* for k = 1, 10, 100, 1000 and see when A's start stops catching B; (b) is it the first part of the trail or the ant's early dense loops near the start?; (c) the reversed-time picture of a capture.
+2. The p3 = 0.6 dip in the phase map: recheck with ≥ 20 seeds.
+3. Why do {0,3} and {1,3} let the ant roam while {0,1,3} and {0,1,2,3} trap at once? A single R colour means every R cell becomes the *next* R colour (or a first L, from 2) when read. Not worked out.
+4. Still open from before: why a ≥ 3 keeps second-L cells scarce; k(a); RRLLL's laps; late highways.

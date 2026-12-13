@@ -1,6 +1,6 @@
 # ants: a survey of Langton's-ant rule space
 
-Status: active. Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate (now tested on a = 7, 8 too). Newest: the ant really orbits the centre, and the trap needs no disk at all. On a random background with no second-L cells, the ant is confined and orbits. The family's ant keeps such cells scarce itself. See `NOTES.md`.
+Status: active. Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. The ant orbits, and the trap needs no disk: on random backgrounds the second-L share controls it (crossover ~4%). Newest: when a roaming ant is caught, it's at the *start* of a trail (its own, or another ant's), not at another ant's trail end. See `NOTES.md`.
 
 ## What this is
 
@@ -34,6 +34,13 @@ It's the kind of question where a few hundred lines of code and patience can tur
 | `src/wind.c` | Unwrapped winding number around the centre (`wind RULE STEPS [R0]`) |
 | `src/perturb.c` | Run to T, then mirror / shuffle / rotate the field, keep running (`perturb RULE T D MODE`) |
 | `src/randbg.c` | The ant on an unbounded random background, optional colour weights (`randbg RULE STEPS [seeds] [w0 w1 ...]`) |
+| `src/trapfind.c` | Capture events on a random background: when and where the ant's 20k-step box shrinks to ≤ B (`trapfind RULE T SEEDS W B SIZE [weights]`) |
+| `src/subsets.sh`, `src/phase.sh` | Background-subset table and (p3, p4) phase map for RRRLL (run from the project folder) |
+| `src/retrace.c` | Farthest point of a roaming run and how much of the way back is on old trail (`DUMP=file` writes the path) |
+| `src/origin4.c` | Second-L share and visits in a box around the start, over time |
+| `src/teleport.c` | Run, then drop the ant at the start / on its trail / on fresh ground and see where it gets caught |
+| `src/erase.c` | Refresh a box (around the start or mid-trail) with fresh colours mid-run; where are captures now? |
+| `src/twoant.c` | Ant A leaves a trail, ant B roams the same field: is B caught at A's start, A's end, or its own start? |
 | `src/orbit_plot.py` | Path segment drawn over the colour field (`images/RRRLL-orbit.png`) |
 | `src/profile.py` | Radial visit profile and fitted decay slope (needs `src/area` built) |
 | `src/profile_plot.py` | Makes `images/visit-profiles.png` (run from `src/`) |

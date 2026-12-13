@@ -1,0 +1,52 @@
+== mode 0
+seed 1: EDGE@694513
+seed 2: TRAP@220000(start 7, mid 285) free@2740000 TRAP@2760000(start 1, mid 280)
+seed 3: TRAP@240000(start 3, mid 135) free@280000 TRAP@300000(start 4, mid 139)
+seed 4: TRAP@20000(start 7, mid 4)
+seed 5: TRAP@820000(start 2, mid 159) free@840000 TRAP@880000(start 1, mid 161) free@1260000 TRAP@1280000(start 2, mid 161)
+seed 6: TRAP@60000(start 1, mid 163)
+seed 7: TRAP@80000(start 0, mid 116) free@1680000 TRAP@1700000(start 0, mid 116) free@2100000 TRAP@2120000(start 1, mid 115) free@2420000 TRAP@2440000(start 3, mid 117)
+seed 8: EDGE@1014352
+seed 9: TRAP@100000(start 1, mid 199) free@200000 TRAP@220000(start 1, mid 198) free@400000 TRAP@420000(start 5, mid 204) free@1460000 TRAP@1480000(start 2, mid 198) free@1700000 TRAP@1720000(start 2, mid 197)
+seed 10: EDGE@467160
+seed 11: TRAP@600000(start 3, mid 83) free@640000 TRAP@660000(start 1, mid 87)
+seed 12: EDGE@1136314
+== mode 1
+seed 1: [erased around (0,0), ant at dist 373] EDGE@694513
+seed 2: [erased around (0,0), ant at dist 113] TRAP@100000(start 26, mid 301)
+seed 3: [erased around (0,0), ant at dist 207] TRAP@300000(start 33, mid 105)
+seed 4: [erased around (0,0), ant at dist 4] TRAP@20000(start 7, mid 4) free@40000 TRAP@60000(start 16, mid 12)
+seed 5: [erased around (0,0), ant at dist 333] TRAP@800000(start 27, mid 146) free@820000 TRAP@840000(start 26, mid 147) free@1660000 TRAP@1680000(start 28, mid 144) free@2980000
+seed 6: [erased around (0,0), ant at dist 106] TRAP@60000(start 29, mid 135) free@340000 TRAP@360000(start 30, mid 134) free@1580000 TRAP@1600000(start 27, mid 137) free@2700000 TRAP@2720000(start 30, mid 133)
+seed 7: [erased around (0,0), ant at dist 224] TRAP@80000(start 28, mid 89) free@300000 TRAP@340000(start 27, mid 90) free@400000 TRAP@420000(start 25, mid 91)
+seed 8: [erased around (0,0), ant at dist 586] EDGE@1014352
+seed 9: [erased around (0,0), ant at dist 316] TRAP@80000(start 31, mid 172) free@140000 TRAP@160000(start 32, mid 171) free@1600000 EDGE@2192222
+seed 10: [erased around (0,0), ant at dist 253] EDGE@467160
+seed 11: [erased around (0,0), ant at dist 368] TRAP@600000(start 32, mid 108) free@660000 TRAP@680000(start 33, mid 111)
+seed 12: [erased around (0,0), ant at dist 541] EDGE@1139058
+== mode 2
+seed 1: [erased around (122,96), ant at dist 232] EDGE@694513
+seed 2: [erased around (-218,-176), ant at dist 185] TRAP@60000(start 295, mid 21) free@100000 TRAP@120000(start 297, mid 26) free@180000 TRAP@200000(start 300, mid 24) free@240000 TRAP@260000(start 297, mid 26) free@360000 TRAP@400000(start 303, mid 27) free@440000 TRAP@460000(start 299, mid 27) free@660000 TRAP@680000(start 300, mid 26) free@720000 TRAP@740000(start 302, mid 25) free@880000 TRAP@900000(start 303, mid 28) free@980000 TRAP@1000000(start 301, mid 25) free@1160000 TRAP@1180000(start 304, mid 29) free@1460000 TRAP@1480000(start 300, mid 26) free@1540000 TRAP@1560000(start 302, mid 25) free@1700000 TRAP@1720000(start 300, mid 26) free@1780000 TRAP@1800000(start 299, mid 25) free@1920000 TRAP@1940000(start 304, mid 27) free@1960000 TRAP@2000000(start 302, mid 26) free@2060000 TRAP@2080000(start 298, mid 26) free@2160000 TRAP@2200000(start 301, mid 26) free@2320000 TRAP@2360000(start 302, mid 27) free@2380000 TRAP@2420000(start 301, mid 25) free@2500000 TRAP@2520000(start 301, mid 25) free@2720000 TRAP@2740000(start 302, mid 26) free@2800000 TRAP@2840000(start 300, mid 27) free@2860000 TRAP@2880000(start 298, mid 25) free@2900000 TRAP@2920000(start 301, mid 25) free@2940000
+seed 3: [erased around (40,-132), ant at dist 120] TRAP@240000(start 3, mid 135) free@280000 TRAP@300000(start 2, mid 139)
+seed 4: [erased around (-4,-2), ant at dist 3] TRAP@20000(start 7, mid 4) free@40000 TRAP@60000(start 6, mid 2) free@300000 EDGE@1671258
+seed 5: [erased around (-128,-96), ant at dist 208] TRAP@820000(start 2, mid 159) free@840000 TRAP@880000(start 1, mid 161) free@1260000 TRAP@1280000(start 2, mid 161)
+seed 6: [erased around (130,98), ant at dist 108] TRAP@60000(start 1, mid 163)
+seed 7: [erased around (-8,116), ant at dist 197] TRAP@80000(start 0, mid 116) free@1680000 TRAP@1700000(start 0, mid 116) free@2100000 TRAP@2120000(start 1, mid 115) free@2420000 TRAP@2440000(start 3, mid 117)
+seed 8: [erased around (48,-334), ant at dist 284] EDGE@1014352
+seed 9: [erased around (100,-172), ant at dist 136] TRAP@100000(start 1, mid 199) free@200000 TRAP@220000(start 1, mid 198) free@400000 TRAP@420000(start 5, mid 204) free@1460000 TRAP@1480000(start 2, mid 198) free@1700000 TRAP@1720000(start 2, mid 197)
+seed 10: [erased around (-102,188), ant at dist 52] TRAP@60000(start 220, mid 36) free@420000 EDGE@864996
+seed 11: [erased around (-2,86), ant at dist 300] TRAP@600000(start 2, mid 84) free@640000 TRAP@660000(start 1, mid 87)
+seed 12: [erased around (-140,-238), ant at dist 267] EDGE@1136314
+# erase RRRLL on bg {2,3}, start box R=25 refreshed at t=40000
+seed 1: [erased around (0,0), ant at dist 4] TRAP@20000(start 3, mid 3) free@40000 TRAP@120000(start 11, mid 11) free@1680000 TRAP@1700000(start 5, mid 5)
+seed 2: [erased around (0,0), ant at dist 0] TRAP@20000(start 1, mid 1) free@40000 TRAP@100000(start 4, mid 4) free@180000 TRAP@200000(start 1, mid 1)
+seed 3: [erased around (0,0), ant at dist 0] TRAP@20000(start 3, mid 5) free@40000 TRAP@60000(start 4, mid 2) free@560000 TRAP@680000(start 1, mid 3) free@2860000 TRAP@2880000(start 0, mid 3)
+seed 4: [erased around (0,0), ant at dist 3] TRAP@60000(start 33, mid 106)
+seed 5: [erased around (0,0), ant at dist 2] TRAP@20000(start 4, mid 5) free@40000 TRAP@80000(start 3, mid 11) free@140000 TRAP@160000(start 4, mid 8) free@240000 TRAP@260000(start 2, mid 10) free@700000 TRAP@720000(start 2, mid 7)
+seed 6: [erased around (0,0), ant at dist 2] TRAP@20000(start 5, mid 8) free@40000 TRAP@80000(start 2, mid 2) free@140000 TRAP@160000(start 1, mid 2) free@220000 TRAP@260000(start 2, mid 2)
+seed 7: [erased around (0,0), ant at dist 144] TRAP@80000(start 26, mid 60) free@220000 TRAP@240000(start 27, mid 60)
+seed 8: [erased around (0,0), ant at dist 4] TRAP@60000(start 5, mid 52) free@380000 TRAP@400000(start 3, mid 52) free@600000 TRAP@620000(start 5, mid 50) free@1560000 TRAP@1580000(start 3, mid 52)
+seed 9: [erased around (0,0), ant at dist 200] TRAP@100000(start 27, mid 99) free@580000 TRAP@640000(start 25, mid 99)
+seed 10: [erased around (0,0), ant at dist 0] TRAP@100000(start 2, mid 83) free@960000 TRAP@980000(start 0, mid 85) free@1200000 TRAP@1220000(start 2, mid 84)
+seed 11: [erased around (0,0), ant at dist 107] TRAP@60000(start 25, mid 184) free@580000 TRAP@600000(start 24, mid 185) free@1220000 TRAP@1480000(start 27, mid 182) free@2240000 TRAP@2280000(start 26, mid 183)
+seed 12: [erased around (0,0), ant at dist 63] TRAP@60000(start 37, mid 29)

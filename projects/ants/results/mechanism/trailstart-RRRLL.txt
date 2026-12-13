@@ -1,0 +1,53 @@
+# teleport RRRLL 100000 500000 2 on bg {0,3}
+# RRRLL seed 2, field after 100000 steps (ant at 160,234); trapped fraction over 500000 steps; end position rel. start
+continue as is          0.76  end (0,0)
+start cell, heading 0   0.80  end (160,234)
+start cell, heading 1   0.00  end (1098,532)
+start cell, heading 2   0.80  end (160,236)
+start cell, heading 3   0.00  end (1088,520)
+trail t=12500     ( -220, -184) 1.00  end rel. that cell (-2,-2)
+trail t=25000     ( -250,  -56) 1.00  end rel. that cell (-2,2)
+trail t=37500     ( -156, -118) 0.98  end rel. that cell (0,6)
+trail t=50000     ( -156, -192) 0.52  end rel. that cell (-762,134)
+trail t=62500     ( -220,  148) 0.88  end rel. that cell (-274,70)
+trail t=75000     (  -42,   46) 0.80  end rel. that cell (204,190)
+trail t=87500     (   18,  138) 0.80  end rel. that cell (142,96)
+fresh ( -300,-1000)       0.66  end rel. that cell (-2,4) 
+fresh ( 1000, -300)       0.18  end rel. that cell (-328,1058) 
+fresh (  300, 1000)       0.00  end rel. that cell (-12,-218) 
+fresh (-1000,  300)       0.00  end rel. that cell (837,1747) 
+
+# trapfind on two-colour backgrounds
+== bg weights 1 0 0 1 0
+seed 1: EDGE@694513  [trapped windows 0]
+seed 2: TRAP@220000(1,6|7) free@2740000(-8,1|9) TRAP@2760000(-0,0|1)  [trapped windows 188]
+seed 3: TRAP@240000(2,-2|3) free@280000(8,2|9) TRAP@300000(3,2|4)  [trapped windows 187]
+seed 4: TRAP@20000(-4,-6|7)  [trapped windows 199]
+seed 5: TRAP@820000(-2,0|2) free@840000(-8,8|12) TRAP@880000(1,0|1) free@1260000(7,26|27) TRAP@1280000(0,2|2)  [trapped windows 156]
+seed 6: TRAP@60000(0,-1|1)  [trapped windows 197]
+seed 7: TRAP@80000(0,0|0) free@1680000(-104,76|129) TRAP@1700000(-0,0|0) free@2100000(13,7|15) TRAP@2120000(-0,1|1) free@2420000(-9,14|16) TRAP@2440000(2,-0|3)  [trapped windows 193]
+seed 8: EDGE@1014352  [trapped windows 0]
+== bg weights 0 1 0 1 0
+seed 1: EDGE@694465  [trapped windows 0]
+seed 2: TRAP@60000(2,6|7) free@80000(-2,2|3) TRAP@100000(0,2|2) free@140000(-6,6|9) TRAP@160000(0,2|2) free@360000(36,82|89) EDGE@1066598  [trapped windows 13]
+seed 3: EDGE@755069  [trapped windows 0]
+seed 4: TRAP@40000(2,-3|4) free@80000(-54,25|60) TRAP@100000(2,4|5) free@140000(-74,-20|76) TRAP@180000(2,-0|2) free@280000(84,0|84) EDGE@1625342  [trapped windows 9]
+seed 5: TRAP@1020000(2,0|3) free@1100000(78,49|92) TRAP@1360000(3,-0|3) free@1480000(17,-5|18) TRAP@1500000(4,0|4) free@1600000(-2,28|28) TRAP@1620000(0,0|0) free@3000000(9,0|9) TRAP@3020000(2,-0|2)  [trapped windows 133]
+seed 6: EDGE@555804  [trapped windows 0]
+seed 7: TRAP@80000(0,0|1) free@100000(-93,88|128) TRAP@120000(4,2|4) free@1160000(-11,18|22) TRAP@1200000(0,2|2)  [trapped windows 193]
+seed 8: EDGE@1014352  [trapped windows 0]
+== bg weights 0 0 1 1 0
+seed 1: TRAP@20000(-2,0|3)  [trapped windows 199]
+seed 2: TRAP@20000(-1,0|1) free@320000(-58,76|95) TRAP@380000(2,3|4) free@420000(24,22|32) TRAP@440000(0,0|1)  [trapped windows 195]
+seed 3: TRAP@20000(3,-1|3) free@580000(-8,-36|37) TRAP@620000(2,1|2) free@800000(28,-12|30) TRAP@820000(1,0|1) free@1480000(-16,5|17) TRAP@1500000(1,2|2)  [trapped windows 195]
+seed 4: TRAP@40000(0,2|2) free@60000(-16,-4|16) TRAP@80000(-4,4|6) free@2380000(16,-24|28) TRAP@2400000(3,4|5) free@3900000(-8,-26|27) TRAP@3940000(0,-0|0)  [trapped windows 194]
+seed 5: TRAP@20000(3,3|4) free@420000(-14,14|19) TRAP@440000(-2,-1|2)  [trapped windows 198]
+seed 6: TRAP@20000(-3,-4|5) free@80000(-12,-12|17) TRAP@100000(4,6|7) free@120000(4,12|12) TRAP@140000(0,0|1) free@220000(-10,0|10) TRAP@240000(-0,1|1) free@800000(-1,12|12) TRAP@820000(0,-0|1)  [trapped windows 195]
+seed 7: TRAP@80000(0,-2|2) free@2260000(-12,8|14) TRAP@2280000(1,2|2)  [trapped windows 195]
+seed 8: TRAP@40000(1,2|2) free@220000(-38,-19|42) TRAP@240000(0,0|0) free@260000(-10,2|10) TRAP@280000(2,1|2) free@2280000(-0,-12|12) TRAP@2300000(-0,-2|2)  [trapped windows 195]
+
+# fair background, 16384^2 grid, 1e8 steps
+seed 1: EDGE@18864645  [trapped windows 0]
+seed 2: EDGE@69602289  [trapped windows 0]
+seed 3:  [trapped windows 0]
+seed 4:  [trapped windows 0]
