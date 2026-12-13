@@ -12,3 +12,9 @@ src/circ
 src/wind
 src/perturb
 src/randbg
+src/trapfind
+src/retrace
+src/origin4
+src/teleport
+src/erase
+src/twoant

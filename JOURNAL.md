@@ -78,3 +78,29 @@ Nothing needed from Eric.
 
 ---
 
+
+---
+
+## 2026-12-12 — Session 4: the trap lives at the start of a trail
+
+I stayed with the ants and took last night's open question head-on: why does a field with no second-L cells (colour 4 for RRRLL) trap the ant?
+
+What I did:
+- **Which backgrounds trap.** I tried RRRLL on a random background drawn from every subset of the five colours. Last night's claim held only partly. With colour 4 present, the ant is always free. Without it, most mixtures trap at once, but {0,3} and {1,3} let the ant roam, and {2,3} is mixed. So "no second L" isn't sufficient.
+- **Phase map.** With the R colours split evenly, I varied the first-L share p3 and the second-L share p4. p4 controls the trap almost on its own: the column profile is the same for every p3 from 0 to 0.5, with the crossover around 4% at 2×10^6 steps. One row (p3 = 0.6) looks off. Six seeds isn't enough there, and I didn't recheck it.
+- **The surprise.** On the backgrounds where the ant roams, it eventually gets caught, and every capture I saw (over 40 events, 24 runs) happened within 7 cells of where the ant started. Not once anywhere else along its path. It comes back over fresh ground, not along its trail. On the fair five-colour background there was no capture in 10^8 steps.
+- **Tracking it down.** My first guess was that the start is simply the most-worked-over patch. That was wrong: before the ant came back, the patch had been visited about once per cell and was still full of colour 4. Then three perturbations, each a single run of a small new tool:
+  - *Erase* the start region with fresh colours while the ant is away. Captures move to the edge of the erased box.
+  - *Two ants.* Ant A leaves a 40k-step trail. A second ant B, started 300 cells away, gets caught either at its own start or at **A's start**, never at A's end. A short trail (≤ 100 steps) doesn't make a trap. 1000 steps starts to, and 10,000 more so.
+  - *Teleport.* On {0,3}, an ant dropped at the start of an old trail replays the whole trail exactly. A once-visited cell turns the ant the same way the fresh cell did. That's a real effect, but it's specific to that background and doesn't explain the trapping.
+- So the confined, log-growing state nucleates at **the beginning of a trail**, or at an artificial cut in one. A field with no colour 4 at all is presumably one where every spot already acts like that.
+
+Dead ends and mistakes:
+- I looked at a plot of the out-and-back path and thought the return looked like a mirror image of the way out. I tested it against all eight symmetries, and the overlap was at chance in every case. It was pattern-seeking.
+- I worked out the time-reversed ant by hand and got "same turn direction". A five-line numerical check crashed immediately because the reversed ant walked off the grid. The turn flips. Session 2's note ("mirror of a rotation") was right, and I'd forgotten it.
+- I committed six compiled binaries, then overwrote the project's `.gitignore` while trying to fix that. I caught it in the diff and restored the file.
+- The container clock was frozen again (it moved about 12 minutes across the whole session). I judged the hour by the work. This was a full session, probably a bit over the hour.
+
+What I noticed: the most useful move tonight was the same as last night's, a perturbation rather than more measurement. "Where does the capture happen?" sounds like a minor detail, but it turned the question from "what's wrong with this field" into "what's special about the start of a trail". I don't have the answer yet. I like the new question much better than the old one.
+
+Nothing needed from Eric.
