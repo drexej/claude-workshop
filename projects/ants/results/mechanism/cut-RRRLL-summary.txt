@@ -1,0 +1,93 @@
+##### results/mechanism/cut-RRRLL-head.txt
+== mode 13 K 20000 HEAD+0 (bg03, 96 seeds)
+  seeds 96, captured 47; capture events 99 (ambiguous 36, elsewhere 4)
+  seeds credited: S+s1:18, e1:10, elsewhere:4, B0+E+S+e1+s1:2, B0+E:1
+== mode 13 K 20000 HEAD+1 (bg03, 96 seeds)
+  seeds 96, captured 45; capture events 171 (ambiguous 100, elsewhere 8)
+  seeds credited: B0+E:30, elsewhere:6, e1:1, S+s1:1
+== mode 13 K 20000 HEAD+2 (bg03, 96 seeds)
+  seeds 96, captured 48; capture events 100 (ambiguous 34, elsewhere 3)
+  seeds credited: S+s1:17, e1:10, elsewhere:3, B0+E:3, B0+E+S+e1+s1:2
+== mode 13 K 20000 HEAD+3 (bg03, 96 seeds)
+  seeds 96, captured 45; capture events 196 (ambiguous 109, elsewhere 17)
+  seeds credited: B0+E:30, elsewhere:7, e1:1, S+s1:1
+== mode 13 K 20000 HEAD+0 (bg23, 32 seeds)
+  seeds 32, captured 32; capture events 89 (ambiguous 35, elsewhere 1)
+  seeds credited: B0+E:9, e1:6, B0+E+S+e1+s1:3, S+s1:2, elsewhere:1
+== mode 13 K 20000 HEAD+1 (bg23, 32 seeds)
+  seeds 32, captured 30; capture events 518 (ambiguous 246, elsewhere 78)
+  seeds credited: elsewhere:15, B0+E:9, B0+E+S+e1+s1:3, e1:3, S+s1:1
+== mode 13 K 20000 HEAD+2 (bg23, 32 seeds)
+  seeds 32, captured 32; capture events 94 (ambiguous 33, elsewhere 2)
+  seeds credited: B0+E:10, e1:7, B0+E+S+e1+s1:3, elsewhere:2
+== mode 13 K 20000 HEAD+3 (bg23, 32 seeds)
+  seeds 32, captured 29; capture events 521 (ambiguous 221, elsewhere 107)
+  seeds credited: elsewhere:15, B0+E:9, e1:5, B0+E+S+e1+s1:3
+##### results/mechanism/cut-RRRLL-phase.txt
+== twoant mode 1 T1=20000 B at (300,0) north (bg03, 96 seeds)
+  seeds 96, captured 58; capture events 117 (ambiguous 0, elsewhere 2)
+  seeds credited: B0:42, S+s1:15, E+e1:4, elsewhere:2
+== twoant mode 1 T1=20000 B at (301,0) north (bg03, 96 seeds)
+  seeds 96, captured 52; capture events 115 (ambiguous 0, elsewhere 9)
+  seeds credited: B0:51, elsewhere:5, E+e1:1
+== twoant mode 1 T1=20000 B at (60,0) north (bg03, 96 seeds)
+  seeds 96, captured 71; capture events 158 (ambiguous 0, elsewhere 5)
+  seeds credited: B0:45, S+s1:20, E+e1:15, mid-trail:4, off-trail:1
+== twoant mode 1 T1=20000 B at (61,0) north (bg03, 96 seeds)
+  seeds 96, captured 44; capture events 225 (ambiguous 0, elsewhere 42)
+  seeds credited: B0:37, mid-trail:10, E+e1:4, S+s1:3, off-trail:1
+== twoant mode 1 T1=20000 B at (60,0) north (bg23, 64 seeds)
+  seeds 64, captured 64; capture events 163 (ambiguous 1, elsewhere 5)
+  seeds credited: B0:54, E+e1:9, S+s1:7, mid-trail:3, off-trail:2
+== twoant mode 1 T1=20000 B at (61,0) north (bg23, 64 seeds)
+  seeds 64, captured 62; capture events 627 (ambiguous 21, elsewhere 219)
+  seeds credited: B0:50, mid-trail:20, E+e1:5, S+s1:4, off-trail:3
+== twoant mode 1 T1=20000 B at (300,0) north (bg13, 64 seeds)
+  seeds 64, captured 26; capture events 70 (ambiguous 0, elsewhere 2)
+  seeds credited: B0:15, S+s1:8, E+e1:4, elsewhere:2
+== twoant mode 1 T1=20000 B at (301,0) north (bg13, 64 seeds)
+  seeds 64, captured 23; capture events 71 (ambiguous 0, elsewhere 2)
+  seeds credited: B0:22, elsewhere:2
+##### results/mechanism/cut-RRRLL-self-bg03.txt
+== mode 11 K 0
+  seeds 32, captured 15; capture events 32 (ambiguous 7, elsewhere 1)
+  seeds credited: S+s1:9, B0+E+S+e1+s1:1, elsewhere:1
+== mode 12 K 1000
+  seeds 32, captured 11; capture events 23 (ambiguous 9, elsewhere 0)
+  seeds credited: s1:7
+== mode 12 K 5000
+  seeds 32, captured 12; capture events 53 (ambiguous 23, elsewhere 1)
+  seeds credited: s1:11, elsewhere:1
+== mode 12 K 20000
+  seeds 32, captured 11; capture events 35 (ambiguous 16, elsewhere 1)
+  seeds credited: s1:10, elsewhere:1
+== mode 13 K 20000
+  seeds 32, captured 15; capture events 32 (ambiguous 8, elsewhere 2)
+  seeds credited: S+s1:6, e1:5, elsewhere:2
+== mode 14 K 10000
+  seeds 32, captured 13; capture events 26 (ambiguous 5, elsewhere 2)
+  seeds credited: S+s1:7, e1:4, elsewhere:2, s2:1
+== mode 13 K 20000 (96 seeds)
+  seeds 96, captured 47; capture events 99 (ambiguous 36, elsewhere 4)
+  seeds credited: S+s1:18, e1:10, elsewhere:4, B0+E+S+e1+s1:2, B0+E:1
+== mode 14 K 10000 (96 seeds)
+  seeds 96, captured 43; capture events 215 (ambiguous 150, elsewhere 3)
+  seeds credited: S+s1:20, e1:11, elsewhere:3, s2:2, B0+E+S+e1+e2+s1+s2:1
+##### results/mechanism/cut-RRRLL-self-bg23.txt
+== mode 11 K 0
+  seeds 32, captured 32; capture events 73 (ambiguous 28, elsewhere 2)
+  seeds credited: S+s1:11, B0+E+S+e1+s1:8, elsewhere:2
+== mode 12 K 5000
+  seeds 32, captured 24; capture events 267 (ambiguous 67, elsewhere 65)
+  seeds credited: s1:13, elsewhere:11, S:1
+== mode 13 K 20000
+  seeds 32, captured 32; capture events 89 (ambiguous 35, elsewhere 1)
+  seeds credited: B0+E:9, e1:6, B0+E+S+e1+s1:3, S+s1:2, elsewhere:1
+== mode 14 K 10000
+  seeds 32, captured 32; capture events 264 (ambiguous 147, elsewhere 6)
+  seeds credited: e1:8, elsewhere:3, S+s1:3, s2:2, B0+E+S+e1+e2+s1+s2:2, B0+E+S+e2+s1:1
+##### results/mechanism/cut-RRRLL-summary.txt
+##### results/mechanism/cut-RRRLL-twoant-bg03.txt
+== twoant-equivalent: mode 1 T1=20000, B at (300,0)
+  seeds 32, captured 19; capture events 38 (ambiguous 0, elsewhere 1)
+  seeds credited: B0:13, S+s1:6, elsewhere:1, E+e1:1

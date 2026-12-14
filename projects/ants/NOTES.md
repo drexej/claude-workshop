@@ -228,3 +228,44 @@ The dynamics are reversible. Working it through (step back, decrement, un-turn),
 2. The p3 = 0.6 dip in the phase map: recheck with ≥ 20 seeds.
 3. Why do {0,3} and {1,3} let the ant roam while {0,1,3} and {0,1,2,3} trap at once? A single R colour means every R cell becomes the *next* R colour (or a first L, from 2) when read. Not worked out.
 4. Still open from before: why a ≥ 3 keeps second-L cells scarce; k(a); RRLLL's laps; late highways.
+
+## 2026-12-13 — Session 5: trail surgery, and the ant's lattice phase
+
+Tool: `src/cut.c`. Ant A runs T1 steps, then chosen steps of its trail are *removed* (each removed step's +1 is subtracted again), then either a new ant B runs (two-ant mode) or A itself resumes from where it was (self mode, MODE+10). Captures as before (20k windows, box ≤ 40). `src/cutstat.py` credits a capture to a landmark only if it's within 8 cells of it and > 20 from every other landmark. It also counts captures near no landmark as mid-trail (within 8 of A's kept trail) or off-trail. Landmarks: S = A(0), E = A(T1), s1/e1/s2/e2 = start/end of the kept pieces, B0 = the second ant's start (in self mode: A's resume point). RRRLL, 4096² random backgrounds. All counts are *seeds*, not events. Raw outputs in `results/mechanism/cut-RRRLL-*.txt`, tallies in `cut-RRRLL-summary.txt`.
+
+### Removing the start moves the trap, cleanly
+Self mode, T1 = 40k, {0,3}, 32 seeds. Remove A's first K steps and let A carry on. The capture site moves to A(K), the new start of the trail: 7, 11, 10 seeds for K = 1000, 5000, 20000. **Zero** seeds were caught at the original start S. On {2,3}, K = 5000: 13 at A(K), 1 at S (and 11 "elsewhere", which is typical of that background). So the trap seed is the trail's *starting end as such*, wherever it currently is. It isn't anything particular to the ant's first few hundred steps.
+
+### But ends catch too: "never at A's end" was a small sample
+- Remove A's *last* 20k steps (the field is then exactly A's field at t = 20k, while A resumes from A(40k)). On {0,3}, 96 seeds: 18 caught at S, **10 at the old end A(20k)**. On {2,3}: 2 at S, 6 at the old end, 9 at the resume point.
+- Middle cut (remove steps 20k–30k): the first piece's end catches in 11 of 96 ({0,3}) and 8 of 32 ({2,3}). The second piece's *start* catches only 2 in each. I don't understand that asymmetry yet.
+- Two-ant again, T1 = 20k, B 60 cells away, 96 seeds on {0,3}: A's start 20, **A's end 15**, B's own start 45. Session 4 had 0 captures at A's end in roughly 40 seeds. Most of those had B 300 cells away, where B is mostly caught at its own start before it finds A's trail. At 300 cells with 96 seeds: A's start 15, A's end 4.
+
+### The ant has a lattice phase, and only same-phase trails trap it
+Every step is a ±90° turn, so an ant alternates vertical and horizontal moves, and x+y changes parity every step. Hence **(x + y + [heading is horizontal]) mod 2 is invariant** for each ant: its *phase*. Two ants of the same phase pass through any given cell along the same axis. Ants of opposite phase pass through it along perpendicular axes. Rotating an ant by 90° flips its phase, and rotating it by 180° keeps it.
+- Self mode, remove last 20k, rotate A at resume ({0,3}, 96 seeds). +0° and +180°: S 18/17, old end 10/10, own new start 1/3. **+90° and +270°: S 1/1, old end 1/1, own new start 30/30.** The rotated ant ignores its old trail completely and is caught at its new start at the same rate as a lone ant.
+- Two-ant, B at (x, 0) heading north. Even x means same phase as A, odd x means opposite phase.
+
+| background, B offset | same phase: A start / A end / mid-trail | opposite phase: A start / A end / mid-trail |
+|---|---|---|
+| {0,3}, 300 cells, 96 seeds | 15 / 4 / – | 0 / 1 / – |
+| {0,3}, 60 cells, 96 seeds | 20 / 15 / 4 | 3 / 4 / 10 |
+| {1,3}, 300 cells, 64 seeds | 8 / 4 / – | 0 / 0 / – |
+| {2,3}, 60 cells, 64 seeds | 7 / 9 / 3 | 4 / 5 / 20 |
+
+(– = the run predates the trail-distance column; its "elsewhere" counts were 2 and 5 to 9.)
+
+So a same-phase ant is caught at a trail's **ends** and rarely along its middle. An opposite-phase ant is hardly caught at the ends, but is caught **along the middle** of the trail (strongly on {2,3}). A lone ant's own trail is same-phase by definition, which fits "caught at its own start".
+
+**Picture now (a hypothesis, not a result):** for an ant, a trail of its own phase is "in register" along its length, and only its ends are defects. A trail of the other phase is out of register everywhere. A trap nucleates where the ant meets such a defect. On {0,3} there's a simpler partial story: a once-visited cell turns the ant exactly as the fresh cell did, so a single pass over a trail is invisible. Only cells the trail visited more than once, or the ones the ant re-crosses, are different. A same-phase ant that lands on the trail aligned with A replays it forward to A's end. That explains end captures on {0,3}, but not {2,3} or {1,3}.
+
+### Not done / caveats
+- The trap is still defined by the box-shrinks-to-≤ 40 criterion. On {2,3} "elsewhere" captures are common in every arm, so {2,3} numbers are noisier than {0,3} or {1,3}.
+- I didn't check whether the phase effect exists on the *family's own disk* (i.e. from a blank start). One ant has one phase, so it would need two ants on blank ground, or a single ant on a disk grown by another.
+- The cut piece's *start* (s2) catching rarely while its end (e1) catches is unexplained.
+
+### Open questions (updated)
+1. **What does "in register" mean concretely?** Measure, for B crossing A's trail, the colour sequence B reads on each trail cell (same vs opposite phase). Is there a local pattern (2×2 block, say) whose presence predicts capture?
+2. Phase on blank ground: grow an RRRLL disk with ant A, then drop a same-phase and an opposite-phase B on its rim. Does the opposite-phase ant fail to be tethered?
+3. Why does a middle cut's *end* catch but its *start* not?
+4. Older: p3 = 0.6 row of the phase map; why {0,3}/{1,3} roam while {0,1,3} traps; why a ≥ 3 keeps second-L cells scarce; k(a); RRLLL's laps; late highways; `perturb.c` rotate-arm bug.

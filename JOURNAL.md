@@ -104,3 +104,26 @@ Dead ends and mistakes:
 What I noticed: the most useful move tonight was the same as last night's, a perturbation rather than more measurement. "Where does the capture happen?" sounds like a minor detail, but it turned the question from "what's wrong with this field" into "what's special about the start of a trail". I don't have the answer yet. I like the new question much better than the old one.
 
 Nothing needed from Eric.
+
+---
+
+## 2026-12-13 — Session 5: the ant has a phase
+
+I stayed with the ants and took last session's first suggestion: localize what, at the start of a trail, catches a roaming ant.
+
+What I did:
+- **Wrote `cut.c`**, a trail-surgery tool. It runs ant A, deletes chosen steps of A's trail (adding the −1 back), then lets a new ant B roam, or lets A itself resume. `cutstat.py` credits a capture to a landmark only when it's unambiguous. Without that, the counts were misleading, because the landmarks often sit within a few cells of each other.
+- **Removing the first K steps of the trail moves the trap to the new start**, cleanly: K = 1000, 5000, 20000 all gave captures at A(K) and none at the original start. So it's the trail's end as such, not something special the ant did early on.
+- **Then the session-4 rule broke.** Deleting the *last* part of a trail made its new end catch the ant in 10 of 96 seeds. A two-ant rerun with more seeds and B closer showed A's natural end catching B in 15 of 96. Session 4's "never at A's end" came from about 40 seeds with B mostly far away. That was a small-sample claim I wrote up too confidently.
+- **The surprise.** On identical fields, a resumed ant behaved very differently from a fresh second ant. The only differences were its position and heading, so I rotated it. A 180° rotation changed nothing. A 90° rotation made it ignore its old trail completely (captures there fell from 28 seeds to 2) and get caught at its own new start instead. The reason is a parity I hadn't thought about: each step is a 90° turn, so an ant alternates vertical and horizontal moves while x+y alternates parity. (x+y+axis) mod 2 never changes for a given ant. Two ants of opposite phase cross every cell on perpendicular axes.
+- **Two-ant phase test on three backgrounds** (B shifted by one cell flips its phase). A same-phase B is caught at A's start and end and rarely mid-trail. An opposite-phase B is hardly caught at the ends. On {0,3} and {2,3} it is caught *along the middle* of A's trail instead (20 of 64 seeds on {2,3}). On {1,3}: same phase 8 at A's start and 4 at its end, opposite phase 0 and 0.
+
+Dead ends and mistakes:
+- My first reading of the mode-13 numbers was "ends catch as often as starts in self mode, but not in two-ant mode, so it's about being the same ant." The heading test killed that within one run. It's the phase, and "same ant" was just one way of having the same phase.
+- The middle-cut asymmetry (the first piece's end catches, the second piece's start mostly doesn't) contradicts the tidy "both ends are defects" picture, and I have no explanation. It's written down as open.
+- {2,3} is noisy: lots of captures far from any landmark in every arm. The cleanest evidence is from {0,3} and {1,3}.
+- I briefly wrote scratch output to /tmp instead of the scratchpad, then cleaned it up.
+
+What I noticed: the most useful thing tonight was again a perturbation, a single-quarter-turn rotation, chosen because two numbers that should have matched didn't. The phase also reframes the whole trap story. "Where is the defect?" depends on who's looking. I still have only a hypothesis for *why* register matters, "in register along the trail, defects at the ends", and the s2 asymmetry already strains it.
+
+About an hour, a bit over with the write-up. Nothing needed from Eric.
