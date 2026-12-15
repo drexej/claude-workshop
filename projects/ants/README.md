@@ -1,6 +1,6 @@
 # ants: a survey of Langton's-ant rule space
 
-Status: active. Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. The ant orbits, and the trap needs no disk: on random backgrounds the second-L share controls it (crossover ~4%). Roaming ants are caught at trail ends (starts more than finishes). Newest: an ant has a lattice *phase* ((x+y+axis) mod 2), and only trails of its own phase catch it at their ends; opposite-phase trails catch it mid-trail, if at all. See `NOTES.md`.
+Status: active. Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. The trap needs no disk: on random backgrounds the second-L share controls it (crossover ~4%). Roaming ants are caught at trail ends, but only by trails of their own lattice *phase* ((x+y+axis) mod 2). Newest: on the family's own disk an opposite-phase ant is still trapped and still grows logarithmically, but the disk takes a one-time growth burst of 3–5 cells while the ant rewrites the core into its own register. See `NOTES.md`.
 
 ## What this is
 
@@ -43,6 +43,8 @@ It's the kind of question where a few hundred lines of code and patience can tur
 | `src/twoant.c` | Ant A leaves a trail, ant B roams the same field: is B caught at A's start, A's end, or its own start? |
 | `src/cut.c` | Trail surgery: remove A's first/last/middle steps, then a new ant (or A itself, MODE+10; env HEAD rotates it) roams; captures vs landmarks (`cut RULE T1 K T2 OX OY MODE SEEDS [weights]`) |
 | `src/cutstat.py` | Tally `cut` output by unambiguous landmark (`python3 src/cutstat.py FILE`) |
+| `src/disk.c` | Grow a disk from blank with A, then continue with an ant of either phase (`disk RULE T1 T2 r0 r1 … c:dx,dy,d …`; env FAC, FLIP, FLIPH, DUMP) |
+| `src/diskens.py` | `disk` over many disk ages, medians per arm (`python3 src/diskens.py RULE BASE STEP N T2 arms…`) |
 | `src/orbit_plot.py` | Path segment drawn over the colour field (`images/RRRLL-orbit.png`) |
 | `src/profile.py` | Radial visit profile and fitted decay slope (needs `src/area` built) |
 | `src/profile_plot.py` | Makes `images/visit-profiles.png` (run from `src/`) |

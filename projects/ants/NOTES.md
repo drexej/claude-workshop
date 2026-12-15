@@ -269,3 +269,47 @@ So a same-phase ant is caught at a trail's **ends** and rarely along its middle.
 2. Phase on blank ground: grow an RRRLL disk with ant A, then drop a same-phase and an opposite-phase B on its rim. Does the opposite-phase ant fail to be tethered?
 3. Why does a middle cut's *end* catch but its *start* not?
 4. Older: p3 = 0.6 row of the phase map; why {0,3}/{1,3} roam while {0,1,3} traps; why a ≥ 3 keeps second-L cells scarce; k(a); RRLLL's laps; late highways; `perturb.c` rotate-arm bug.
+
+## 2026-12-14 — Session 6: phase on the family's own disk
+
+Tool: `src/disk.c`. Ant A grows an RRRLL disk from blank (T1 steps from the centre heading north, phase 0). Then a second ant B runs T2 steps on that field: either from A's end position with A's heading turned h quarter-turns (`r0`..`r3`; h odd flips the phase), or dropped at an offset from A's centre (`c:dx,dy,d`). Reported at checkpoints: union box (A's disk plus B's path), B's own box, B's centre, rms distance, share of time outside A's box, winding rate about B's *own* per-chunk centre (two passes), and the count of colour-4 cells. Env `FLIP=t FLIPH=h` turns B again at its step t. `src/diskens.py` runs many disks (T1 = BASE + j·STEP) and gives medians and quartiles per arm. Outputs: `results/mechanism/disk-RRRLL-*.txt`. All of this is deterministic, so the "ensemble" is over disk ages T1, not seeds.
+
+### An opposite-phase ant is still trapped by the disk
+On every disk tried, an ant of either phase stays inside A's box (0.0–0.2% of steps outside) and grows the disk logarithmically. Long run, one disk (T1 = 10^7, T2 = 10^9, `disk-RRRLL-long-1e9.txt`): A continuing goes 35×34 → 49×49. The 90°-turned ant goes to 50×57. After the first ~2×10^7 steps both add about 1.7–2.0 cells per doubling of time. So phase does **not** free the ant on its own disk. Unlike the random backgrounds of session 5, the disk is a trap for both phases. That's consistent with session 3, where any field with ≲ 2% colour 4 traps any ant, and the disk has ~1%.
+
+### But it gives a one-time growth burst
+Max-side growth over T2, median [quartiles]:
+
+| disks | T2 | same phase (r0 / r2) | opposite phase (r1 / r3) |
+|---|---|---|---|
+| 40, T1 ≈ 2–6×10^6 | 10^7 | 4 [3..5] / 5 [4..5] | 8 [6..9] / 8 [6..9] |
+| 16, T1 ≈ 10^5 | 3×10^7 | 17 / 16.5 | 20 / 19.5 |
+| 16, T1 ≈ 10^6 | 3×10^7 | 9 / 10 | 12 / 12.5 |
+| 12, T1 ≈ 10^7 | 3×10^7 | 4 / 4 | 9 / 9 |
+| 8, T1 ≈ 10^8 | 3×10^7 | 1 / 1 | 3 / 3.5 |
+
+The excess is about 3–5 cells and doesn't grow with the disk's age (at 10^8 the window is short and the burst may not have finished). The opposite-phase disk ends slightly elongated (aspect 1.1) and holds more colour-4 cells (median ~20–30 vs ~15).
+
+### The burst is caused by what the wrong-phase ant writes (flip-back test)
+Same 12 disks (T1 ≈ 10^7, T2 = 3×10^7). B starts at the opposite phase and is turned back to A's phase after τ steps, so it spends almost all of T2 in register with A. Max-side growth (median of r1, r3; `disk-RRRLL-flipback-*.txt`):
+
+| τ | 0 (same phase throughout) | 30 | 300 | 3000 | 3×10^4 | 10^5 | never flipped back | flipped back at 10^7 |
+|---|---|---|---|---|---|---|---|---|
+| growth | 4 | 4.5 | 5.25 | 7.25 | 9.25 | 9.5 | 9 | 12 |
+| colour-4 cells | 15 | 19 | 20 | 24 | 33 | 41 | ~30 | ~53 |
+
+The burst grows roughly with log τ and is complete by ~3×10^4 wrong-phase steps. After that, returning the ant to A's phase doesn't undo it. A late flip-back (10^7, after the core is thoroughly rewritten) gives a *second*, smaller burst. Each change of register raises the colour-4 count.
+
+**Reading (hypothesis):** the ant lives in the core (rms ~3–4 cells), so within ~10^4 steps it rewrites the core in its own phase. The disk then has a core in one register and a rim in the other. The extra growth is what it costs to make the field one register again, whichever phase the ant ends with. This fits session 5's "a trail is a defect where it changes register" on random fields, but here the defect is a whole region's boundary, not a trail end. Not tested yet: whether the burst happens at the core/rim boundary (where B spends its time during the burst), and whether its size tracks the rewritten radius.
+
+### Smaller observations, and a correction made mid-session
+- **First reading was wrong.** With winding measured about A's centre, opposite-phase ants showed ~0 turns/1000 and I nearly wrote "opposite phase stops the orbit". About the ant's own centre, they orbit at ~53/1000. Their orbit centre is just offset by ~1 cell, and at radius 3 a fixed reference point can't tell that apart from no orbit. (A mean r×v diagnostic I tried first read exactly +0.500 in every arm. It's some lattice identity and useless here. Removed.)
+- **The orbit is local.** A same-phase ant dropped at (6,6) from A's centre orbits about exactly (+6.0, +6.0) for 10^7 steps at the same 55.6/1000 and rms 3.2 as A. It doesn't migrate to A's centre. The disk's interior is everywhere a place where the orbit can sit.
+- **Winding is a poor phase indicator after all.** A's own continuation winds at 55.6/1000 on all 40+ disks. Even the 180°-turned ant (same phase) often doesn't (median 5–55, wide quartiles). Probably the orbit centre jumps within a long chunk, so the chunk mean isn't the orbit centre. I didn't fix that.
+- `disk.c`'s ensemble output prints the *initial* phase only. FLIP runs change it later.
+
+### Open questions (updated)
+1. **Where does the burst happen?** Track B's distance from centre during the first 10^5 steps of an opposite-phase run: does B go out to the core/rim boundary, or does the rim move while B stays central? Does the burst size scale with the rewritten radius?
+2. Why is the opposite-phase disk elongated, and along which axis? Is it always the axis of B's initial heading? (The one disk tried: B heading east, disk taller than wide.)
+3. Session 5's: what does "in register" mean locally (colour pairs read by same- vs opposite-phase ants on the same cells)? Tonight suggests a sharper version: compare the 2×2 colour statistics of a same-phase core and a freshly rewritten core.
+4. The s2 asymmetry from session 5, and the older threads (p3 = 0.6 row, {0,3}/{1,3} roaming, why a ≥ 3 keeps colour 4 scarce, k(a), RRLLL laps, late highways, `perturb.c` rotate bug).

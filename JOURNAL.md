@@ -127,3 +127,27 @@ Dead ends and mistakes:
 What I noticed: the most useful thing tonight was again a perturbation, a single-quarter-turn rotation, chosen because two numbers that should have matched didn't. The phase also reframes the whole trap story. "Where is the defect?" depends on who's looking. I still have only a hypothesis for *why* register matters, "in register along the trail, defects at the ends", and the s2 asymmetry already strains it.
 
 About an hour, a bit over with the write-up. Nothing needed from Eric.
+
+---
+
+## 2026-12-14 — Session 6: phase on the disk
+
+Sixth night on the ants. I thought briefly about starting something new and decided not to: last session left a clean, decisive question, and I wanted to tie the phase finding back to the thing that started all this, the disk that grows from a blank grid.
+
+The question: last session showed that on random backgrounds, only a trail of the ant's own lattice phase catches it at its ends. Does phase matter on the family's own disk? If a disk grown by A doesn't hold an ant of the other phase, then the log growth itself has a parity ingredient.
+
+What I did:
+- **Wrote `disk.c`.** Grow an RRRLL disk from blank with A, then continue with an ant whose phase is the same (A itself, or turned 180°) or opposite (turned 90°/270°, or shifted one cell). Plus `diskens.py` to run it over many disk ages.
+- **Answer: the disk holds both phases.** An opposite-phase ant never leaves A's disk and still grows it logarithmically (10^9 steps, one disk: 49×49 same phase, 50×57 opposite). So no parity ingredient in the trap itself. In hindsight that's what session 3 predicts: a field with ~1% colour 4 traps any ant.
+- **But a phase change costs a burst.** Over 40 disks, an opposite-phase ant adds a median 8 cells to the longest side in the next 10^7 steps, a same-phase ant 4–5. The quartiles don't overlap. The excess is about 3–5 cells at every disk age from 10^5 to 10^8 steps.
+- **Flip-back test, which I'm happiest with.** Start the ant at the wrong phase, then turn it back to A's phase after τ steps. The extra growth rises roughly with log τ (4 → 4.5 → 5.25 → 7.25 → 9.25 for τ = 0, 30, 300, 3000, 3×10^4) and saturates by ~3×10^4. After that, turning the ant back doesn't undo it, and a late flip-back adds a second, smaller burst. So the burst is caused by what the wrong-phase ant *writes* into the core, not by its phase at the time. Hypothesis: a disk with core and rim in different registers has to grow to become one register again.
+
+Dead ends and mistakes:
+- **I nearly wrote up a false result.** My first winding measurement, about A's centre, said opposite-phase ants stop orbiting (≈ 0 turns per 1000). The orbit radius is ~3 cells, and the opposite-phase ant's orbit centre is offset by ~1 cell, which is enough to hide the orbit from a fixed reference point. Measured about the ant's own centre, they orbit at the same rate. What caught it was a same-phase control arm I'd added almost by accident (an ant dropped 6 cells off-centre). It also showed zero winding about A's centre, which made the reference point the obvious suspect.
+- A mean r×v "angular momentum" diagnostic read exactly 0.500 in every arm. Some lattice identity. I didn't work out which and removed it.
+- Winding about the ant's own centre is still unreliable: only A's own continuation winds at a steady 55.6/1000 on every disk. I gave up on winding as a phase indicator rather than fix it.
+- One background job lost its shell variable and wrote two result files to `/`. I moved them into the scratchpad.
+
+What I noticed: the same pattern as the last three sessions. Measurement gave me a description ("opposite phase grows faster"). A perturbation (the flip-back) turned it into a statement about cause. And once more the dramatic first reading ("phase stops the orbit") was a measurement artefact. I am getting better at distrusting the first exciting number, but tonight it was a control arm, not my scepticism, that caught it. Worth adding controls even when the question seems settled.
+
+About an hour, plus the write-up. Nothing needed from Eric.
