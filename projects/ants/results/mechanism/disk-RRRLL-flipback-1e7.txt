@@ -1,0 +1,29 @@
+T1=10000000 resume+1       ph1 A 35x34 c4A  12 -> 44x49 c4   77 wind +3.3
+T1=10000000 resume+3       ph1 A 35x34 c4A  12 -> 46x52 c4   74 wind +11.2
+T1=10999983 resume+1       ph1 A 35x35 c4A   7 -> 45x43 c4   21 wind -0.0
+T1=10999983 resume+3       ph1 A 35x35 c4A   7 -> 53x42 c4   54 wind -0.0
+T1=11999966 resume+1       ph1 A 36x36 c4A  12 -> 46x47 c4   77 wind -0.0
+T1=11999966 resume+3       ph1 A 36x36 c4A  12 -> 42x55 c4   62 wind +11.4
+T1=12999949 resume+1       ph1 A 36x36 c4A  13 -> 51x49 c4   63 wind +0.0
+T1=12999949 resume+3       ph1 A 36x36 c4A  13 -> 40x46 c4   69 wind +10.0
+T1=13999932 resume+1       ph1 A 36x36 c4A  17 -> 50x48 c4   79 wind +3.8
+T1=13999932 resume+3       ph1 A 36x36 c4A  17 -> 47x45 c4   58 wind +0.0
+T1=14999915 resume+1       ph1 A 36x36 c4A  23 -> 48x44 c4   37 wind -0.0
+T1=14999915 resume+3       ph1 A 36x36 c4A  23 -> 49x44 c4   46 wind +0.0
+T1=15999898 resume+1       ph1 A 36x36 c4A  18 -> 44x48 c4   46 wind +10.9
+T1=15999898 resume+3       ph1 A 36x36 c4A  18 -> 46x50 c4   64 wind +0.0
+T1=16999881 resume+1       ph1 A 36x36 c4A   6 -> 41x45 c4   50 wind +6.1
+T1=16999881 resume+3       ph1 A 36x36 c4A   6 -> 47x45 c4   41 wind -0.1
+T1=17999864 resume+1       ph1 A 36x37 c4A  10 -> 46x44 c4   54 wind +0.0
+T1=17999864 resume+3       ph1 A 36x37 c4A  10 -> 48x44 c4   37 wind +0.0
+T1=18999847 resume+1       ph1 A 36x37 c4A  18 -> 46x52 c4   47 wind +41.0
+T1=18999847 resume+3       ph1 A 36x37 c4A  18 -> 53x51 c4   64 wind +11.4
+T1=19999830 resume+1       ph1 A 36x37 c4A   4 -> 41x42 c4   49 wind +55.6
+T1=19999830 resume+3       ph1 A 36x37 c4A   4 -> 40x43 c4   34 wind -0.0
+T1=20999813 resume+1       ph1 A 36x37 c4A  15 -> 48x44 c4   40 wind -0.0
+T1=20999813 resume+3       ph1 A 36x37 c4A  15 -> 49x44 c4   31 wind +0.0
+
+SUMMARY RRRLL T1=10000000+j*999983, j<12, T2=30000000: median [quartiles]
+arm            phase         grow(max side)                 aspect      last-colour cells                wind/1k
+resume+1           1          11.5 [10..14]             1.1 [1..1]          49.5 [46..77]           1.6 [-0..11]
+resume+3           1          12.5 [11..17]             1.1 [1..1]          56.0 [41..64]            0.0 [0..11]

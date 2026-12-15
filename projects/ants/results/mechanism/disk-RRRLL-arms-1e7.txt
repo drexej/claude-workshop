@@ -1,0 +1,62 @@
+A: T1=10000000 box 35x34 [-17..17]x[-16..17] centre (0.50,0.50) end (0,0) heading 0 phase 0
+A: 12 cells of colour 4. A box colours: 0.355 0.228 0.211 0.196 0.010
+ARM resume+0 start (0,0) heading 0 phase 0
+  t=1000       union   35x34   own   13x17   ctr (  -0.3,  +0.4) rms/own   3.0 rms/A   3.0 out 0.000 wind/1k +54.22 c4 24
+  t=10000      union   35x34   own   18x19   ctr (  +0.0,  -0.1) rms/own   3.1 rms/A   3.1 out 0.000 wind/1k +54.11 c4 13
+  t=100000     union   35x34   own   25x28   ctr (  -0.0,  -0.0) rms/own   3.2 rms/A   3.2 out 0.000 wind/1k +55.50 c4 2
+  t=1000000    union   35x35   own   34x34   ctr (  -0.0,  +0.0) rms/own   3.2 rms/A   3.2 out 0.000 wind/1k +55.83 c4 4
+  t=10000000   union   36x37   own   36x37   ctr (  -0.0,  -0.0) rms/own   3.2 rms/A   3.2 out 0.000 wind/1k +55.62 c4 5
+ARM resume+1 start (0,0) heading 1 phase 1
+  t=1000       union   35x34   own   14x21   ctr (  -0.6,  +0.6) rms/own   3.9 rms/A   4.0 out 0.000 wind/1k  -8.00 c4 10
+  t=10000      union   35x34   own   23x26   ctr (  -0.9,  +0.2) rms/own   3.5 rms/A   3.6 out 0.000 wind/1k +53.02 c4 16
+  t=100000     union   35x34   own   33x30   ctr (  -0.7,  +0.4) rms/own   3.8 rms/A   3.9 out 0.000 wind/1k +51.90 c4 16
+  t=1000000    union   36x37   own   35x37   ctr (  -0.8,  +0.3) rms/own   3.7 rms/A   3.8 out 0.000 wind/1k +53.41 c4 33
+  t=10000000   union   37x43   own   37x43   ctr (  -0.8,  +0.3) rms/own   3.7 rms/A   3.8 out 0.000 wind/1k +53.34 c4 35
+ARM resume+2 start (0,0) heading 2 phase 0
+  t=1000       union   35x34   own   12x13   ctr (  -1.0,  -1.6) rms/own   2.6 rms/A   3.2 out 0.000 wind/1k  +0.00 c4 12
+  t=10000      union   35x34   own   20x22   ctr (  -0.9,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +55.78 c4 13
+  t=100000     union   35x34   own   28x27   ctr (  -1.0,  -1.0) rms/own   3.2 rms/A   3.4 out 0.000 wind/1k +55.44 c4 5
+  t=1000000    union   35x36   own   32x36   ctr (  -1.0,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +55.49 c4 18
+  t=10000000   union   37x37   own   37x37   ctr (  -1.0,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +55.72 c4 11
+ARM resume+3 start (0,0) heading 3 phase 1
+  t=1000       union   35x34   own   13x21   ctr (  +0.0,  -0.0) rms/own   3.8 rms/A   3.8 out 0.000 wind/1k  +0.22 c4 14
+  t=10000      union   35x34   own   22x26   ctr (  +0.1,  -1.0) rms/own   3.3 rms/A   3.4 out 0.000 wind/1k +55.19 c4 22
+  t=100000     union   35x35   own   30x35   ctr (  +0.1,  -0.7) rms/own   3.7 rms/A   3.8 out 0.000 wind/1k +53.59 c4 41
+  t=1000000    union   36x37   own   35x37   ctr (  +0.1,  -0.7) rms/own   3.7 rms/A   3.8 out 0.000 wind/1k +53.62 c4 25
+  t=10000000   union   36x44   own   36x44   ctr (  +0.1,  -0.8) rms/own   3.7 rms/A   3.8 out 0.000 wind/1k +53.71 c4 43
+ARM at(0,0,0) start (1,0) heading 0 phase 1
+  t=1000       union   35x34   own   17x21   ctr (  +1.5,  +0.5) rms/own   4.0 rms/A   4.3 out 0.000 wind/1k +49.75 c4 17
+  t=10000      union   35x34   own   22x24   ctr (  +1.0,  +0.1) rms/own   3.3 rms/A   3.5 out 0.000 wind/1k +54.56 c4 16
+  t=100000     union   35x35   own   28x31   ctr (  +1.2,  +0.6) rms/own   3.9 rms/A   4.1 out 0.000 wind/1k  +0.02 c4 17
+  t=1000000    union   36x37   own   34x37   ctr (  +1.1,  +0.5) rms/own   3.9 rms/A   4.1 out 0.000 wind/1k +51.92 c4 27
+  t=10000000   union   37x44   own   37x44   ctr (  +1.2,  +0.5) rms/own   3.9 rms/A   4.1 out 0.000 wind/1k +51.78 c4 24
+ARM at(1,0,0) start (2,0) heading 0 phase 0
+  t=1000       union   35x34   own   13x18   ctr (  +1.9,  +0.0) rms/own   3.2 rms/A   3.7 out 0.000 wind/1k +53.62 c4 16
+  t=10000      union   35x34   own   20x22   ctr (  +2.0,  +0.0) rms/own   3.2 rms/A   3.8 out 0.000 wind/1k +54.43 c4 27
+  t=100000     union   35x34   own   27x28   ctr (  +2.0,  -0.0) rms/own   3.2 rms/A   3.8 out 0.000 wind/1k +55.60 c4 6
+  t=1000000    union   36x35   own   34x34   ctr (  +2.0,  -0.0) rms/own   3.2 rms/A   3.8 out 0.000 wind/1k +55.58 c4 22
+  t=10000000   union   38x36   own   37x36   ctr (  +2.0,  -0.0) rms/own   3.2 rms/A   3.8 out 0.000 wind/1k +55.61 c4 19
+ARM at(0,0,1) start (1,0) heading 1 phase 0
+  t=1000       union   35x34   own   13x17   ctr (  -0.2,  +0.4) rms/own   3.0 rms/A   3.0 out 0.000 wind/1k +54.01 c4 22
+  t=10000      union   35x34   own   21x20   ctr (  -0.0,  -0.1) rms/own   3.1 rms/A   3.1 out 0.000 wind/1k +55.63 c4 12
+  t=100000     union   35x34   own   25x28   ctr (  +0.0,  +0.0) rms/own   3.2 rms/A   3.2 out 0.000 wind/1k +55.51 c4 6
+  t=1000000    union   36x35   own   35x34   ctr (  -0.0,  +0.0) rms/own   3.2 rms/A   3.2 out 0.000 wind/1k +55.80 c4 12
+  t=10000000   union   36x37   own   36x37   ctr (  -0.0,  +0.0) rms/own   3.2 rms/A   3.2 out 0.000 wind/1k +55.55 c4 11
+ARM at(0,0,3) start (1,0) heading 3 phase 0
+  t=1000       union   35x34   own   15x18   ctr (  +0.8,  -0.8) rms/own   3.5 rms/A   3.7 out 0.000 wind/1k +47.00 c4 13
+  t=10000      union   35x34   own   20x24   ctr (  +1.0,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +54.70 c4 7
+  t=100000     union   35x34   own   27x28   ctr (  +1.0,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +55.93 c4 2
+  t=1000000    union   36x35   own   34x35   ctr (  +1.0,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +55.55 c4 21
+  t=10000000   union   37x37   own   37x37   ctr (  +1.0,  -1.0) rms/own   3.2 rms/A   3.5 out 0.000 wind/1k +55.64 c4 8
+ARM at(5,5,0) start (6,5) heading 0 phase 1
+  t=1000       union   35x34   own   14x20   ctr (  +4.0,  +7.0) rms/own   3.8 rms/A   8.9 out 0.000 wind/1k +12.11 c4 11
+  t=10000      union   35x35   own   22x22   ctr (  +3.6,  +7.3) rms/own   4.0 rms/A   9.1 out 0.001 wind/1k  +9.77 c4 32
+  t=100000     union   36x36   own   28x27   ctr (  +3.6,  +7.4) rms/own   4.0 rms/A   9.1 out 0.001 wind/1k +11.27 c4 22
+  t=1000000    union   37x39   own   34x33   ctr (  +3.5,  +7.5) rms/own   3.9 rms/A   9.1 out 0.002 wind/1k +10.96 c4 11
+  t=10000000   union   40x43   own   39x43   ctr (  +3.6,  +7.4) rms/own   4.0 rms/A   9.1 out 0.002 wind/1k +11.03 c4 32
+ARM at(5,6,0) start (6,6) heading 0 phase 0
+  t=1000       union   35x34   own   14x17   ctr (  +5.7,  +6.2) rms/own   3.2 rms/A   9.0 out 0.000 wind/1k +55.88 c4 14
+  t=10000      union   35x35   own   21x22   ctr (  +6.0,  +6.1) rms/own   3.3 rms/A   9.1 out 0.001 wind/1k +52.67 c4 18
+  t=100000     union   36x35   own   26x28   ctr (  +6.0,  +6.0) rms/own   3.2 rms/A   9.1 out 0.000 wind/1k +55.10 c4 11
+  t=1000000    union   38x38   own   31x32   ctr (  +6.0,  +6.0) rms/own   3.2 rms/A   9.1 out 0.001 wind/1k +55.75 c4 16
+  t=10000000   union   41x41   own   40x39   ctr (  +6.0,  +6.0) rms/own   3.2 rms/A   9.1 out 0.001 wind/1k +55.63 c4 9

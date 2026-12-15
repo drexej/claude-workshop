@@ -1,0 +1,71 @@
+T1=100000 resume+0       ph0 A 21x21 c4A   8 -> 38x39 c4   15 wind +55.6
+T1=100000 resume+1       ph1 A 21x21 c4A   8 -> 39x43 c4   27 wind +0.0
+T1=100000 resume+2       ph0 A 21x21 c4A   8 -> 38x38 c4    8 wind +55.6
+T1=100000 resume+3       ph1 A 21x21 c4A   8 -> 41x44 c4   38 wind +0.0
+T1=109973 resume+0       ph0 A 22x22 c4A  25 -> 38x39 c4   16 wind +55.6
+T1=109973 resume+1       ph1 A 22x22 c4A  25 -> 48x44 c4   29 wind -0.0
+T1=109973 resume+2       ph0 A 22x22 c4A  25 -> 38x40 c4   15 wind +0.0
+T1=109973 resume+3       ph1 A 22x22 c4A  25 -> 47x44 c4   31 wind +0.0
+T1=119946 resume+0       ph0 A 22x22 c4A   7 -> 38x39 c4    9 wind +55.6
+T1=119946 resume+1       ph1 A 22x22 c4A   7 -> 40x40 c4   13 wind +5.2
+T1=119946 resume+2       ph0 A 22x22 c4A   7 -> 40x39 c4   15 wind +0.0
+T1=119946 resume+3       ph1 A 22x22 c4A   7 -> 39x41 c4    5 wind -0.0
+T1=129919 resume+0       ph0 A 22x22 c4A   2 -> 38x39 c4   13 wind +55.6
+T1=129919 resume+1       ph1 A 22x22 c4A   2 -> 38x39 c4   13 wind -0.1
+T1=129919 resume+2       ph0 A 22x22 c4A   2 -> 38x40 c4   15 wind -0.1
+T1=129919 resume+3       ph1 A 22x22 c4A   2 -> 39x38 c4   28 wind +55.7
+T1=139892 resume+0       ph0 A 22x22 c4A   5 -> 38x39 c4   21 wind +55.6
+T1=139892 resume+1       ph1 A 22x22 c4A   5 -> 42x38 c4   17 wind -0.1
+T1=139892 resume+2       ph0 A 22x22 c4A   5 -> 39x40 c4    9 wind +10.3
+T1=139892 resume+3       ph1 A 22x22 c4A   5 -> 42x40 c4   29 wind +0.0
+T1=149865 resume+0       ph0 A 22x22 c4A   7 -> 38x39 c4   18 wind +55.6
+T1=149865 resume+1       ph1 A 22x22 c4A   7 -> 42x39 c4   24 wind +11.0
+T1=149865 resume+2       ph0 A 22x22 c4A   7 -> 40x38 c4   17 wind -0.0
+T1=149865 resume+3       ph1 A 22x22 c4A   7 -> 43x39 c4   14 wind +0.0
+T1=159838 resume+0       ph0 A 22x22 c4A   4 -> 38x39 c4   11 wind +55.6
+T1=159838 resume+1       ph1 A 22x22 c4A   4 -> 41x38 c4   15 wind +55.0
+T1=159838 resume+2       ph0 A 22x22 c4A   4 -> 39x39 c4   25 wind +55.6
+T1=159838 resume+3       ph1 A 22x22 c4A   4 -> 41x38 c4   15 wind +54.2
+T1=169811 resume+0       ph0 A 22x22 c4A  11 -> 38x39 c4   25 wind +55.6
+T1=169811 resume+1       ph1 A 22x22 c4A  11 -> 42x43 c4   25 wind -0.0
+T1=169811 resume+2       ph0 A 22x22 c4A  11 -> 39x39 c4   17 wind -0.0
+T1=169811 resume+3       ph1 A 22x22 c4A  11 -> 41x43 c4   30 wind +0.2
+T1=179784 resume+0       ph0 A 22x22 c4A  13 -> 38x39 c4   22 wind +55.6
+T1=179784 resume+1       ph1 A 22x22 c4A  13 -> 43x44 c4   29 wind +0.0
+T1=179784 resume+2       ph0 A 22x22 c4A  13 -> 38x38 c4   13 wind -0.1
+T1=179784 resume+3       ph1 A 22x22 c4A  13 -> 43x44 c4   32 wind +51.6
+T1=189757 resume+0       ph0 A 23x22 c4A   4 -> 38x39 c4   17 wind +55.6
+T1=189757 resume+1       ph1 A 23x22 c4A   4 -> 40x40 c4   24 wind +53.5
+T1=189757 resume+2       ph0 A 23x22 c4A   4 -> 38x38 c4   22 wind +55.6
+T1=189757 resume+3       ph1 A 23x22 c4A   4 -> 40x40 c4   13 wind +54.8
+T1=199730 resume+0       ph0 A 24x22 c4A   5 -> 38x39 c4   18 wind +55.6
+T1=199730 resume+1       ph1 A 24x22 c4A   5 -> 39x41 c4    9 wind +0.0
+T1=199730 resume+2       ph0 A 24x22 c4A   5 -> 38x38 c4   27 wind -0.1
+T1=199730 resume+3       ph1 A 24x22 c4A   5 -> 40x42 c4   19 wind +12.9
+T1=209703 resume+0       ph0 A 24x23 c4A  14 -> 38x39 c4   14 wind +55.6
+T1=209703 resume+1       ph1 A 24x23 c4A  14 -> 39x44 c4   18 wind +0.0
+T1=209703 resume+2       ph0 A 24x23 c4A  14 -> 40x39 c4   34 wind -0.0
+T1=209703 resume+3       ph1 A 24x23 c4A  14 -> 39x43 c4   29 wind -0.0
+T1=219676 resume+0       ph0 A 24x23 c4A   6 -> 38x39 c4   13 wind +55.6
+T1=219676 resume+1       ph1 A 24x23 c4A   6 -> 39x41 c4   18 wind +11.3
+T1=219676 resume+2       ph0 A 24x23 c4A   6 -> 40x38 c4    8 wind -0.0
+T1=219676 resume+3       ph1 A 24x23 c4A   6 -> 39x43 c4   42 wind +0.0
+T1=229649 resume+0       ph0 A 24x23 c4A   2 -> 38x39 c4   19 wind +55.6
+T1=229649 resume+1       ph1 A 24x23 c4A   2 -> 38x40 c4   21 wind +0.0
+T1=229649 resume+2       ph0 A 24x23 c4A   2 -> 38x40 c4   14 wind +0.0
+T1=229649 resume+3       ph1 A 24x23 c4A   2 -> 38x38 c4    6 wind +55.6
+T1=239622 resume+0       ph0 A 24x24 c4A  19 -> 38x39 c4   16 wind +55.6
+T1=239622 resume+1       ph1 A 24x24 c4A  19 -> 39x46 c4   39 wind +10.0
+T1=239622 resume+2       ph0 A 24x24 c4A  19 -> 38x38 c4   22 wind +55.6
+T1=239622 resume+3       ph1 A 24x24 c4A  19 -> 40x46 c4   25 wind -0.0
+T1=249595 resume+0       ph0 A 24x24 c4A  18 -> 38x39 c4   16 wind +55.6
+T1=249595 resume+1       ph1 A 24x24 c4A  18 -> 40x45 c4   28 wind +0.0
+T1=249595 resume+2       ph0 A 24x24 c4A  18 -> 38x40 c4    1 wind -0.0
+T1=249595 resume+3       ph1 A 24x24 c4A  18 -> 42x46 c4   25 wind +9.4
+
+SUMMARY RRRLL T1=100000+j*9973, j<16, T2=30000000: median [quartiles]
+arm            phase         grow(max side)                 aspect      last-colour cells                wind/1k
+resume+0           0          17.0 [15..17]             1.0 [1..1]          16.0 [14..19]          55.6 [56..56]
+resume+1           1          20.0 [17..22]             1.1 [1..1]          22.5 [17..28]            0.0 [0..11]
+resume+2           0          16.5 [16..18]             1.0 [1..1]          15.0 [13..22]           0.0 [-0..56]
+resume+3           1          19.5 [19..22]             1.1 [1..1]          26.5 [15..31]            0.1 [0..54]
