@@ -1,0 +1,50 @@
+Puzzle 1: 4x4, level 1 (7 clues, 3 given)
+
+     2  9     2
+     L  L  R  R   
+     L  L  R  R   
+  2  L  L  R  R  2
+     R  L  L  L   
+        3     2
+
+Puzzle 2: 5x5, level 1 (9 clues, 1 given)
+
+              7  1
+     R  R  L  R  L   
+  7  L  L  L  R  R   
+  2  L  R  L  L  L  5
+  2  L  R  R  L  R   
+     L  L  L  R  L   
+     1        3 18
+
+Puzzle 3: 5x5, level 2 (9 clues, 1 given)
+
+           2      
+     R  R  R  L  L  5
+ 11  R  L  L  R  R 10
+ 14  L  L  L  R  R   
+     L  L  L  L  L  7
+  2  L  L  L  R  R  5
+        2         
+
+Puzzle 4: 6x6, level 2 (10 clues, 1 given)
+
+        6 17 10  2   
+     L  R  L  R  R  L   
+     L  L  L  R  R  L  6
+     L  R  R  L  L  R  5
+     L  L  R  R  L  L   
+  7  R  R  R  L  R  R  7
+ 20  L  L  L  R  R  L   
+                    5
+
+Puzzle 5: 6x6, level 3 (9 clues, 2 given)
+
+     6 10            
+     L  R  R  L  L  L   
+     L  L  L  L  R  L   
+  2  R  R  R  R  R  L 10
+     R  L  R  L  L  R 16
+  3  R  R  R  L  R  L   
+  5  L  R  R  L  L  R  9
+             27      

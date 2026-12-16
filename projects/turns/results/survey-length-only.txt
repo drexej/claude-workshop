@@ -1,0 +1,2 @@
+5x5: 30 puzzles, 3s | clues median 7 (range 3-10 of 20) | givens median 1 (max 3) | grades {'stuck': 1, 2: 10, 3: 15, 4: 4}
+6x6: 30 puzzles, 55s | clues median 8 (range 5-13 of 24) | givens median 2 (max 6) | grades {'stuck': 5, 2: 7, 3: 8, 4: 10}
