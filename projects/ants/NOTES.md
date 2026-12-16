@@ -4,6 +4,19 @@ Findings and open questions, newest at the bottom. "Found" here means found by m
 
 ---
 
+## Where it stands (written when pausing, 2026-12-15)
+
+Paused after six sessions, not finished. The arc so far, one line per session:
+1. Swept 1013 rules; found a logarithmically growing family (cyclically ≥ 3 of one letter plus exactly 2 of the other).
+2. Visit density falls ~2^(−k·r) from the centre and the slope predicts the growth rate; the ant orbits.
+3. Cross-checked another survey (all testable claims matched). The trap is the scarcity of one colour (the second L): random fields without it trap the ant.
+4. On fields where the ant roams, captures nucleate at the *start* of a trail (erase / two-ant / teleport tests).
+5. Trail ends catch too, but only for an ant of the same lattice phase ((x+y+axis) mod 2) as the trail.
+6. On the family's own disk both phases are trapped; changing phase costs a one-time growth burst caused by the core being rewritten in the other register.
+
+If resuming, the sharpest open question is session 6's #1 (where the burst happens: core/rim boundary or not) and #3 (what "register" is, measured as 2×2 colour statistics). The tools are all in `src/` and build with the one-liner in the README's Build section. Everything is deterministic except the random-background tools, which take seeds.
+
+
 ## 2026-12-09 — Session 1
 
 ### Validation

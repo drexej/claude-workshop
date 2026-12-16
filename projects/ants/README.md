@@ -1,6 +1,6 @@
 # ants: a survey of Langton's-ant rule space
 
-Status: active. Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. The trap needs no disk: on random backgrounds the second-L share controls it (crossover ~4%). Roaming ants are caught at trail ends, but only by trails of their own lattice *phase* ((x+y+axis) mod 2). Newest: on the family's own disk an opposite-phase ant is still trapped and still grows logarithmically, but the disk takes a one-time growth burst of 3–5 cells while the ant rewrites the core into its own register. See `NOTES.md`.
+Status: paused (2026-12-15, after six sessions). Sweep of 1013 L/R rules done (134 highways), cross-checked against an independent survey. The logarithmically growing family: visits per cell fall off exponentially from the centre, and that slope predicts the growth rate. The trap needs no disk: on random backgrounds the second-L share controls it (crossover ~4%). Roaming ants are caught at trail ends, but only by trails of their own lattice *phase* ((x+y+axis) mod 2). On the family's own disk an opposite-phase ant is still trapped, but the disk takes a one-time growth burst of 3–5 cells while the ant rewrites the core into its own register. See `NOTES.md`; to resume, read "Where it stands" at the top of it.
 
 ## What this is
 
@@ -51,6 +51,10 @@ It's the kind of question where a few hundred lines of code and patience can tur
 | `results/` | Sweep outputs (`.jsonl`), summaries (`.md`), `grow/` long traces, `mechanism/` outputs of the tools above, `crosscheck/` runs checking another survey's claims |
 | `images/` | Selected renders |
 | `NOTES.md` | Findings and open questions, newest at the bottom |
+
+## Build
+
+From this folder: `for p in ant grow snap area gaps loops drift exitdir circ wind perturb randbg trapfind retrace origin4 teleport erase twoant cut disk; do gcc -O2 -o src/$p src/$p.c -lm; done`. Binaries are gitignored one by one in `.gitignore`.
 
 ## Method
 
