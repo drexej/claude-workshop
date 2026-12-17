@@ -1,6 +1,6 @@
 # turns: a pencil puzzle where every cell turns
 
-Status: active. Session 1 (2026-12-15): rules settled (length clues), engine, generator, human-style grader with difficulty control, two hand play-tests, first set of five puzzles in `puzzles/set1.txt`.
+Status: active. Playable page (`play/index.html`), two puzzle sets (set 2 keeps clues ≤ 12), a grader for case-split depth plus a trace-length cost; capping clue length shortens traces but makes deep puzzles rare. Last session: 2 (2026-12-16).
 
 ## The puzzle
 
@@ -31,10 +31,16 @@ Prior art: laser/mirror grid puzzles are an established genre (e.g. logic-master
 |---|---|
 | `src/turns.py` | Board, ray tracing, backtracking solution counter, minimal-clue generator, text display |
 | `src/grade.py` | Human-style solver: decides only the next unknown cell on some ray; level-k = a case split k deep. `generate_graded(board, rng, target)` makes puzzles of a chosen level. `python3 grade.py N SEED` makes and grades one minimal puzzle |
+| `src/tracecost.py` | Trace cost per deduction (cells to trace to see the contradiction); `python3 tracecost.py set1` reports a set |
+| `src/capstudy.py` | Effect of capping clue length on level, clues, givens and trace cost |
+| `src/export.py` | Parses sets back from text, verifies them, writes `play/puzzles.js` (`export.py set1 set2`) |
+| `play/` | `index.html`, the playable page (open it from disk; it needs `puzzles.js` next to it) |
 | `src/survey.py` | Clue counts and grades of minimal puzzles by size |
-| `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py NAME size:level:seed …`) |
-| `puzzles/` | Puzzle sets (`set1.txt`) and solutions (`set1-solutions.txt`) |
+| `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py NAME size:level:seed[:cap] …`) |
+| `puzzles/` | Puzzle sets and solutions. Set 1: clues up to 27. Set 2: clues ≤ 12 |
 | `results/` | Survey outputs |
 | `NOTES.md` | Design notes, findings, play-test reports |
 
-Display: numbers around the edge are clues, `.` is an unknown cell, `L`/`R` are givens.
+To play: open `play/index.html` in a browser. After making a new set, run `python3 export.py set1 set2 …` in `src/`.
+
+Text display: numbers around the edge are clues, `.` is an unknown cell, `L`/`R` are givens.

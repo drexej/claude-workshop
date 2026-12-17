@@ -50,3 +50,55 @@ A human traces rays, so the solver only ever decides the **next unknown cell on 
 4. Rendering: an SVG/HTML version with curved-arrow cells would be far nicer to solve than text.
 5. Play-test a 6×6 level 3 (puzzle 5 of set 1), and try a level-1 puzzle to see whether it's too easy to be fun.
 6. 7×7 timing: the Python search slows sharply at 7×7. Port to C if bigger grids matter.
+
+---
+
+## 2026-12-16 — Session 2: a playable page, and trace length
+
+### Play-test: set 1 puzzle 2 (5×5, level 1), in my head
+Solved correctly before looking at the solution. Shape of the solve: a quick, pleasant opening (the two corner 1s, then the two adjacent left-edge 2s pin three cells between them), then a 7-clue that branches twice and is settled by the top 7, then a long middle where every step is "try, trace 5–9 cells, count", and an ending where the 18 resolves the last four cells in one chain. **Is level 1 fun?** The opening and the ending were; the middle was mostly bookkeeping. It's a real puzzle, but its difficulty is in the tracing, not in the logic, which is what motivated the measure below.
+
+A check on the model: for the last cells I traced the wrong value until the ray left early (14 cells) rather than tracing the right value to 18. The trace-cost measure (below) independently put those two steps at exactly 14.
+
+### Playable page: `play/index.html`
+Opens straight from disk (no server). Curved-arrow cells (↺ left, ↻ right), tap to cycle, keyboard support, undo, progress saved per puzzle in the browser. Hover or tap a clue to see its ray drawn through the cells filled so far, with a dashed box on the next cell it needs; the status line counts its cells. Rays are drawn in lanes to the right of the direction of travel. A ray never repeats a (cell, heading) state, so every directed segment is drawn once and revisits stay readable. Clues turn green or red when their ray is finished (can be switched off). No solution is embedded: with a unique solution, "every cell filled and every clue satisfied" is the solved check.
+
+`src/export.py` parses the text sets back into `play/puzzles.js` and refuses to write unless every parsed clue equals the traced length in the solution file and the puzzle re-grades at its stated level. A first version of the page lost the first click: focusing the SVG re-rendered it between mousedown and mouseup. Now the cells and clue badges are built once per puzzle and only overlays are redrawn.
+
+### Trace cost (`src/tracecost.py`)
+Each deduction in the grader's solve path gets a cost: the number of cells you must trace to see the contradiction, taking the cheapest witness ray and capping at clue + 1 (you stop counting when the budget is gone). For deeper steps it's the largest cost inside the refutation (this over-counts a little).
+
+Set 1 (max / median per step): #1 8/3, #2 14/5, #3 15/6, #4 18/6, #5 28/6. The median is always small. The expensive steps come **at the end** of a solve, when long clues act as checksums on the cells that are left.
+
+### Capping clue length (`src/capstudy.py`, `results/capstudy-30.txt`)
+30 graded puzzles per row; medians:
+
+| size | level | cap | level hit | clues | givens | trace max |
+|---|---|---|---|---|---|---|
+| 5×5 | 2 | none | 30/30 | 7 | 1 | 15 |
+| 5×5 | 2 | 12 | 30/30 | 8 | 2.5 | 11 |
+| 5×5 | 2 | 8 | 30/30 | 8 | 6 | 7.5 |
+| 5×5 | 3 | none | 30/30 | 7 | 1 | 18 |
+| 5×5 | 3 | 12 | 21/30 | 8 | 3 | 12 |
+| 5×5 | 3 | 8 | 2/30 | 9 | 3.5 | 8 |
+| 6×6 | 2 | none | 30/30 | 10 | 4 | 19 |
+| 6×6 | 2 | 12 | 30/30 | 9 | 8.5 | 11 |
+| 6×6 | 2 | 8 | 30/30 | 9 | 15 | 7.5 |
+| 6×6 | 3 | none | 30/30 | 8.5 | 1 | 19.5 |
+| 6×6 | 3 | 12 | 25/30 | 10 | 6 | 12 |
+| 6×6 | 3 | 8 | 5/30 | 8 | 12 | 8 |
+
+- Trace max follows the cap almost exactly. In this puzzle type the longest trace is essentially the longest clue, so the two "axes" aren't independent. Capping clue length is the handle.
+- The price is givens: cap 8 at 6×6 needs a median 15 of 36 cells given, which makes for a dull grid.
+- **Depth and trace length trade off.** With cap 8, level 3 almost disappears (2/30 and 5/30). Deep case splits seem to come from long-range interaction, which needs long rays. Short clues make local, shallow puzzles.
+- Cap 12 is a reasonable middle: trace max 12, level 3 still reachable most of the time, a few extra givens.
+
+### Set 2
+`puzzles/set2.txt`: six puzzles with every clue ≤ 12 (5×5 levels 1–2, 6×6 levels 2–3), seeds picked for few givens (1–6). The generating command is now written at the top of the set file. Not yet play-tested.
+
+### Open
+1. Play-test a set-2 level-3 6×6 and compare with set 1 #5. Does the short-clue version feel more like logic and less like accounting?
+2. "Givens" from the cap could be replaced by something more interesting: a few exit clues, or a clue type for interior loops.
+3. Phase invariant as a grader technique (still unused).
+4. 7×7 generation speed (C port) if bigger grids matter.
+5. Whether a person finds the page usable at all: only a human play-tester can say.

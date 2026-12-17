@@ -56,7 +56,8 @@ body {
 main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: 0.01em; }
 .sub { color: var(--muted); margin: 0 0 20px; }
-.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+.setlabel { flex-basis: 100%; color: var(--muted); font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
 button {
   font: inherit; font-size: 0.92rem;
   background: var(--panel); color: var(--ink);
@@ -142,6 +143,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
     </table>
     <h2>Playing</h2>
     <ul>
+      <li>Set 1 has some long clues (up to 27 cells). Set 2 keeps every clue at 12 or less, so no ray is too long to follow by eye.</li>
       <li>Tap a cell to cycle blank → ↺ → ↻ → blank. Dark cells are given.</li>
       <li>Tap or hover a clue to see its ray through the cells you've filled. The line below the board counts its cells so far, and a dashed box marks the next cell the ray needs.</li>
       <li>Keyboard: arrow keys move, <kbd>L</kbd> / <kbd>R</kbd> fill, <kbd>Space</kbd> cycles, <kbd>Backspace</kbd> clears, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes.</li>
@@ -347,10 +349,18 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
   function renderPicker() {
     var box = document.getElementById("picker");
     box.innerHTML = "";
+    var lastSet = null;
     PUZ.forEach(function (entry) {
+      if (entry.set !== lastSet) {
+        lastSet = entry.set;
+        var lab = document.createElement("span");
+        lab.className = "setlabel";
+        lab.textContent = entry.set.replace(/^set/, "Set ");
+        box.appendChild(lab);
+      }
       var b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = "Puzzle " + entry.p.num + '<span class="meta">' + entry.p.w + "×" + entry.p.h + " · level " + entry.p.level + "</span>";
+      b.innerHTML = "" + entry.p.num + '<span class="meta">' + entry.p.w + "×" + entry.p.h + " · level " + entry.p.level + "</span>";
       b.setAttribute("aria-pressed", entry === cur ? "true" : "false");
       if (load(key(entry) + ":done") === "1") b.className = "done";
       b.addEventListener("click", function () { open(entry); });

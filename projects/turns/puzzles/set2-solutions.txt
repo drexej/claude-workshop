@@ -1,0 +1,65 @@
+# made with: python3 makeset.py set2 5:1:201:12 5:2:202:12 6:2:502:12 6:2:507:12 6:3:602:12 6:3:609:12
+
+Puzzle 1: 5x5, level 1 (8 clues, 1 given)
+
+     5  3     6  6
+     L  R  R  L  R   
+  2  R  R  R  R  R   
+     R  L  R  L  L   
+     L  L  L  R  L   
+     L  R  L  R  L   
+           6 11 10
+
+Puzzle 2: 5x5, level 2 (7 clues, 4 given)
+
+           2      
+  2  R  R  R  L  L  5
+  6  R  L  R  R  R  7
+     L  R  L  L  R   
+     L  R  R  R  L   
+     R  R  L  L  R   
+        6  9      
+
+Puzzle 3: 6x6, level 2 (12 clues, 2 given)
+
+       10  6    10   
+     R  L  R  L  R  L   
+     R  L  L  R  L  L  2
+  9  R  L  L  L  L  L  6
+  7  L  L  L  L  L  R   
+  2  L  L  L  L  L  L  7
+     L  L  R  L  R  R   
+        2  6  6      
+
+Puzzle 4: 6x6, level 2 (10 clues, 3 given)
+
+        6 10 11      
+     R  L  R  L  R  R   
+  3  L  R  L  L  R  L  6
+     L  L  L  R  R  R   
+     R  R  R  R  L  R  2
+  3  R  L  L  L  L  R   
+     L  R  L  L  R  L   
+        6        3  6
+
+Puzzle 5: 6x6, level 3 (10 clues, 1 given)
+
+     1    12 10     6
+     R  R  L  R  L  R   
+  7  R  R  L  R  R  R   
+ 10  L  L  R  R  R  L   
+     L  L  R  L  R  L   
+     L  R  L  R  R  L   
+     R  R  L  R  L  R 10
+     2 11     9      
+
+Puzzle 6: 6x6, level 3 (9 clues, 6 given)
+
+           6         
+     R  L  L  R  R  L  6
+  3  L  R  L  L  L  R  3
+     L  R  R  L  L  R   
+  2  L  L  L  R  R  L 10
+     L  L  L  R  L  R 11
+     L  R  L  R  R  R  2
+           6         

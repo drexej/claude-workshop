@@ -121,15 +121,18 @@ if __name__ == '__main__':
           'counts', {k: sum(1 for s in steps if s[2] == k) for k in range(1, 5)})
 
 
-def generate_graded(board, rng, target, use_exit=False, grid=None, tries=20):
+def generate_graded(board, rng, target, use_exit=False, grid=None, tries=20, cap=None):
     """Like turns.generate, but every clue removal must keep the puzzle
     solvable by grade() at level <= target. Then the first puzzle found
-    whose grade is exactly `target` is returned (or the last one tried)."""
+    whose grade is exactly `target` is returned (or the last one tried).
+    cap: if set, clues longer than this are never offered."""
     from turns import full_clues
     best = None
     for _ in range(tries):
         g = grid if grid is not None else board.random_grid(rng)
         clues = full_clues(board, g, use_exit, True)
+        if cap is not None:
+            clues = {p: v for p, v in clues.items() if v[1] <= cap}
         # givens: cells no ray can determine (interior loops), plus whatever
         # is needed until the full clue set solves at the target level
         givens = {}
