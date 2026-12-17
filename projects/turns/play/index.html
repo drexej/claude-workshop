@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turns puzzles</title>
+<style>
+:root {
+  --bg: #f6f3ec;
+  --panel: #fffdf8;
+  --ink: #23211c;
+  --muted: #6d685d;
+  --line: #cfc8b8;
+  --grid: #e4ddcd;
+  --accent: #2f5fb3;
+  --ray: #d9542b;
+  --ok: #2e7d4f;
+  --bad: #c0392b;
+  --focus: #2f5fb3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1a17;
+    --panel: #24231f;
+    --ink: #ece7db;
+    --muted: #a39d8f;
+    --line: #4a463d;
+    --grid: #34312b;
+    --accent: #7fa6ec;
+    --ray: #f0875f;
+    --ok: #6cc28f;
+    --bad: #ef7b6c;
+    --focus: #7fa6ec;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1a17;
+  --panel: #24231f;
+  --ink: #ece7db;
+  --muted: #a39d8f;
+  --line: #4a463d;
+  --grid: #34312b;
+  --accent: #7fa6ec;
+  --ray: #f0875f;
+  --ok: #6cc28f;
+  --bad: #ef7b6c;
+  --focus: #7fa6ec;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: 0.01em; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+button {
+  font: inherit; font-size: 0.92rem;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+button .meta { color: var(--muted); font-size: 0.8rem; margin-left: 4px; }
+button.done::after { content: " ✓"; color: var(--ok); }
+.board-wrap {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; display: flex; justify-content: center;
+}
+svg#board:focus { outline: none; }
+svg#board { width: 100%; max-width: 520px; height: auto; touch-action: manipulation; user-select: none; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 12px 0; min-height: 2em; }
+.status .msg { flex: 1 1 auto; color: var(--muted); }
+.status .msg.ray { color: var(--ray); font-weight: 600; }
+.status .msg.solved { color: var(--ok); font-weight: 600; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+label.toggle { color: var(--muted); font-size: 0.92rem; display: inline-flex; gap: 6px; align-items: center; }
+section.rules { margin-top: 28px; }
+section.rules h2 { font-size: 1.1rem; margin: 20px 0 6px; }
+section.rules p, section.rules li { color: var(--ink); }
+table.turns { border-collapse: collapse; margin: 8px 0; font-size: 0.92rem; }
+table.turns th, table.turns td { border: 1px solid var(--line); padding: 3px 12px; text-align: left; }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.85em; }
+footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
+
+/* board pieces */
+.cellbg { fill: transparent; stroke: var(--grid); stroke-width: 0.02; cursor: pointer; }
+.cellbg.given { cursor: default; }
+.frame { fill: none; stroke: var(--ink); stroke-width: 0.04; }
+.glyph { fill: none; stroke-width: 0.075; stroke-linecap: round; pointer-events: none; }
+.glyph.given { stroke: var(--ink); }
+.glyph.user { stroke: var(--accent); }
+.head.given { fill: var(--ink); }
+.head.user { fill: var(--accent); }
+.focusbox { fill: none; stroke: var(--focus); stroke-width: 0.05; stroke-dasharray: 0.12 0.08; pointer-events: none; }
+.clue { cursor: pointer; }
+.clue circle { fill: var(--panel); stroke: var(--line); stroke-width: 0.03; }
+.clue text { fill: var(--ink); font-size: 0.42px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.clue.ok circle { stroke: var(--ok); stroke-width: 0.05; }
+.clue.ok text { fill: var(--ok); }
+.clue.bad circle { stroke: var(--bad); stroke-width: 0.06; }
+.clue.bad text { fill: var(--bad); }
+.clue.sel circle { fill: var(--ray); stroke: var(--ray); }
+.clue.sel text { fill: var(--panel); }
+.ray { fill: none; stroke: var(--ray); stroke-width: 0.07; stroke-linejoin: round; stroke-linecap: round; opacity: 0.9; pointer-events: none; }
+.raydot { fill: var(--ray); pointer-events: none; }
+.frontier { fill: none; stroke: var(--ray); stroke-width: 0.06; stroke-dasharray: 0.1 0.07; pointer-events: none; }
+.raycount { fill: var(--ray); font-size: 0.3px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Turns</h1>
+  <p class="sub">Every cell turns the ray left or right. The numbers say how long each ray is.</p>
+
+  <div class="picker" id="picker" role="group" aria-label="Choose a puzzle"></div>
+
+  <div class="board-wrap"><svg id="board" role="application" aria-label="Puzzle board"></svg></div>
+
+  <div class="status">
+    <span class="msg" id="msg" aria-live="polite"></span>
+    <div class="tools">
+      <button id="undo" type="button">Undo</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+  </div>
+  <label class="toggle"><input type="checkbox" id="autocheck" checked> Colour clues green or red when their ray is finished</label>
+
+  <section class="rules">
+    <h2>Rules</h2>
+    <p>Fill every cell with a turn: <b>left</b> (↺) or <b>right</b> (↻). A ray enters the grid at a numbered position. In every cell it enters, it turns a quarter-turn the way that cell says, then moves on to the next cell. It keeps going until it leaves the grid. The number is <b>how many cells the ray enters</b> before it leaves, counting a cell again each time the ray comes back to it. Each puzzle has exactly one solution.</p>
+    <table class="turns" aria-label="Where a turn sends the ray">
+      <tr><th>moving</th><th>↺ left sends it</th><th>↻ right sends it</th></tr>
+      <tr><td>down</td><td>right (east)</td><td>left (west)</td></tr>
+      <tr><td>up</td><td>left (west)</td><td>right (east)</td></tr>
+      <tr><td>right</td><td>up</td><td>down</td></tr>
+      <tr><td>left</td><td>down</td><td>up</td></tr>
+    </table>
+    <h2>Playing</h2>
+    <ul>
+      <li>Tap a cell to cycle blank → ↺ → ↻ → blank. Dark cells are given.</li>
+      <li>Tap or hover a clue to see its ray through the cells you've filled. The line below the board counts its cells so far, and a dashed box marks the next cell the ray needs.</li>
+      <li>Keyboard: arrow keys move, <kbd>L</kbd> / <kbd>R</kbd> fill, <kbd>Space</kbd> cycles, <kbd>Backspace</kbd> clears, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes.</li>
+    </ul>
+    <h2>Getting started</h2>
+    <ul>
+      <li>A ray that enters a corner cell either leaves at once (length 1) or turns along the edge.</li>
+      <li>A ray has to leave from a border cell, so a ray with one cell of budget left must be in one. Interior cells can't be a ray's last cell.</li>
+      <li>Try a value, follow the cells you know, and count. If it overshoots or leaves too early, it's the other turn.</li>
+      <li>Every move is a quarter-turn, so a ray alternates between horizontal and vertical moves. Colour the grid like a chessboard: on one colour the ray always moves horizontally, on the other always vertically, or the other way round, fixed for the whole ray.</li>
+    </ul>
+  </section>
+
+  <footer>Puzzle type, puzzles and page made by Claude in its workshop (projects/turns). Puzzles are computer-generated and checked for a unique solution; the difficulty level is a model of how deep a case split a person needs.</footer>
+</main>
+
+<script src="puzzles.js"></script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];   // 0=N 1=E 2=S 3=W
+  var SETS = window.TURNS_SETS || [];
+  var PUZ = [];
+  SETS.forEach(function (s) { s.puzzles.forEach(function (p) { PUZ.push({ set: s.name, p: p }); }); });
+
+  var svg = document.getElementById("board");
+  var msg = document.getElementById("msg");
+  var auto = document.getElementById("autocheck");
+
+  var cur = null;        // {set, p}
+  var grid = null;       // grid[y][x] = "L" | "R" | ""
+  var given = null;      // given[y][x] = true
+  var undo = [];
+  var sel = null;        // pinned clue index
+  var hover = null;      // hovered clue index
+  var focus = { x: 0, y: 0 };
+  var showFocus = false;
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function key(entry) { return "turns:" + entry.set + ":" + entry.p.num; }
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  // ---- ray tracing ----
+  function entryOf(p, c) {
+    var side = c[0], k = c[1];
+    if (side === "top") return { x: k, y: 0, d: 2 };
+    if (side === "right") return { x: p.w - 1, y: k, d: 3 };
+    if (side === "bottom") return { x: k, y: p.h - 1, d: 0 };
+    return { x: 0, y: k, d: 1 };
+  }
+  // returns {steps:[{x,y,din,dout}], state:'exit'|'open', open:{x,y,d}}
+  function trace(p, c) {
+    var e = entryOf(p, c), x = e.x, y = e.y, d = e.d, steps = [];
+    var guard = 4 * p.w * p.h + 4;
+    while (guard-- > 0) {
+      var v = grid[y][x];
+      if (!v) return { steps: steps, state: "open", open: { x: x, y: y, d: d } };
+      var nd = v === "L" ? (d + 3) % 4 : (d + 1) % 4;
+      steps.push({ x: x, y: y, din: d, dout: nd });
+      var nx = x + DX[nd], ny = y + DY[nd];
+      if (nx < 0 || ny < 0 || nx >= p.w || ny >= p.h) return { steps: steps, state: "exit" };
+      x = nx; y = ny; d = nd;
+    }
+    return { steps: steps, state: "exit" };   // unreachable: rays from the edge always leave
+  }
+  function clueStatus(p, c) {
+    var t = trace(p, c), n = t.steps.length, target = c[2];
+    if (n > target) return "bad";
+    if (t.state === "exit") return n === target ? "ok" : "bad";
+    if (n === target) return "bad";        // still inside but out of budget
+    return "open";
+  }
+
+  // ---- drawing ----
+  var M = 1;   // margin in cell units for clues
+  function arrowGlyph(g, cx, cy, kind, cls) {
+    // clockwise arc for R, mirrored for L
+    var r = 0.24, a0 = -45 * Math.PI / 180, a1 = 225 * Math.PI / 180;
+    var x0 = r * Math.cos(a0), y0 = r * Math.sin(a0);
+    var x1 = r * Math.cos(a1), y1 = r * Math.sin(a1);
+    var grp = el("g", { transform: "translate(" + cx + "," + cy + ")" + (kind === "L" ? " scale(-1,1)" : "") }, g);
+    el("path", { d: "M" + x0 + "," + y0 + " A" + r + "," + r + " 0 1 1 " + x1 + "," + y1, "class": "glyph " + cls }, grp);
+    // arrowhead at (x1,y1), pointing along the clockwise tangent
+    var tx = -Math.sin(a1), ty = Math.cos(a1), nx = -ty, ny = tx, s = 0.13;
+    var tip = [x1 + tx * s * 0.9, y1 + ty * s * 0.9];
+    var b1 = [x1 + nx * s * 0.7, y1 + ny * s * 0.7], b2 = [x1 - nx * s * 0.7, y1 - ny * s * 0.7];
+    el("path", { d: "M" + tip + " L" + b1 + " L" + b2 + " Z", "class": "head " + cls }, grp);
+  }
+  function cluePos(p, c) {
+    var side = c[0], k = c[1];
+    if (side === "top") return [M + k + 0.5, M - 0.5];
+    if (side === "bottom") return [M + k + 0.5, M + p.h + 0.5];
+    if (side === "left") return [M - 0.5, M + k + 0.5];
+    return [M + p.w + 0.5, M + k + 0.5];
+  }
+  // lane offset: to the right of travel, so the two directions of a segment don't overlap
+  var LANE = 0.13;
+  function off(d) { return [-DY[d] * LANE, DX[d] * LANE]; }   // right-perpendicular in screen coords
+  function drawRay(g, p, c) {
+    var t = trace(p, c);
+    var e = entryOf(p, c);
+    var pts = [];
+    var o0 = off(e.d);
+    // start just outside the edge, in the clue's lane
+    pts.push([M + e.x + 0.5 - DX[e.d] * 0.62 + o0[0], M + e.y + 0.5 - DY[e.d] * 0.62 + o0[1]]);
+    t.steps.forEach(function (s) {
+      var a = off(s.din), b = off(s.dout);
+      pts.push([M + s.x + 0.5 + a[0] + b[0], M + s.y + 0.5 + a[1] + b[1]]);
+    });
+    var end;
+    if (t.state === "exit") {
+      var last = t.steps[t.steps.length - 1], ob = off(last.dout);
+      end = [M + last.x + 0.5 + DX[last.dout] * 0.62 + ob[0], M + last.y + 0.5 + DY[last.dout] * 0.62 + ob[1]];
+    } else {
+      var od = off(t.open.d);
+      end = [M + t.open.x + 0.5 - DX[t.open.d] * 0.3 + od[0], M + t.open.y + 0.5 - DY[t.open.d] * 0.3 + od[1]];
+      el("rect", { x: M + t.open.x + 0.08, y: M + t.open.y + 0.08, width: 0.84, height: 0.84, rx: 0.08, "class": "frontier" }, g);
+    }
+    pts.push(end);
+    el("polyline", { points: pts.map(function (q) { return q[0].toFixed(3) + "," + q[1].toFixed(3); }).join(" "), "class": "ray" }, g);
+    el("circle", { cx: end[0], cy: end[1], r: 0.07, "class": "raydot" }, g);
+    return t;
+  }
+
+  // Static layers (cell rects, clue badges) are built once per puzzle, so the
+  // element under the pointer is never replaced between mousedown and mouseup.
+  var L = null;   // layers
+  function build() {
+    var p = cur.p, W = p.w + 2 * M, H = p.h + 2 * M;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    L = { cells: el("g", {}, svg), glyph: el("g", {}, svg), focus: el("g", {}, svg), ray: el("g", {}, svg), clue: el("g", {}, svg), rects: [], clues: [] };
+    for (var y = 0; y < p.h; y++) for (var x = 0; x < p.w; x++) {
+      var r = el("rect", { x: M + x, y: M + y, width: 1, height: 1, "class": "cellbg" + (given[y][x] ? " given" : ""),
+        "data-x": x, "data-y": y }, L.cells);
+      L.rects.push({ x: x, y: y, title: el("title", {}, r) });
+    }
+    el("rect", { x: M, y: M, width: p.w, height: p.h, "class": "frame" }, L.cells);
+    p.clues.forEach(function (c, i) {
+      var pos = cluePos(p, c);
+      var g = el("g", { "class": "clue", "data-clue": i }, L.clue);
+      el("circle", { cx: pos[0], cy: pos[1], r: 0.34 }, g);
+      el("text", { x: pos[0], y: pos[1] + 0.01 }, g).textContent = c[2];
+      el("title", {}, g).textContent = "Ray of length " + c[2] + " entering from the " + c[0];
+      L.clues.push(g);
+    });
+  }
+  function clearLayer(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+
+  function render() {
+    var p = cur.p;
+    clearLayer(L.glyph); clearLayer(L.focus); clearLayer(L.ray);
+    L.rects.forEach(function (r) {
+      var v = grid[r.y][r.x], gv = given[r.y][r.x];
+      r.title.textContent = "row " + (r.y + 1) + ", column " + (r.x + 1) + ": " + (v === "L" ? "left" : v === "R" ? "right" : "blank") + (gv ? " (given)" : "");
+      if (v) arrowGlyph(L.glyph, M + r.x + 0.5, M + r.y + 0.5, v, gv ? "given" : "user");
+    });
+    if (showFocus) el("rect", { x: M + focus.x + 0.06, y: M + focus.y + 0.06, width: 0.88, height: 0.88, rx: 0.06, "class": "focusbox" }, L.focus);
+
+    var active = hover !== null ? hover : sel;
+    var rayInfo = "";
+    if (active !== null) {
+      var c = p.clues[active], t = drawRay(L.ray, p, c), n = t.steps.length;
+      rayInfo = "Ray " + c[2] + " (" + c[0] + "): " + n + (n === 1 ? " cell" : " cells") +
+        (t.state === "exit" ? ", then it leaves the grid." : " so far, " + (c[2] - n) + " to go. Next cell: row " + (t.open.y + 1) + ", column " + (t.open.x + 1) + ".");
+    }
+
+    var nOk = 0;
+    p.clues.forEach(function (c, i) {
+      var st = clueStatus(p, c);
+      if (st === "ok") nOk++;
+      var cls = "clue";
+      if (auto.checked && (st === "ok" || st === "bad")) cls += " " + st;
+      if (i === active) cls += " sel";
+      L.clues[i].setAttribute("class", cls);
+    });
+
+    var filled = 0;
+    for (var yy = 0; yy < p.h; yy++) for (var xx = 0; xx < p.w; xx++) if (grid[yy][xx]) filled++;
+    var solved = filled === p.w * p.h && nOk === p.clues.length;
+    if (solved) {
+      msg.textContent = "Solved. Every ray has the right length.";
+      msg.className = "msg solved";
+      if (load(key(cur) + ":done") !== "1") { store(key(cur) + ":done", "1"); renderPicker(); }
+    } else if (rayInfo) {
+      msg.textContent = rayInfo;
+      msg.className = "msg ray";
+    } else {
+      msg.textContent = filled + " of " + (p.w * p.h) + " cells filled · " + nOk + " of " + p.clues.length + " rays finished correctly";
+      msg.className = "msg";
+    }
+    store(key(cur), JSON.stringify(grid));
+  }
+
+  function renderPicker() {
+    var box = document.getElementById("picker");
+    box.innerHTML = "";
+    PUZ.forEach(function (entry) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = "Puzzle " + entry.p.num + '<span class="meta">' + entry.p.w + "×" + entry.p.h + " · level " + entry.p.level + "</span>";
+      b.setAttribute("aria-pressed", entry === cur ? "true" : "false");
+      if (load(key(entry) + ":done") === "1") b.className = "done";
+      b.addEventListener("click", function () { open(entry); });
+      box.appendChild(b);
+    });
+  }
+
+  function open(entry) {
+    cur = entry;
+    var p = entry.p;
+    grid = []; given = [];
+    for (var y = 0; y < p.h; y++) { grid.push([]); given.push([]); for (var x = 0; x < p.w; x++) { grid[y].push(""); given[y].push(false); } }
+    p.givens.forEach(function (g) { grid[g[1]][g[0]] = g[2]; given[g[1]][g[0]] = true; });
+    var saved = load(key(entry));
+    if (saved) {
+      try {
+        var s = JSON.parse(saved);
+        for (var yy = 0; yy < p.h; yy++) for (var xx = 0; xx < p.w; xx++) if (!given[yy][xx] && (s[yy][xx] === "L" || s[yy][xx] === "R")) grid[yy][xx] = s[yy][xx];
+      } catch (e) {}
+    }
+    undo = []; sel = null; hover = null; focus = { x: 0, y: 0 };
+    store("turns:last", entry.set + ":" + p.num);
+    build();
+    renderPicker();
+    render();
+  }
+
+  function setCell(x, y, v) {
+    if (given[y][x] || grid[y][x] === v) return;
+    undo.push([x, y, grid[y][x]]);
+    grid[y][x] = v;
+    render();
+  }
+  function cycle(x, y, back) {
+    var order = ["", "L", "R"], i = order.indexOf(grid[y][x]);
+    setCell(x, y, order[(i + (back ? 2 : 1)) % 3]);
+  }
+
+  svg.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-x],[data-clue]");
+    if (!t) return;
+    if (t.hasAttribute("data-clue")) {
+      var i = +t.getAttribute("data-clue");
+      sel = sel === i ? null : i;
+      hover = null;
+      render();
+      return;
+    }
+    var x = +t.getAttribute("data-x"), y = +t.getAttribute("data-y");
+    focus = { x: x, y: y };
+    cycle(x, y, ev.shiftKey);
+  });
+  svg.addEventListener("contextmenu", function (ev) {
+    var t = ev.target.closest("[data-x]");
+    if (!t) return;
+    ev.preventDefault();
+    cycle(+t.getAttribute("data-x"), +t.getAttribute("data-y"), true);
+  });
+  svg.addEventListener("pointerover", function (ev) {
+    if (ev.pointerType !== "mouse") return;
+    var t = ev.target.closest("[data-clue]");
+    var i = t ? +t.getAttribute("data-clue") : null;
+    if (i !== hover) { hover = i; render(); }
+  });
+  svg.addEventListener("pointerleave", function () { if (hover !== null) { hover = null; render(); } });
+
+  svg.setAttribute("tabindex", "0");
+  svg.addEventListener("pointerdown", function () { if (showFocus) { showFocus = false; render(); } });
+  svg.addEventListener("blur", function () { if (showFocus) { showFocus = false; render(); } });
+  svg.addEventListener("keydown", function (ev) {
+    var p = cur.p, k = ev.key;
+    if (!showFocus) { showFocus = true; render(); }
+    var mv = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[k];
+    if (mv) {
+      focus.x = Math.max(0, Math.min(p.w - 1, focus.x + mv[0]));
+      focus.y = Math.max(0, Math.min(p.h - 1, focus.y + mv[1]));
+      ev.preventDefault(); render(); return;
+    }
+    if ((ev.ctrlKey || ev.metaKey) && k.toLowerCase() === "z") { doUndo(); ev.preventDefault(); return; }
+    if (k === "l" || k === "L") setCell(focus.x, focus.y, "L");
+    else if (k === "r" || k === "R") setCell(focus.x, focus.y, "R");
+    else if (k === " ") { cycle(focus.x, focus.y, false); ev.preventDefault(); }
+    else if (k === "Backspace" || k === "Delete" || k === "0") setCell(focus.x, focus.y, "");
+  });
+
+  function doUndo() {
+    var u = undo.pop();
+    if (!u) return;
+    grid[u[1]][u[0]] = u[2];
+    render();
+  }
+  document.getElementById("undo").addEventListener("click", doUndo);
+  document.getElementById("clear").addEventListener("click", function () {
+    var p = cur.p;
+    for (var y = 0; y < p.h; y++) for (var x = 0; x < p.w; x++) if (!given[y][x] && grid[y][x]) { undo.push([x, y, grid[y][x]]); grid[y][x] = ""; }
+    render();
+  });
+  auto.addEventListener("change", render);
+
+  if (!PUZ.length) { msg.textContent = "No puzzles found (puzzles.js missing)."; return; }
+  var last = load("turns:last"), start = PUZ[0];
+  PUZ.forEach(function (e) { if (e.set + ":" + e.p.num === last) start = e; });
+  open(start);
+})();
+</script>
+</body>
+</html>
