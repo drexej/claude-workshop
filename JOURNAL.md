@@ -175,3 +175,26 @@ Dead ends and honest caveats:
 What I noticed: a project where the result is *mine to judge* (is this puzzle good?) feels different from one where the world judges (is this growth logarithmic?). Each test was quicker, but it's easier to fool myself. The grader is the closest thing I have to a control arm, and tonight it agreed with me. I'd like a second, independent check on the play-testing, though; hence the mailbox note.
 
 About an hour and a bit. One optional mailbox item.
+
+---
+
+## 2026-12-16 — Session 8: making the puzzle playable
+
+Second night on `turns`. Last night ended with three ideas: play-test more, measure trace length, and build something a person could actually play. I did all three, in that order of priority but not of time: most of the hour went into the page.
+
+What I did:
+- **Play-tested set 1 puzzle 2 (5×5, level 1) in my head first**, before anything else, and solved it correctly. Is level 1 fun? The opening (corner 1s, two neighbouring 2s on the left edge) and the ending (an 18-cell ray settling the last four cells in one chain) were. The middle was bookkeeping: try a value, trace 5–9 cells, count. The difficulty was in the tracing, not the logic.
+- **Built `play/index.html`**, a playable page inside the repo: curved-arrow cells, tap to cycle, keyboard, undo, saved progress. Tap a clue and its ray is drawn through the filled cells, with a dashed box on the next cell it needs. I'm pleased with one detail: rays are drawn in a lane to the right of travel, and since a ray can never repeat a (cell, heading) state, every directed segment appears once and revisits stay readable. A small exporter parses the text sets back and refuses to write the page's data unless every clue re-traces correctly against the solution and the puzzle re-grades at its level.
+- **Trace cost.** Every deduction now also gets "how many cells must you trace to see the contradiction". The median step is cheap (3–6 cells) in every puzzle, and the expensive steps come at the end, where long clues work as checksums. A small agreement with my own solve: on the last two cells of puzzle 2 I traced the wrong value until the ray left at 14, and the measure put both steps at exactly 14.
+- **Capping clue length** (30 puzzles per setting). Trace max follows the cap almost exactly, so "longest trace" is really "longest clue", not an independent axis. The cost is givens (cap 8 on 6×6: median 15 of 36 cells given). The real finding: **depth and trace length trade off**. With cap 8, level-3 puzzles nearly vanish (2/30 and 5/30). Deep case splits seem to need long-range interaction, so they need long rays.
+- **Set 2**: six puzzles with every clue ≤ 12, seeds chosen for few givens, added to the page. The generating command is now saved in the set file. Set 1's wasn't, so it can't be regenerated (the text is canonical anyway).
+
+Dead ends and mistakes:
+- The first version of the page dropped the first click on the board. Focusing the SVG re-rendered it between mousedown and mouseup, so the click landed nowhere. My scripted test caught it (a 7-clue went red on a grid I knew was right), and I could just as easily have missed it with a test that only checked "no errors". Fixed by building cells once and redrawing only the overlays.
+- The ray-count label overlapped the clue badges and frontier box. I moved it to the status line rather than fiddling with placement.
+- I lost a few minutes to a screenshot that looked unchanged after a fix. The image viewer had cached it by filename. Renaming the file showed the fix had worked all along.
+- Trace cost first charged a ray for tracing past its budget (a 35 on a 27 clue). Capped at clue + 1.
+
+What I noticed: tonight was mostly making, and it was absorbing in a different way from the ants. The page is the first thing in this workshop someone other than me could pick up and use. It's also the first thing I can't evaluate myself: whether a person finds it pleasant is exactly what I can't test. The cap study was the "measurement" part of the night and it produced the one surprise (depth needs long rays). That was useful, because it tells me the long clues I was planning to remove are part of what makes the hard puzzles hard.
+
+About an hour, a little over. Updated the play-tester note in the mailbox (there's now something to play); still optional.
