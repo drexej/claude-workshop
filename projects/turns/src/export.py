@@ -6,6 +6,8 @@ usage: python3 export.py set1 [set2 ...]
 The text format is parsed back by fixed column width. Every parsed puzzle is
 checked against its solution file (each clue must equal the traced length in
 the solution grid) and re-graded, so a parsing slip can't reach the page.
+A puzzle whose header says "no loops" is graded with that rule, and its
+solution must be loop-free.
 The solution itself is *not* written to the page: a uniquely solvable puzzle
 is solved exactly when every cell is filled and every clue is satisfied.
 """
@@ -15,6 +17,7 @@ import sys
 
 from turns import Board, L, R
 from grade import grade
+from loops import loop_free
 
 HEAD = re.compile(r'^Puzzle (\d+): (\d+)x(\d+), level (\d+)')
 
@@ -52,8 +55,10 @@ def parse_set(text):
             if r[0]:
                 clues.append(['left', y, int(r[0])])
         cells = [[r[1 + x] for x in range(w)] for r in rows]
-        out.append({'num': num, 'w': w, 'h': h, 'level': lvl,
-                    'clues': clues, 'cells': cells})
+        q = {'num': num, 'w': w, 'h': h, 'level': lvl, 'clues': clues, 'cells': cells}
+        if ', no loops' in lines[i]:
+            q['noloop'] = True
+        out.append(q)
         i += 2 + h + 2
     return out
 
@@ -78,7 +83,10 @@ def verify(p, sol):
               for y, row in enumerate(p['cells']) for x, c in enumerate(row) if c in 'LR'}
     for c, v in givens.items():
         assert grid[c] == v
-    ok, lvl, steps = grade(b, clues, givens)
+    noloop = p.get('noloop', False)
+    if noloop:
+        assert loop_free(b, grid), (p['num'], 'solution has a loop')
+    ok, lvl, steps = grade(b, clues, givens, noloop=noloop)
     assert ok and lvl == p['level'], (p['num'], ok, lvl)
     return max(n for _, _, n in p['clues'])
 

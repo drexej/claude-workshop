@@ -17,9 +17,12 @@ with the number of deductions at that level.
 """
 import sys
 from turns import L, R
+from loops import closed_loop, loop_free
 
 
-def check(board, clues, grid):
+def check(board, clues, grid, noloop=False):
+    if noloop and closed_loop(board, grid):
+        return False
     seen = {}
     for p, (ex, ln) in clues.items():
         kind, info, path = board.trace(grid, p)
@@ -42,7 +45,7 @@ def check(board, clues, grid):
     return True
 
 
-def frontier(board, clues, grid):
+def frontier(board, clues, grid, noloop=False):
     out = []
     for p in clues:
         kind, info, _ = board.trace(grid, p)
@@ -50,13 +53,22 @@ def frontier(board, clues, grid):
             c = (info[0], info[1])
             if c not in out:
                 out.append(c)
+    if noloop:
+        # a cell can close a loop only if a known neighbour is behind it and
+        # another to its side: two known neighbours at a right angle
+        for (x, y) in board.cells():
+            if (x, y) in grid or (x, y) in out:
+                continue
+            k = [(x + dx, y + dy) in grid for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))]
+            if any(k[i] and k[(i + 1) % 4] for i in range(4)):
+                out.append((x, y))
     return out
 
 
-def propagate(board, clues, grid, k):
+def propagate(board, clues, grid, k, noloop=False):
     """Apply level-<=k deductions to a copy of grid until stuck.
     Returns the extended grid, or None on contradiction."""
-    if not check(board, clues, grid):
+    if not check(board, clues, grid, noloop):
         return None
     if k == 0:
         return grid
@@ -64,12 +76,12 @@ def propagate(board, clues, grid, k):
     changed = True
     while changed:
         changed = False
-        for c in frontier(board, clues, grid):
+        for c in frontier(board, clues, grid, noloop):
             ok = []
             for v in (L, R):
                 g2 = dict(grid)
                 g2[c] = v
-                if propagate(board, clues, g2, k - 1) is not None:
+                if propagate(board, clues, g2, k - 1, noloop) is not None:
                     ok.append(v)
             if not ok:
                 return None
@@ -80,7 +92,7 @@ def propagate(board, clues, grid, k):
     return grid
 
 
-def grade(board, clues, givens, kmax=4):
+def grade(board, clues, givens, kmax=4, noloop=False):
     """Solve by always using the lowest level that makes progress.
     Returns (solved, max_level, steps) where steps lists (cell, value, level)."""
     grid = dict(givens)
@@ -89,12 +101,12 @@ def grade(board, clues, givens, kmax=4):
     while len(grid) < ncells:
         found = None
         for k in range(1, kmax + 1):
-            for c in frontier(board, clues, grid):
+            for c in frontier(board, clues, grid, noloop):
                 ok = []
                 for v in (L, R):
                     g2 = dict(grid)
                     g2[c] = v
-                    if propagate(board, clues, g2, k - 1) is not None:
+                    if propagate(board, clues, g2, k - 1, noloop) is not None:
                         ok.append(v)
                 if len(ok) == 1:
                     found = (c, ok[0], k)
@@ -121,15 +133,20 @@ if __name__ == '__main__':
           'counts', {k: sum(1 for s in steps if s[2] == k) for k in range(1, 5)})
 
 
-def generate_graded(board, rng, target, use_exit=False, grid=None, tries=20, cap=None):
+def generate_graded(board, rng, target, use_exit=False, grid=None, tries=20, cap=None,
+                    noloop=False):
     """Like turns.generate, but every clue removal must keep the puzzle
     solvable by grade() at level <= target. Then the first puzzle found
     whose grade is exactly `target` is returned (or the last one tried).
-    cap: if set, clues longer than this are never offered."""
+    cap: if set, clues longer than this are never offered.
+    noloop: the solution has no closed loops (grids are sampled loop-free and
+    the grader may use that rule)."""
     from turns import full_clues
     best = None
     for _ in range(tries):
-        g = grid if grid is not None else board.random_grid(rng)
+        g = grid
+        while g is None or (noloop and not loop_free(board, g)):
+            g = board.random_grid(rng)
         clues = full_clues(board, g, use_exit, True)
         if cap is not None:
             clues = {p: v for p, v in clues.items() if v[1] <= cap}
@@ -137,7 +154,7 @@ def generate_graded(board, rng, target, use_exit=False, grid=None, tries=20, cap
         # is needed until the full clue set solves at the target level
         givens = {}
         while True:
-            ok, lvl, steps = grade(board, clues, givens, kmax=target)
+            ok, lvl, steps = grade(board, clues, givens, kmax=target, noloop=noloop)
             if ok:
                 break
             cand = [c for c in board.cells() if c not in givens]
@@ -151,14 +168,14 @@ def generate_graded(board, rng, target, use_exit=False, grid=None, tries=20, cap
         for p in rng.sample(list(clues), len(clues)):
             trial = dict(clues)
             del trial[p]
-            if grade(board, trial, givens, kmax=target)[0]:
+            if grade(board, trial, givens, kmax=target, noloop=noloop)[0]:
                 clues = trial
         for c in rng.sample(list(givens), len(givens)):
             trial = dict(givens)
             del trial[c]
-            if grade(board, clues, trial, kmax=target)[0]:
+            if grade(board, clues, trial, kmax=target, noloop=noloop)[0]:
                 givens = trial
-        ok, lvl, steps = grade(board, clues, givens, kmax=target)
+        ok, lvl, steps = grade(board, clues, givens, kmax=target, noloop=noloop)
         best = (g, clues, givens, lvl, steps)
         if lvl == target:
             return best

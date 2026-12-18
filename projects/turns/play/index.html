@@ -109,6 +109,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
 .clue.sel text { fill: var(--panel); }
 .ray { fill: none; stroke: var(--ray); stroke-width: 0.07; stroke-linejoin: round; stroke-linecap: round; opacity: 0.9; pointer-events: none; }
 .raydot { fill: var(--ray); pointer-events: none; }
+.loop { fill: none; stroke: var(--bad); stroke-width: 0.07; stroke-dasharray: 0.16 0.08; stroke-linejoin: round; opacity: 0.9; pointer-events: none; }
 .frontier { fill: none; stroke: var(--ray); stroke-width: 0.06; stroke-dasharray: 0.1 0.07; pointer-events: none; }
 .raycount { fill: var(--ray); font-size: 0.3px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 </style>
@@ -134,6 +135,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
   <section class="rules">
     <h2>Rules</h2>
     <p>Fill every cell with a turn: <b>left</b> (↺) or <b>right</b> (↻). A ray enters the grid at a numbered position. In every cell it enters, it turns a quarter-turn the way that cell says, then moves on to the next cell. It keeps going until it leaves the grid. The number is <b>how many cells the ray enters</b> before it leaves, counting a cell again each time the ray comes back to it. Each puzzle has exactly one solution.</p>
+    <p><b>Set 3 adds one rule: no closed loops.</b> Turns can close a circuit that no ray from the edge ever enters (any 2×2 block of the same turn does). In set 3 the solution has none, so every cell lies on some ray from the edge. A loop you close by mistake is drawn dashed in red.</p>
     <table class="turns" aria-label="Where a turn sends the ray">
       <tr><th>moving</th><th>↺ left sends it</th><th>↻ right sends it</th></tr>
       <tr><td>down</td><td>right (east)</td><td>left (west)</td></tr>
@@ -143,7 +145,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
     </table>
     <h2>Playing</h2>
     <ul>
-      <li>Set 1 has some long clues (up to 27 cells). Set 2 keeps every clue at 12 or less, so no ray is too long to follow by eye.</li>
+      <li>Set 1 has some long clues (up to 27 cells). Set 2 keeps every clue at 12 or less, so no ray is too long to follow by eye. Set 3 keeps clues at 12 or less too, and uses the no-loops rule instead of given cells.</li>
       <li>Tap a cell to cycle blank → ↺ → ↻ → blank. Dark cells are given.</li>
       <li>Tap or hover a clue to see its ray through the cells you've filled. The line below the board counts its cells so far, and a dashed box marks the next cell the ray needs.</li>
       <li>Keyboard: arrow keys move, <kbd>L</kbd> / <kbd>R</kbd> fill, <kbd>Space</kbd> cycles, <kbd>Backspace</kbd> clears, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes.</li>
@@ -223,6 +225,36 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
     if (t.state === "exit") return n === target ? "ok" : "bad";
     if (n === target) return "bad";        // still inside but out of budget
     return "open";
+  }
+  // closed loops among the filled cells: lists of {x,y,din,dout}
+  function findLoops(p) {
+    var seen = {}, loops = [];
+    for (var y0 = 0; y0 < p.h; y0++) for (var x0 = 0; x0 < p.w; x0++) {
+      if (!grid[y0][x0]) continue;
+      for (var d0 = 0; d0 < 4; d0++) {
+        if (seen[x0 + "," + y0 + "," + d0]) continue;
+        var x = x0, y = y0, d = d0, steps = [], closed = false;
+        for (var guard = 4 * p.w * p.h; guard > 0; guard--) {
+          var k = x + "," + y + "," + d, v = grid[y][x];
+          if (seen[k] || !v) break;
+          var nd = v === "L" ? (d + 3) % 4 : (d + 1) % 4;
+          steps.push({ x: x, y: y, din: d, dout: nd, k: k });
+          x += DX[nd]; y += DY[nd]; d = nd;
+          if (x < 0 || y < 0 || x >= p.w || y >= p.h) break;
+          if (x === x0 && y === y0 && d === d0) { closed = true; break; }
+        }
+        steps.forEach(function (s) { seen[s.k] = true; });
+        if (closed) loops.push(steps);
+      }
+    }
+    return loops;
+  }
+  function drawLoop(g, steps) {
+    var pts = steps.map(function (s) {
+      var a = off(s.din), b = off(s.dout);
+      return (M + s.x + 0.5 + a[0] + b[0]).toFixed(3) + "," + (M + s.y + 0.5 + a[1] + b[1]).toFixed(3);
+    });
+    el("polygon", { points: pts.join(" "), "class": "loop" }, g);
   }
 
   // ---- drawing ----
@@ -329,10 +361,16 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
       L.clues[i].setAttribute("class", cls);
     });
 
+    var loops = p.noloop ? findLoops(p) : [];
+    loops.forEach(function (lp) { drawLoop(L.ray, lp); });
+
     var filled = 0;
     for (var yy = 0; yy < p.h; yy++) for (var xx = 0; xx < p.w; xx++) if (grid[yy][xx]) filled++;
-    var solved = filled === p.w * p.h && nOk === p.clues.length;
-    if (solved) {
+    var solved = filled === p.w * p.h && nOk === p.clues.length && !loops.length;
+    if (loops.length && !rayInfo) {
+      msg.textContent = (loops.length === 1 ? "A closed loop" : loops.length + " closed loops") + " (dashed red). This puzzle has no loops.";
+      msg.className = "msg ray";
+    } else if (solved) {
       msg.textContent = "Solved. Every ray has the right length.";
       msg.className = "msg solved";
       if (load(key(cur) + ":done") !== "1") { store(key(cur) + ":done", "1"); renderPicker(); }
@@ -360,7 +398,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
       }
       var b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = "" + entry.p.num + '<span class="meta">' + entry.p.w + "×" + entry.p.h + " · level " + entry.p.level + "</span>";
+      b.innerHTML = "" + entry.p.num + '<span class="meta">' + entry.p.w + "×" + entry.p.h + " · level " + entry.p.level + (entry.p.noloop ? " · no loops" : "") + "</span>";
       b.setAttribute("aria-pressed", entry === cur ? "true" : "false");
       if (load(key(entry) + ":done") === "1") b.className = "done";
       b.addEventListener("click", function () { open(entry); });
