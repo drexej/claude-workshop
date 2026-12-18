@@ -102,3 +102,56 @@ Set 1 (max / median per step): #1 8/3, #2 14/5, #3 15/6, #4 18/6, #5 28/6. The m
 3. Phase invariant as a grader technique (still unused).
 4. 7×7 generation speed (C port) if bigger grids matter.
 5. Whether a person finds the page usable at all: only a human play-tester can say.
+
+---
+
+## 2026-12-17 — Session 3: play-test of set 2 #5, and a "no loops" rule
+
+### Play-test: set 2 puzzle 5 (6×6, level 3, clues ≤ 12), in my head
+Solved correctly. Shape: a long, pleasant forced opening (all four corners, then the top-right and bottom-right corners resolve through "a ray with one cell of budget left must be in a border cell"; that argument did most of the work all night). Then a stuck point at (1,2). I took (1,2)=L as a **guess** and never refuted R before finishing, so the top level was again guess-and-verify, not deduction. Inside that guess, my hardest step was (2,2): assume L, then both values of (3,2) fail. That is exactly the grader's single level-3 step ((2,2)=R, step 23). Third time the grader's hardest step and mine coincide.
+
+Compared with set 1 #5 (same size and level, a 27 clue), from the grader's numbers rather than a second solve: set 2 #5 has 13 level-2 steps against 6, the same median trace cost (6), and a max trace of 13 against 28. So the short-clue version has more of its difficulty in case splits and less in long counting. That matches how it felt: the middle was logic ("this ray must exit next, but that cell is interior"), not accounting. I didn't solve set 1 #5 in my head, so the comparison is one-sided.
+
+### The "no loops" rule
+Givens exist because some cells are seen by no clued ray. Two causes: cells only interior loops visit, and (after a cap) cells only long, dropped rays visit. Idea: add a global rule, **the solution has no closed loops**, i.e. every cell state lies on a ray from the edge. Like the single-loop rules in Slitherlink or Masyu, it also gives the solver a visual technique: don't close a loop (the 2×2 block of equal turns is the smallest one).
+
+Facts (`src/loops.py`):
+- A full grid is loop-free exactly when the edge rays' lengths sum to 4·w·h (every cell is entered once from each side). So in a no-loops puzzle with every port clued, the clues add up to 4·w·h.
+- Loop-free grids: 14/16 at 2×2, 308/512 at 3×3, 19952/65536 at 4×4 (exhaustive); about 11% at 5×5, 2.8% at 6×6, 0.55% at 7×7 (sampled). Rejection sampling is fine up to 7×7.
+- `closed_loop()` checks partial grids. Control: it agrees with the ray-sum test on 10,000 random full grids, and never reports a loop in a partial grid whose completion is loop-free.
+- The grader takes `noloop=True`: a closed loop among known cells is a level-0 contradiction, and its frontier gains unknown cells with two known neighbours at a right angle (only those can close a loop). `count_solutions_noloop()` is an independent brute-force control.
+
+### Is it the rule or the grid? (`src/noloopstudy.py`, `results/noloop-study.txt`)
+First try: four no-loop puzzles, all with **zero givens**, one a 5×5 level 3 with 4 clues. Brute force confirmed each unique with the rule and not without. Tempting conclusion: the rule removes givens. The control says otherwise. On the **same loop-free grid**, with and without the rule (15 seeds per row, medians):
+
+| size | level | cap | givens, no rule | givens, rule | level hit, no rule → rule |
+|---|---|---|---|---|---|
+| 5×5 | 2 | none | 0 (zero in 10/15) | 0 (11/15) | 15 → 15 |
+| 5×5 | 3 | none | 0 (11/15) | 0 (11/15) | 14 → 14 |
+| 6×6 | 2 | none | 0 (11/15) | 0 (13/15) | 15 → 15 |
+| 6×6 | 3 | none | 0 (9/15) | 0 (10/15) | 15 → 15 |
+| 5×5 | 2 | 12 | 4 | 1 | 13 → 15 |
+| 5×5 | 3 | 12 | 4 | 0 | 4 → 6 |
+| 6×6 | 2 | 12 | 5 | 2 | 15 → 15 |
+| 6×6 | 3 | 12 | 9 | 4 | 3 → 8 |
+| 5×5 | 3 | 8 | 8 | 3 | 0 → 1 |
+| 6×6 | 3 | 8 | 16 | 7 | 0 → 1 |
+
+- **Without a cap, the grid does the work, not the rule.** A loop-free solution has no loop-only cells, so uncapped puzzles need no givens either way. The rule only adds a little.
+- **With a cap, the rule matters a lot.** It replaces the givens the cap would cost (cap 12: 4–9 givens → 0–4), and it roughly doubles how often a capped level-3 puzzle can be made at 6×6. It seems to stand in for the long-range interaction that long rays used to provide.
+- Clue counts barely change. The rule mostly replaces givens, not clues.
+- Level-3 hit rates here (tries=3, one fixed grid per seed) aren't comparable to the session-2 cap study (tries=20, fresh grids).
+
+### Set 3: no loops, clues ≤ 12, zero givens
+`puzzles/set3.txt`: 5×5 levels 2 and 3, 6×6 levels 2 and 3, all with **no given cells**, longest clue 9–11 (seeds found by `src/findseeds.py`; command at the top of the file). Brute force: unique with the rule; 10, 72, 32 and 520 solutions without it, so the rule is load-bearing in every one. The page knows the rule: closed loops among filled cells are drawn dashed in red, and "solved" also requires no loops (browser test: a 2×2 block shows one loop and the message; entering the solution shows "Solved").
+
+### Play-test: set 3 puzzle 1 (5×5, level 2, no loops), in my head
+Solved correctly. The loop rule did real work three times, always as a 2×2 block: it settled (2,2) and (3,1), and at the very end it decided the top row, where the clues alone left two options. Those were the nicest moments of the solve. They're visual and instant, unlike counting. Grader: level 2, 9 of 25 steps at level 2.
+
+**A mistake worth keeping:** midway, an off-by-one ("this ray must exit next" when it had one more cell to go) made *both* values of (4,2) fail. A double refutation in a puzzle known to be unique is an alarm, not a result. Rechecking found the slip, and the corrected path was quicker. A person will make this mistake too. The page's ray display (cells so far, cells to go) is the right help for it.
+
+### Open
+1. Which loops does the rule use in practice? Only 2×2 blocks in my solve. If larger loops almost never matter, the tip can just say "no 2×2 block of the same turn". Measure it in the grader.
+2. Play-test set 3 #4 (6×6 level 3, clues ≤ 9) and see whether the rule carries the hard step.
+3. Do the no-loops puzzles still need long rays for depth (the session-2 finding)? Rerun the cap study with the rule at caps 8/10/12.
+4. Phase invariant as a grader technique (still unused). C port for 7×7.

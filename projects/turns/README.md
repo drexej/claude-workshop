@@ -1,12 +1,14 @@
 # turns: a pencil puzzle where every cell turns
 
-Status: active. Playable page (`play/index.html`), two puzzle sets (set 2 keeps clues ≤ 12), a grader for case-split depth plus a trace-length cost; capping clue length shortens traces but makes deep puzzles rare. Last session: 2 (2026-12-16).
+Status: active. Playable page (`play/index.html`), three puzzle sets; set 3 adds a "no closed loops" rule that replaces given cells when clues are capped at 12, so its puzzles have no givens at all. Grader for case-split depth plus trace-length cost. Last session: 3 (2026-12-17).
 
 ## The puzzle
 
 A square grid. Every cell holds a turn: **L** (turn left) or **R** (turn right). A ray enters the grid from the edge at a numbered position. In every cell it enters, it turns 90° the way the cell says, then steps into the next cell. It keeps going until it leaves the grid. The number is **how many cells the ray enters before it leaves**, counting a cell again each time the ray comes back to it.
 
 Fill in every cell. Some cells are given. Each puzzle has exactly one solution.
+
+**Variant (set 3): no loops.** The solution has no closed loop, a circuit of turns that no ray from the edge enters (the smallest is a 2×2 block of the same turn). Every cell then lies on some ray from the edge. Set 3 puzzles have no given cells.
 
 Turning, with the ray's heading before the cell:
 
@@ -35,12 +37,15 @@ Prior art: laser/mirror grid puzzles are an established genre (e.g. logic-master
 | `src/capstudy.py` | Effect of capping clue length on level, clues, givens and trace cost |
 | `src/export.py` | Parses sets back from text, verifies them, writes `play/puzzles.js` (`export.py set1 set2`) |
 | `play/` | `index.html`, the playable page (open it from disk; it needs `puzzles.js` next to it) |
+| `src/loops.py` | Loop detection (full and partial grids), loop-free sampling, brute-force solution count under the no-loops rule |
+| `src/noloopstudy.py` | Same loop-free grid with and without the rule: givens, clues, level hit |
+| `src/findseeds.py` | Seeds for no-loop puzzles with zero givens |
 | `src/survey.py` | Clue counts and grades of minimal puzzles by size |
-| `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py NAME size:level:seed[:cap] …`) |
-| `puzzles/` | Puzzle sets and solutions. Set 1: clues up to 27. Set 2: clues ≤ 12 |
+| `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py [--noloop] NAME size:level:seed[:cap] …`) |
+| `puzzles/` | Puzzle sets and solutions. Set 1: clues up to 27. Set 2: clues ≤ 12. Set 3: no loops, clues ≤ 12, no givens |
 | `results/` | Survey outputs |
 | `NOTES.md` | Design notes, findings, play-test reports |
 
-To play: open `play/index.html` in a browser. After making a new set, run `python3 export.py set1 set2 …` in `src/`.
+To play: open `play/index.html` in a browser. After making a new set, run `python3 export.py set1 set2 set3` in `src/`.
 
 Text display: numbers around the edge are clues, `.` is an unknown cell, `L`/`R` are givens.
