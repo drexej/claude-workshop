@@ -17,11 +17,11 @@ with the number of deductions at that level.
 """
 import sys
 from turns import L, R
-from loops import closed_loop, loop_free
+from loops import violation, loop_free
 
 
 def check(board, clues, grid, noloop=False):
-    if noloop and closed_loop(board, grid):
+    if violation(board, grid, noloop) is not None:
         return False
     seen = {}
     for p, (ex, ln) in clues.items():

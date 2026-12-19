@@ -26,9 +26,11 @@ def loop_states(board, grid):
     return 4 * board.w * board.h - ray_total(board, grid)
 
 
-def closed_loop(board, grid):
-    """For a partial grid: is there a closed loop made only of known cells?"""
+def find_loop(board, grid):
+    """For a partial grid: a closed loop made only of known cells, as its list
+    of (x, y, heading) states, or None. Smallest one found first per start."""
     seen = set()
+    best = None
     for (x, y), v in grid.items():
         if v is None:
             continue
@@ -49,9 +51,39 @@ def closed_loop(board, grid):
                 if not (0 <= cx < board.w and 0 <= cy < board.h):
                     break
                 if (cx, cy, d) == (x, y, d0):
-                    return True
+                    if best is None or len(path) < len(best):
+                        best = list(path)
+                    break
             seen.update(path)
-    return False
+    return best
+
+
+def closed_loop(board, grid):
+    """For a partial grid: is there a closed loop made only of known cells?"""
+    return find_loop(board, grid) is not None
+
+
+def find_block(board, grid):
+    """A 2x2 block of known cells all with the same turn (the smallest loop),
+    as its top-left cell, or None."""
+    for (x, y), v in grid.items():
+        if v is None:
+            continue
+        if all(grid.get(c) == v for c in ((x + 1, y), (x, y + 1), (x + 1, y + 1))):
+            return (x, y)
+    return None
+
+
+def violation(board, grid, rule):
+    """Rule check for the grader. rule: False (none), True (no closed loops) or
+    'block' (no 2x2 block of one turn, a weaker rule). Returns None if fine,
+    else the number of cells in the offending loop."""
+    if not rule:
+        return None
+    if rule == 'block':
+        return None if find_block(board, grid) is None else 4
+    lp = find_loop(board, grid)
+    return None if lp is None else len({(x, y) for x, y, _ in lp})
 
 
 def random_loop_free(board, rng, max_flips=10000):
@@ -90,7 +122,7 @@ if __name__ == '__main__':
         print(f'{n}x{n}: {k} of 20000 random grids loop-free')
 
 
-def count_solutions_noloop(board, clues, givens, limit=2):
+def count_solutions_noloop(board, clues, givens, limit=2, rule=True):
     """Brute-force control for the grader: count loop-free grids matching the
     clues and givens (up to limit). Clued rays first, then free cells, pruning
     whenever a closed loop appears among the known cells."""
@@ -105,7 +137,7 @@ def count_solutions_noloop(board, clues, givens, limit=2):
         def fill(i):
             if st['n'] >= limit:
                 return
-            if closed_loop(board, g):
+            if violation(board, g, rule) is not None:
                 return
             if i == len(free):
                 st['n'] += 1

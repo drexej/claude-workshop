@@ -22,13 +22,18 @@ usage: python3 tracecost.py            (set 1 report)
 """
 from turns import L, R
 from grade import frontier
+from loops import violation
 
 INF = 10 ** 9
 
 
-def witness(board, clues, grid):
-    """None if every clued ray is consistent, else the cheapest witness cost."""
+def witness(board, clues, grid, noloop=False):
+    """None if every clued ray is consistent, else the cheapest witness cost.
+    With the no-loops rule, a closed loop costs the number of cells in it."""
     best = INF
+    lp = violation(board, grid, noloop)
+    if lp is not None:
+        best = lp
     seen = {}
     for p, (ex, ln) in clues.items():
         kind, info, path = board.trace(grid, p)
@@ -54,11 +59,11 @@ def witness(board, clues, grid):
     return None if best == INF else best
 
 
-def refute(board, clues, grid, k):
+def refute(board, clues, grid, k, noloop=False):
     """Like grade.propagate(grid, k) but only reports contradictions.
     Returns the trace cost of the cheapest contradiction found at level <= k,
     or None if level-k reasoning finds none."""
-    w = witness(board, clues, grid)
+    w = witness(board, clues, grid, noloop)
     if w is not None:
         return w
     if k == 0:
@@ -68,12 +73,12 @@ def refute(board, clues, grid, k):
     changed = True
     while changed:
         changed = False
-        for c in frontier(board, clues, grid):
+        for c in frontier(board, clues, grid, noloop):
             costs = {}
             for v in (L, R):
                 g2 = dict(grid)
                 g2[c] = v
-                costs[v] = refute(board, clues, g2, k - 1)
+                costs[v] = refute(board, clues, g2, k - 1, noloop)
             if costs[L] is not None and costs[R] is not None:
                 return max(used, costs[L], costs[R])
             for v, other in ((L, R), (R, L)):
@@ -84,20 +89,20 @@ def refute(board, clues, grid, k):
                     break
             if changed:
                 break
-        w = witness(board, clues, grid)
+        w = witness(board, clues, grid, noloop)
         if w is not None:
             return max(used, w)
     return None
 
 
-def step_costs(board, clues, givens, steps):
+def step_costs(board, clues, givens, steps, noloop=False):
     """steps from grade.grade(). Returns [(cell, value, level, cost)]."""
     grid = dict(givens)
     out = []
     for c, v, k in steps:
         g2 = dict(grid)
         g2[c] = 1 - v
-        cost = refute(board, clues, g2, k - 1)
+        cost = refute(board, clues, g2, k - 1, noloop)
         assert cost is not None, (c, v, k)
         out.append((c, v, k, cost))
         grid[c] = v
@@ -122,8 +127,9 @@ if __name__ == '__main__':
             clues = {port_of(b, s, k): (None, n) for s, k, n in p['clues']}
             givens = {(x, y): (L if c == 'L' else R) for y, row in enumerate(p['cells'])
                       for x, c in enumerate(row) if c in 'LR'}
-            ok, lvl, steps = grade(b, clues, givens)
-            costs = step_costs(b, clues, givens, steps)
+            nl = p.get('noloop', False)
+            ok, lvl, steps = grade(b, clues, givens, noloop=nl)
+            costs = step_costs(b, clues, givens, steps, nl)
             s = summary(costs)
             print(f"{name} #{p['num']} {p['w']}x{p['h']} level {lvl}: trace max {s['max']}, "
                   f"median {s['median']}, steps over 10: {s['over10']}/{len(costs)}, "
