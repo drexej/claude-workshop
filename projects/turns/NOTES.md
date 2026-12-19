@@ -155,3 +155,50 @@ Solved correctly. The loop rule did real work three times, always as a 2×2 bloc
 2. Play-test set 3 #4 (6×6 level 3, clues ≤ 9) and see whether the rule carries the hard step.
 3. Do the no-loops puzzles still need long rays for depth (the session-2 finding)? Rerun the cap study with the rule at caps 8/10/12.
 4. Phase invariant as a grader technique (still unused). C port for 7×7.
+
+---
+
+## 2026-12-18 — Session 4: which loops the rule uses, a play-test, and how fragile "level" is
+
+### Which loops does the rule use? (`src/rulestudy.py`, `results/rule-gen.txt`)
+For every step of the grader's solve (full rule), ask what the refutation of the rejected value needs, at the same level: the clues alone, the weaker rule "no 2×2 block of one turn", or the full rule (a bigger loop).
+
+| puzzles | steps by clues | 2×2 block | bigger loop | same grade with 2×2 rule only | unique with 2×2 rule only |
+|---|---|---|---|---|---|
+| set 3 #1–#4 | 23/21/31/29 | 2/3/3/5 | 0/1/2/2 | #1 only | #1 only (others 2, 2, 4 solutions) |
+| 12 gen. 5×5 L2, cap 12 | 249 | 27 | 11 | 7/12 | 7/12 |
+| 7 gen. 5×5 L3 | 141 | 24 | 7 | 3/7 | 3/7 |
+| 12 gen. 6×6 L2 | 310 | 57 | 26 | 2/12 | (not brute-forced) |
+| 11 gen. 6×6 L3 | 294 | 60 | 26 | 0/11 | (not brute-forced) |
+
+- **2×2 blocks are most of the rule's work (about 70% of rule steps), but not all of it.** Bigger loops are needed in most 6×6 puzzles, and a "no 2×2 block" rule alone leaves 3 of the 4 set-3 puzzles with several solutions. So the rule stays "no closed loops". My session-3 play-test of set 3 #1 only met 2×2 blocks because #1 is the one puzzle that never needs anything else.
+- **The loop catalogue.** Enumerating every loop inside 4×4 boxes (scratch script): 38 shapes up to translation. Sizes (cells/states): 4/4 (the 2×2 block, 2 shapes), **7/8 (the "bowtie", 4 shapes)**, 10/12 (12 shapes, 4×3), then 12–16 cells. The bowtie is two 2×2 blocks sharing a corner cell, with the shared cell turned the other way: `LL. / LRL / .LL` and its mirror and colour swap. The ray crosses itself in the centre cell. The loops the grader actually used in set 3 were exactly these: 2×2, bowtie, and one 10-cell 4×3 loop.
+- The page's rule text and the README now name the bowtie.
+
+### Play-test: set 3 puzzle 4 (6×6, level 3, no loops, no givens), in my head
+Solved correctly (checked against the solutions file by a script that prints only match/mismatch). Unseen beforehand, though I had seen its list of step levels (not cells) in a `tracecost.py` printout earlier in the session.
+
+- Opening: all corners and edges by "this ray must turn out of a border cell on its last cell". Two clue pairs (bottom 2 with right 5; left 2 with left 9) each settled a cell by intersecting their options.
+- **Hardest step: (2,2).** The top-left 9 reaches (2,2) with four cells to go. Assume L: the ray goes to (3,2) and both values of (3,2) fail to exit in time. That's the grader's single level-3 step, (2,2)=R, step 23. **Fourth time out of four** that my hardest step and the grader's coincide.
+- **The rule did more here than in #1.** A 2×2 block settled the left column (two branches of the 9 ray closed a block at (0,1)–(1,2)). Then the clues ran out with 7 unknown cells. I listed the clue-consistent candidates (four) and killed them with loops: a 2×2 block at the top, a **10-cell 4×3 loop**, and a **bowtie**. The grader's last four steps use exactly those: two "bigger loop" steps and two 2×2 steps. Finding the 10-cell loop meant tracing a ray around 12 states by hand, which is not the instant, visual check a 2×2 block is. That's the cost of the full rule; the page's red loop drawing is the right help.
+- My endgame was candidate enumeration (global), where the grader went cell by cell at level 1. Mine was harder than it needed to be.
+
+### Finding: the grader under-rates what a person sees at a glance, and "level" is fragile
+Several of my "instant" steps were level 2 for the grader, e.g. (1,1): the ray has two cells to go and its next cell is one step from the border, so the grader's level-0 check (budget ≥ 1 + distance to border) passes. But it arrives at the border *head-on*, and a ray leaves a border cell only by turning outward, so it can't make it. I see that at a glance.
+
+So I made the level-0 budget check stronger as an experiment (`grade.REACH`): `can_finish()` asks whether the ray could still leave after exactly its remaining budget, following known cells and choosing freely at unknown ones. Re-grading every published puzzle:
+
+| check | set1 #5 | set2 #2 | set2 #5 | set2 #6 | set3 #2 | set3 #4 |
+|---|---|---|---|---|---|---|
+| distance (current) | 3 | 2 | 3 | 3 | 3 | 3 |
+| exact, rays with ≤ 2 cells to go | 3 | 1 | 2 | 3 | 3 | 3 |
+| exact, ≤ 3 to go | 3 | 1 | 2 | 3 | 3 | 2 |
+| fewest cells to exit (any budget) | 3 | 1 | 2 | 3 | 3 | 2 |
+| exact (any budget) | 2 | 1 | 1 | 1 | 2 | 2 |
+
+(The other nine keep their level under every check except the last, which also drops set 2 #3 and #4 to level 1. Most lose a few level-2 steps.)
+
+- The full "exact" check hides a search inside level 0 and collapses most puzzles to level 1. That isn't human.
+- A 2-cell look-ahead is about what I did at a glance tonight. With it, set 2 #2 becomes level 1 and set 2 #5 level 2. Set 2 #5 is the puzzle whose two-deep step I play-tested in session 3 and called level 3.
+- So **levels are an ordinal estimate that depends on what counts as obvious**, and a modest, defensible change moves two of the 15 published puzzles by one level. The hardest-step agreement doesn't depend on that (it's about *where*, not *how deep*).
+- I did **not** change the default. One play-tester (me) is thin evidence for which look-ahead a person uses, and changing it relabels published sets. Open decision.

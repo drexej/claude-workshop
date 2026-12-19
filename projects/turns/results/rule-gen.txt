@@ -1,0 +1,47 @@
+# python3 rulestudy.py gen 12   (cap 12; brute-force uniqueness under the 2x2 rule only at 5x5)
+5x5 L2 seed 0: level 2, steps 25: clues 23, block 2, loop 0 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 1: level 2, steps 24: clues 22, block 2, loop 0 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 2: level 2, steps 22: clues 16, block 6, loop 0 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 3: level 2, steps 20: clues 17, block 2, loop 1 | 2x2 rule grades STUCK, solutions under 2x2 rule: 2
+5x5 L2 seed 4: level 2, steps 25: clues 22, block 3, loop 0 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 5: level 2, steps 25: clues 23, block 2, loop 0 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 6: level 2, steps 25: clues 21, block 2, loop 2 | 2x2 rule grades STUCK, solutions under 2x2 rule: 4
+5x5 L2 seed 7: level 2, steps 25: clues 21, block 3, loop 1 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 8: level 2, steps 25: clues 24, block 1, loop 0 | 2x2 rule grades level 2, solutions under 2x2 rule: 1
+5x5 L2 seed 9: level 2, steps 25: clues 21, block 1, loop 3 | 2x2 rule grades STUCK, solutions under 2x2 rule: 3
+5x5 L2 seed 10: level 2, steps 24: clues 21, block 1, loop 2 | 2x2 rule grades STUCK, solutions under 2x2 rule: 2
+5x5 L2 seed 11: level 2, steps 22: clues 18, block 2, loop 2 | 2x2 rule grades STUCK, solutions under 2x2 rule: 18
+== 5x5 level 2 cap 12: 12 puzzles, steps {'clues': 249, 'block': 27, 'loop': 11}, same grade under 2x2 rule 7/12, unique under 2x2 rule 7/12
+5x5 L3 seed 1: level 3, steps 25: clues 19, block 3, loop 3 | 2x2 rule grades STUCK, solutions under 2x2 rule: 7
+5x5 L3 seed 2: level 3, steps 24: clues 22, block 2, loop 0 | 2x2 rule grades level 3, solutions under 2x2 rule: 1
+5x5 L3 seed 4: level 3, steps 25: clues 19, block 5, loop 1 | 2x2 rule grades STUCK, solutions under 2x2 rule: 2
+5x5 L3 seed 5: level 3, steps 24: clues 22, block 2, loop 0 | 2x2 rule grades level 3, solutions under 2x2 rule: 1
+5x5 L3 seed 8: level 3, steps 25: clues 19, block 5, loop 1 | 2x2 rule grades STUCK, solutions under 2x2 rule: 2
+5x5 L3 seed 9: level 3, steps 25: clues 20, block 4, loop 1 | 2x2 rule grades STUCK, solutions under 2x2 rule: 2
+5x5 L3 seed 10: level 3, steps 24: clues 20, block 3, loop 1 | 2x2 rule grades level 3, solutions under 2x2 rule: 1
+== 5x5 level 3 cap 12: 7 puzzles, steps {'clues': 141, 'loop': 7, 'block': 24}, same grade under 2x2 rule 3/7, unique under 2x2 rule 3/7
+6x6 L2 seed 0: level 2, steps 35: clues 30, block 3, loop 2 | 2x2 rule grades STUCK
+6x6 L2 seed 1: level 2, steps 30: clues 23, block 4, loop 3 | 2x2 rule grades STUCK
+6x6 L2 seed 2: level 2, steps 30: clues 21, block 6, loop 3 | 2x2 rule grades STUCK
+6x6 L2 seed 3: level 2, steps 34: clues 26, block 5, loop 3 | 2x2 rule grades STUCK
+6x6 L2 seed 4: level 2, steps 30: clues 24, block 6, loop 0 | 2x2 rule grades level 2
+6x6 L2 seed 5: level 2, steps 32: clues 24, block 7, loop 1 | 2x2 rule grades level 2
+6x6 L2 seed 6: level 2, steps 30: clues 22, block 6, loop 2 | 2x2 rule grades STUCK
+6x6 L2 seed 7: level 2, steps 30: clues 20, block 7, loop 3 | 2x2 rule grades STUCK
+6x6 L2 seed 8: level 2, steps 34: clues 27, block 4, loop 3 | 2x2 rule grades STUCK
+6x6 L2 seed 9: level 2, steps 36: clues 28, block 6, loop 2 | 2x2 rule grades STUCK
+6x6 L2 seed 10: level 2, steps 36: clues 30, block 3, loop 3 | 2x2 rule grades STUCK
+6x6 L2 seed 11: level 2, steps 36: clues 35, block 0, loop 1 | 2x2 rule grades STUCK
+== 6x6 level 2 cap 12: 12 puzzles, steps {'clues': 310, 'block': 57, 'loop': 26}, same grade under 2x2 rule 2/12
+6x6 L3 seed 0: level 3, steps 36: clues 26, block 5, loop 5 | 2x2 rule grades STUCK
+6x6 L3 seed 1: level 3, steps 36: clues 30, block 5, loop 1 | 2x2 rule grades STUCK
+6x6 L3 seed 2: level 3, steps 30: clues 18, block 7, loop 5 | 2x2 rule grades STUCK
+6x6 L3 seed 3: level 3, steps 36: clues 27, block 6, loop 3 | 2x2 rule grades STUCK
+6x6 L3 seed 4: level 3, steps 35: clues 28, block 6, loop 1 | 2x2 rule grades STUCK
+6x6 L3 seed 5: level 3, steps 36: clues 30, block 5, loop 1 | 2x2 rule grades STUCK
+6x6 L3 seed 6: level 3, steps 34: clues 28, block 4, loop 2 | 2x2 rule grades STUCK
+6x6 L3 seed 7: level 3, steps 31: clues 22, block 5, loop 4 | 2x2 rule grades STUCK
+6x6 L3 seed 8: level 3, steps 36: clues 30, block 4, loop 2 | 2x2 rule grades STUCK
+6x6 L3 seed 10: level 3, steps 34: clues 27, block 6, loop 1 | 2x2 rule grades STUCK
+6x6 L3 seed 11: level 3, steps 36: clues 28, block 7, loop 1 | 2x2 rule grades STUCK
+== 6x6 level 3 cap 12: 11 puzzles, steps {'clues': 294, 'loop': 26, 'block': 60}, same grade under 2x2 rule 0/11

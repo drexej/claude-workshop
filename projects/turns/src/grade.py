@@ -16,8 +16,42 @@ The grade of a puzzle is the highest level its easiest solve path needs,
 with the number of deductions at that level.
 """
 import sys
-from turns import L, R
+from turns import L, R, DX, DY
 from loops import violation, loop_free
+
+# How an open ray's remaining budget is checked (session 10 experiment):
+#   None    - budget >= 1 + distance from its next cell to the border (original)
+#   'min'   - budget >= the fewest cells it could still enter before leaving,
+#             following known cells and choosing freely at unknown ones (a ray
+#             leaves a border cell only by turning outward, so a ray arriving
+#             at the border head-on needs at least one more cell)
+#   'exact' - some such free path leaves after exactly the budget
+#   ('exact', k) - like 'exact', but only for rays with at most k cells to go
+#             (the short look-ahead a person does at a glance)
+REACH = None
+
+
+def can_finish(board, grid, x, y, d, left, exact):
+    """Relaxed check: can a ray about to enter (x, y) with heading d leave the
+    grid after entering `left` more cells (exactly, or at most)? Unknown cells
+    may turn either way, even differently on a revisit, so this is a
+    necessary condition only."""
+    cur = {(x, y, d)}
+    for step in range(1, left + 1):
+        nxt = set()
+        for cx, cy, cd in cur:
+            v = grid.get((cx, cy))
+            for t in ((v,) if v is not None else (L, R)):
+                nd = (cd + 3) % 4 if t == L else (cd + 1) % 4
+                nx, ny = cx + DX[nd], cy + DY[nd]
+                if 0 <= nx < board.w and 0 <= ny < board.h:
+                    nxt.add((nx, ny, nd))
+                elif not exact or step == left:
+                    return True
+        cur = nxt
+        if not cur:
+            return False
+    return False
 
 
 def check(board, clues, grid, noloop=False):
@@ -39,6 +73,11 @@ def check(board, clues, grid, noloop=False):
             dist = min(x, board.w - 1 - x, y, board.h - 1 - y)
             if left < 1 + dist:
                 return False
+            if REACH:
+                mode, horizon = REACH if isinstance(REACH, tuple) else (REACH, None)
+                if (horizon is None or left <= horizon) and \
+                        not can_finish(board, grid, x, y, d, left, mode == 'exact'):
+                    return False
             if info in seen and seen[info] != left:
                 return False
             seen[info] = left

@@ -135,7 +135,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
   <section class="rules">
     <h2>Rules</h2>
     <p>Fill every cell with a turn: <b>left</b> (↺) or <b>right</b> (↻). A ray enters the grid at a numbered position. In every cell it enters, it turns a quarter-turn the way that cell says, then moves on to the next cell. It keeps going until it leaves the grid. The number is <b>how many cells the ray enters</b> before it leaves, counting a cell again each time the ray comes back to it. Each puzzle has exactly one solution.</p>
-    <p><b>Set 3 adds one rule: no closed loops.</b> Turns can close a circuit that no ray from the edge ever enters (any 2×2 block of the same turn does). In set 3 the solution has none, so every cell lies on some ray from the edge. A loop you close by mistake is drawn dashed in red.</p>
+    <p><b>Set 3 adds one rule: no closed loops.</b> Turns can close a circuit that no ray from the edge ever enters. The smallest is a 2×2 block of the same turn. The next is a “bowtie”: two such blocks that share one corner cell, with that shared cell turned the other way. Bigger loops exist too. In set 3 the solution has none, so every cell lies on some ray from the edge. A loop you close by mistake is drawn dashed in red.</p>
     <table class="turns" aria-label="Where a turn sends the ray">
       <tr><th>moving</th><th>↺ left sends it</th><th>↻ right sends it</th></tr>
       <tr><td>down</td><td>right (east)</td><td>left (west)</td></tr>
