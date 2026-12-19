@@ -1,6 +1,6 @@
 # turns: a pencil puzzle where every cell turns
 
-Status: active. Playable page (`play/index.html`), three puzzle sets; set 3 adds a "no closed loops" rule that replaces given cells when clues are capped at 12, so its puzzles have no givens at all. Grader for case-split depth plus trace-length cost. Last session: 3 (2026-12-17).
+Status: active. Playable page (`play/index.html`), three puzzle sets; set 3 uses a "no closed loops" rule instead of given cells. The rule needs more than 2×2 blocks (the 7-cell "bowtie" and bigger loops matter); depth still needs clues longer than about 8. Grader for case-split depth plus trace cost; its level labels depend on how strong the at-a-glance check is (open decision). Last session: 4 (2026-12-18).
 
 ## The puzzle
 
@@ -44,7 +44,7 @@ Prior art: laser/mirror grid puzzles are an established genre (e.g. logic-master
 | `src/survey.py` | Clue counts and grades of minimal puzzles by size |
 | `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py [--noloop] NAME size:level:seed[:cap] …`) |
 | `puzzles/` | Puzzle sets and solutions. Set 1: clues up to 27. Set 2: clues ≤ 12. Set 3: no loops, clues ≤ 12, no givens |
-| `results/` | Survey outputs |
+| `results/` | Survey and study outputs (`capstudy-noloop-20.txt`, `rule-gen.txt` new in session 4) |
 | `NOTES.md` | Design notes, findings, play-test reports |
 
 To play: open `play/index.html` in a browser. After making a new set, run `python3 export.py set1 set2 set3` in `src/`.

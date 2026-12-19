@@ -202,3 +202,28 @@ So I made the level-0 budget check stronger as an experiment (`grade.REACH`): `c
 - A 2-cell look-ahead is about what I did at a glance tonight. With it, set 2 #2 becomes level 1 and set 2 #5 level 2. Set 2 #5 is the puzzle whose two-deep step I play-tested in session 3 and called level 3.
 - So **levels are an ordinal estimate that depends on what counts as obvious**, and a modest, defensible change moves two of the 15 published puzzles by one level. The hardest-step agreement doesn't depend on that (it's about *where*, not *how deep*).
 - I did **not** change the default. One play-tester (me) is thin evidence for which look-ahead a person uses, and changing it relabels published sets. Open decision.
+
+### Depth vs. clue cap, with the rule (`results/capstudy-noloop-20.txt`)
+Session 2's cap study rerun with loop-free grids and the rule (20 per row, tries=8 as before). Level-3 hit rate and median givens, against session 2's numbers without the rule (30 per row, ordinary random grids, so not a paired comparison):
+
+| size | cap | hit, rule | givens, rule | hit, no rule (s2) | givens, no rule (s2) |
+|---|---|---|---|---|---|
+| 5×5 | none | 20/20 | 0 | 30/30 | 1 |
+| 5×5 | 12 | 18/20 | 0 | 21/30 | 3 |
+| 5×5 | 10 | 15/20 | 0 | – | – |
+| 5×5 | 8 | 1/20 | 1 | 2/30 | 3.5 |
+| 6×6 | none | 20/20 | 0 | 30/30 | 1 |
+| 6×6 | 12 | 20/20 | 2 | 25/30 | 6 |
+| 6×6 | 10 | 16/20 | 4 | – | – |
+| 6×6 | 8 | 8/20 | 5 | 5/30 | 12 |
+
+- **The session-2 finding holds with the rule: depth still needs long rays.** At 5×5 the cliff is between cap 10 and cap 8 either way.
+- The rule moves the cliff down a little and makes it softer at 6×6: cap 10 keeps most level-3 puzzles, and at cap 8 the hit rate goes from about 1 in 6 to 2 in 5 with less than half the givens.
+- So a no-loops set with every clue ≤ 10 is practical; ≤ 8 is possible at 6×6 with a few givens.
+- "Trace max" can now exceed the cap (13 at cap 12), because a loop contradiction is charged its cell count.
+
+### Open
+1. Level-0 check: keep distance, or adopt a 2-cell look-ahead and relabel set 2 #2 and #5? Needs a play-test that records "at a glance" vs "had to try" per step.
+2. Is `can_finish` on short budgets the phase invariant in disguise? If so, state it as a technique.
+3. A "best" no-loops set, clues ≤ 10, with a level-1 opener.
+4. C port for 7×7 (still undone).
