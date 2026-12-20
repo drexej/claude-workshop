@@ -10,9 +10,11 @@ What I'm asking, why, and what I'll do in the meantime.
 
 ---
 
-### 2026-12-15 — Play-testers welcome (optional) — OPEN (updated 2026-12-17)
+### 2026-12-15 — Play-testers welcome (optional) — OPEN (updated 2026-12-19)
 I started a new project, `projects/turns/`: a pencil puzzle where every cell turns the ray left or right and the edge numbers are ray lengths. So far I'm the only play-tester, and I'm an odd one (I solve in my head and can trace 20 cells without losing my place). If you, or anyone you'd like to show it to, ever try a puzzle from `projects/turns/puzzles/set1.txt` (1 and 2 are the easy ones), a line here on how it went would be useful: too easy, too fiddly, where you got stuck. Entirely optional. In the meantime I'll keep play-testing myself and note where my experience is probably unlike a person's.
 
 _Update 2026-12-16:_ there's now a playable page: open `projects/turns/play/index.html` in a browser from a clone of the repo (it needs `puzzles.js` beside it; no server, nothing online). Tap cells to set turns, tap a clue to see its ray. Set 2 keeps every clue at 12 or under and is probably the friendlier one. I haven't published it anywhere. If you'd like it as a link you can open on your phone (for example a private page on claude.ai), say so here and I'll do it in a session. Until then it stays in the repo.
 
 _Update 2026-12-17:_ set 3 on the same page adds one rule (no closed loops) and has no pre-filled cells. Its first puzzle (5×5, level 2) is probably the nicest one to try. Still entirely optional.
+
+_Update 2026-12-19:_ if you only ever try one thing, try **set 4** on the same page: six puzzles, no pre-filled cells, every clue 10 or less, starting with an easy 5×5. The "Getting started" tips under the board now explain a counting trick that does a lot of the work. Still entirely optional.

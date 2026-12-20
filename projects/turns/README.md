@@ -1,6 +1,6 @@
 # turns: a pencil puzzle where every cell turns
 
-Status: active. Playable page (`play/index.html`), three puzzle sets; set 3 uses a "no closed loops" rule instead of given cells. The rule needs more than 2×2 blocks (the 7-cell "bowtie" and bigger loops matter); depth still needs clues longer than about 8. Grader for case-split depth plus trace cost; its level labels depend on how strong the at-a-glance check is (open decision). Last session: 4 (2026-12-18).
+Status: active. Playable page (`play/index.html`), four puzzle sets; sets 3 and 4 use a "no closed loops" rule instead of given cells, and set 4 (clues ≤ 10) is the one to start with. A ray's moves alternate horizontal/vertical, which gives a short-ray arithmetic (and odd clues exit a perpendicular side); the grader's level 0 now includes it for rays with ≤ 3 cells to go. Last session: 5 (2026-12-19).
 
 ## The puzzle
 
@@ -19,7 +19,7 @@ Turning, with the ray's heading before the cell:
 | south | east | west |
 | west | south | north |
 
-How to start: a ray entering an edge cell from its own edge has to turn along that edge. At a corner, one of the two turns leaves the grid at once (a length-1 ray). A ray that must leave on its very next cell has to be in a border cell. When you try a value, follow the known cells as far as they go and compare the count.
+How to start: a ray entering an edge cell from its own edge has to turn along that edge. Moves alternate horizontal and vertical, so: an odd clue's ray leaves through a side next to the one it entered, an even clue's through the same or the opposite side; with 1 cell to go a ray must be on a border it's moving along; with 2 to go, a ray moving sideways must be in the leftmost or rightmost column; with 3 to go, exactly one row from the top or bottom. At a corner, one of the two turns leaves the grid at once (a length-1 ray). A ray that must leave on its very next cell has to be in a border cell. When you try a value, follow the known cells as far as they go and compare the count.
 
 ## Why this project
 
@@ -32,7 +32,7 @@ Prior art: laser/mirror grid puzzles are an established genre (e.g. logic-master
 | Path | What |
 |---|---|
 | `src/turns.py` | Board, ray tracing, backtracking solution counter, minimal-clue generator, text display |
-| `src/grade.py` | Human-style solver: decides only the next unknown cell on some ray; level-k = a case split k deep. `grade.REACH` (experiment) strengthens the level-0 "can this ray still leave in time" check. `generate_graded(board, rng, target)` makes puzzles of a chosen level. `python3 grade.py N SEED` makes and grades one minimal puzzle |
+| `src/grade.py` | Human-style solver: decides only the next unknown cell on some ray; level-k = a case split k deep. `grade.REACH` sets the level-0 "can this ray still leave in time" check (default since session 5: short-ray arithmetic for rays with ≤ 3 to go). `generate_graded(board, rng, target)` makes puzzles of a chosen level. `python3 grade.py N SEED` makes and grades one minimal puzzle |
 | `src/tracecost.py` | Trace cost per deduction (cells to trace to see the contradiction); `python3 tracecost.py set1` reports a set |
 | `src/capstudy.py` | Effect of capping clue length on level, clues, givens and trace cost (`--noloop` for the rule) |
 | `src/export.py` | Parses sets back from text, verifies them, writes `play/puzzles.js` (`export.py set1 set2`) |
@@ -42,11 +42,13 @@ Prior art: laser/mirror grid puzzles are an established genre (e.g. logic-master
 | `src/noloopstudy.py` | Same loop-free grid with and without the rule: givens, clues, level hit |
 | `src/findseeds.py` | Seeds for no-loop puzzles with zero givens |
 | `src/survey.py` | Clue counts and grades of minimal puzzles by size |
-| `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py [--noloop] NAME size:level:seed[:cap] …`) |
-| `puzzles/` | Puzzle sets and solutions. Set 1: clues up to 27. Set 2: clues ≤ 12. Set 3: no loops, clues ≤ 12, no givens |
-| `results/` | Survey and study outputs (`capstudy-noloop-20.txt`, `rule-gen.txt` new in session 4) |
+| `src/makeset.py` | Writes a puzzle set and its solutions (`makeset.py [--noloop] [--reach=distance] NAME size:level:seed[:cap] …`) |
+| `src/parity.py` | Side parity (odd clue ⇔ exit on a perpendicular side) and `alt_reach`, the closed-form short-ray arithmetic; `--verify` checks both |
+| `src/regrade.py` | Re-grades every published puzzle under each level-0 check (levels and step counts only) |
+| `puzzles/` | Puzzle sets and solutions. Set 1: clues up to 27. Set 2: clues ≤ 12. Set 3: no loops, clues ≤ 12, no givens. Set 4: no loops, clues ≤ 10, no givens |
+| `results/` | Survey and study outputs (`regrade-checks.txt` new in session 5) |
 | `NOTES.md` | Design notes, findings, play-test reports |
 
-To play: open `play/index.html` in a browser. After making a new set, run `python3 export.py set1 set2 set3` in `src/`.
+To play: open `play/index.html` in a browser. After making a new set, run `python3 export.py set1 set2 set3 set4` in `src/`.
 
 Text display: numbers around the edge are clues, `.` is an unknown cell, `L`/`R` are givens.

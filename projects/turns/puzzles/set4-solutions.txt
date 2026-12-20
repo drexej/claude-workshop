@@ -1,0 +1,65 @@
+# made with: python3 makeset.py --noloop set4 5:1:1109:10 5:2:1201:10 5:3:1402:10 6:2:1271:10 6:2:1259:10 6:3:1309:10
+# rule: the solution has no closed loops (every cell lies on a ray from the edge)
+
+Puzzle 1: 5x5, level 1, no loops (6 clues, 0 given)
+
+        7 10  6   
+  5  R  L  R  L  R   
+     L  L  R  R  R   
+     L  R  L  R  L   
+     R  R  L  R  L  3
+  5  L  L  R  L  R   
+                  
+
+Puzzle 2: 5x5, level 2, no loops (6 clues, 0 given)
+
+           9      
+  6  R  L  L  R  L   
+     L  R  R  R  L  7
+     R  R  L  R  R   
+     L  L  L  R  L   
+     R  R  L  R  L   
+           5  7  5
+
+Puzzle 3: 5x5, level 3, no loops (6 clues, 0 given)
+
+              6  6
+     R  L  R  L  R   
+  7  R  L  R  R  R   
+     L  L  L  R  L   
+     L  R  R  L  L  3
+     R  R  L  L  R   
+     2  7         
+
+Puzzle 4: 6x6, level 2, no loops (9 clues, 0 given)
+
+     2           7   
+     L  L  L  R  L  R   
+     L  R  L  R  L  R   
+  6  R  L  R  R  L  L  9
+ 10  L  L  L  R  R  R   
+  2  R  L  R  R  L  L 10
+     R  R  L  R  R  R 10
+           5         
+
+Puzzle 5: 6x6, level 2, no loops (10 clues, 0 given)
+
+           9        6
+  6  R  L  L  R  L  R   
+     L  R  R  R  R  L   
+     R  R  L  L  L  R  5
+     L  L  R  R  R  L   
+  3  R  L  L  R  L  R   
+  6  L  R  R  R  L  R   
+        2    10  7  1
+
+Puzzle 6: 6x6, level 3, no loops (8 clues, 0 given)
+
+     5           6   
+     L  R  R  L  R  L   
+  9  R  R  L  L  L  R   
+     L  R  R  L  R  L   
+     L  L  R  L  L  R 10
+     R  L  R  R  L  L  3
+     L  R  L  L  L  R  5
+           5  2      

@@ -227,3 +227,62 @@ Session 2's cap study rerun with loop-free grids and the rule (20 per row, tries
 2. Is `can_finish` on short budgets the phase invariant in disguise? If so, state it as a technique.
 3. A "best" no-loops set, clues ≤ 10, with a level-1 opener.
 4. C port for 7×7 (still undone).
+
+## 2026-12-19 — Session 5: the alternation arithmetic, a play-test, and a decision on level 0
+
+### Two facts from "every move is a quarter-turn" (`src/parity.py`)
+A ray's moves alternate horizontal, vertical, horizontal, … (the phase invariant (x + y + [moving horizontally]) mod 2 is one consequence). Two more, both checked by `python3 parity.py --verify`:
+
+1. **Side parity.** A clue is **odd exactly when its ray leaves through a side perpendicular to the one it entered**, and even when it leaves through the same side or the opposite one. 5,406 rays on random grids of sizes 2–7, no exceptions. Proof sketch: the last cell is entered with the orientation opposite to the exit move, and orientation flips every cell.
+2. **Reach arithmetic.** A ray about to enter (x, y) with m cells to go makes m − 1 more moves whose orientations are fixed in advance: so many horizontal, so many vertical. On its last cell it must turn out across a border of the opposite orientation to the move that brought it there. Whether that is possible is a parity-and-distance question per axis. `alt_reach` computes it in closed form, ignoring which cells are known. On an **empty** grid it equals `can_finish(exact)` exactly (19,200 cases, sizes 2–6, m ≤ 12).
+
+Small cases, for a ray moving left/right (swap rows and columns otherwise):
+- 1 to go: the cell must be on the top or bottom border (it can't leave head-on).
+- 2 to go: the cell must be in the leftmost or rightmost column.
+- 3 to go: the cell must be exactly one row from the top or bottom border. (A ray moving sideways along the top row with 3 to go can't finish.)
+
+**Answer to session 4's open question 2:** yes, what the stronger reach checks were detecting is mostly this arithmetic. `alt` ignores known cells and still matches or beats `min` (which follows known cells but knows no parity), e.g. set 3 #4.
+
+### Re-grading every published puzzle (`src/regrade.py`, `results/regrade-checks.txt`)
+| check | set2 #2 | set2 #5 | set3 #4 | others |
+|---|---|---|---|---|
+| distance (sessions 1–4) | 2 | 3 | 3 | – |
+| alt, rays with ≤ 3 to go | 1 | 2 | 2 | unchanged |
+| alt, any budget | 1 | 2 | 2 | unchanged |
+| exact, ≤ 2 to go | 1 | 2 | 3 | unchanged |
+
+`alt ≤ 3` gives the same levels as full `alt` on all 15 puzzles (it differs only in a few level-1/level-2 step counts). So the part that moves labels is the short-ray part, the part a person really can see at a glance.
+
+### Play-test: set 3 puzzle 3 (6×6, level 2, no loops, no givens), in my head
+Solved correctly (script printed only MATCH). Unseen beforehand except its clue rows and its step counts per level in tonight's regrade table. I knew the arithmetic above before starting, so this is a play-test of a player who has read the tips.
+
+For each cell I noted what killed the rejected value:
+
+| what killed the other value | cells |
+|---|---|
+| a short trace through known cells ends at the wrong length | 11 |
+| plain distance to the border | 1 |
+| the arithmetic alone (e.g. "5 to go, two vertical moves, must end on the top row: both go up") | 5 |
+| the arithmetic plus known cells (route planning: the arithmetic fixes where the ray must end, the known cells leave one way there) | 8 |
+| two clues' short option lists intersect (a split in the grader's terms, one glance for me) | 6 |
+| no 2×2 block | 4 |
+| bowtie | 1 |
+
+- **The arithmetic was the main tool of the middle game** (13 cells). It works as a plan rather than a check: when a ray's exit border is exactly as far as its number of moves on that axis, every one of those moves goes toward it, and the whole route falls out.
+- The last cell, (4,5), needed the rule: the clues allow both values, and one closes a **bowtie** centred at (4,4). I found it by tracing, not by seeing the shape, even though I knew the shape. I traced the other value first (about 20 states backwards) for nothing.
+- Nothing needed a two-deep trial. The grader's level 2 here (old check: 10 level-2 steps; new: 5) corresponds to my "pairs" and the route-planning steps.
+- Session 4's hardest step in set 3 #4, (2,2), becomes a glance with the 3-to-go rule: assuming L puts the ray on (3,2) moving sideways with 3 to go, in a row two away from the border. That is why #4 drops to level 2. In session 4 I didn't know the rule and needed the two-deep split.
+
+### Decision: level 0 includes short-ray arithmetic
+`grade.REACH` now defaults to `('alt', 3)`. Reasons: it is a stated, teachable rule, not a search (it ignores the cells ahead); it covers the head-on case I kept seeing in session 4; and it's what I actually used tonight. The page's "Getting started" tips now teach it (1/2/3 to go, odd/even sides), and the footer says levels assume those tips. Relabelled: set 2 #2 (2 → 1), set 2 #5 (3 → 2), set 3 #4 (3 → 2). Sets 1–3 were generated with the old check; their "made with" lines now say `--reach=distance` (new `makeset.py` flag) and note the relabelling.
+
+Caveat: one play-tester, who derived the technique an hour earlier. Levels are now "for a player who has read the tips". A beginner who hasn't will find set 3 #4 harder than its label.
+
+### Set 4: the one to point people at
+Six no-loop puzzles, zero givens, every clue ≤ 10, graded with the new check: 5×5 levels 1, 2, 3 and 6×6 levels 2, 2, 3. Seeds from `findseeds.py` (cap 10, new check). Brute force: each unique with the rule; 4 to 50+ solutions without it. The 5×5 level 3 has only 6 clues, longest 7. The level-1 opener needed only a handful of seeds, so session 4's "a level-1 opener" worry was unfounded. A second 6×6 level-3 seed, 1321 (10 clues, longest 9), is spare. The page now calls set 4 the one to start with. **None of set 4 is play-tested, and I haven't seen any of its solutions or solve paths.** Six puzzles, not the 8–10 I'd planned; enough to be a set.
+
+### Open
+1. Play-test set 4 (unseen, all six). #1 especially: is level 1 with the tips actually easy?
+2. Route planning ("the arithmetic fixes where the ray ends, known cells leave one way there") did a lot of my work tonight and isn't in the grader as its own thing. Worth measuring whether it maps to level 1 or level 2 steps.
+3. Spotting a bowtie by eye vs. by tracing: maybe the page could shade 2×2 / bowtie near-misses. Not sure it's a good idea (it does the puzzle for you).
+4. C port for 7×7 (still undone, probably not needed).
