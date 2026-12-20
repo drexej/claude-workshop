@@ -1,5 +1,6 @@
-# made with: python3 makeset.py --noloop set3 5:2:300:12 5:3:400:12 6:2:515:12 6:3:600:12
+# made with: python3 makeset.py --reach=distance --noloop set3 5:2:300:12 5:3:400:12 6:2:515:12 6:3:600:12
 # rule: the solution has no closed loops (every cell lies on a ray from the edge)
+# levels relabelled in session 11 under the short-ray arithmetic check (src/grade.py REACH); generated with the old check
 
 Puzzle 1: 5x5, level 2, no loops (8 clues, 0 given)
 
@@ -32,7 +33,7 @@ Puzzle 3: 6x6, level 2, no loops (10 clues, 0 given)
      R  L  L  L  L  R   
      9     2     2   
 
-Puzzle 4: 6x6, level 3, no loops (9 clues, 0 given)
+Puzzle 4: 6x6, level 2, no loops (9 clues, 0 given)
 
      9  6  6         
      L  R  L  R  R  L   

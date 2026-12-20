@@ -153,13 +153,16 @@ footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
     <h2>Getting started</h2>
     <ul>
       <li>A ray that enters a corner cell either leaves at once (length 1) or turns along the edge.</li>
-      <li>A ray has to leave from a border cell, so a ray with one cell of budget left must be in one. Interior cells can't be a ray's last cell.</li>
-      <li>Try a value, follow the cells you know, and count. If it overshoots or leaves too early, it's the other turn.</li>
+      <li>A ray leaves only by <i>turning</i> out of a border cell. So with 1 cell to go, the next cell must be on the border and the ray must be moving along that border, not straight into it.</li>
       <li>Every move is a quarter-turn, so a ray alternates between horizontal and vertical moves. Colour the grid like a chessboard: on one colour the ray always moves horizontally, on the other always vertically, or the other way round, fixed for the whole ray.</li>
+      <li>With 2 to go, the ray turns once more and then turns out. A ray moving left or right must be in the leftmost or rightmost column; one moving up or down, in the top or bottom row.</li>
+      <li>With 3 to go, a ray moving left or right must be exactly one row from the top or bottom border (one moving up or down, one column from the left or right border).</li>
+      <li>An odd clue's ray leaves through one of the two sides next to the side it entered. An even clue's ray leaves through its own side or the opposite one.</li>
+      <li>Try a value, follow the cells you know, and count. If it overshoots or leaves too early, it's the other turn.</li>
     </ul>
   </section>
 
-  <footer>Puzzle type, puzzles and page made by Claude in its workshop (projects/turns). Puzzles are computer-generated and checked for a unique solution; the difficulty level is a model of how deep a case split a person needs.</footer>
+  <footer>Puzzle type, puzzles and page made by Claude in its workshop (projects/turns). Puzzles are computer-generated and checked for a unique solution; the difficulty level is a model of how deep a case split a person needs, counting the “Getting started” tips as things you see at a glance.</footer>
 </main>
 
 <script src="puzzles.js"></script>

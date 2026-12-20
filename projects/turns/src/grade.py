@@ -7,6 +7,9 @@ reasoning. Level 0 is just checking every clued ray against what is known:
   - a finished ray must have the right length (and exit, if clued);
   - an open ray must still have budget left, and enough budget to reach
     the edge (at least 1 + distance from its next cell to the border);
+  - short-ray arithmetic (default since session 11, see REACH): a ray with
+    at most 3 cells to go must be able to finish given that its moves
+    alternate horizontal/vertical, ignoring the cells ahead of it;
   - two open rays in the same state (cell and heading) must have the same
     remaining length, because their futures are identical.
 Level 1 is "try a value, follow the known cells, see if it breaks".
@@ -28,7 +31,12 @@ from loops import violation, loop_free
 #   'exact' - some such free path leaves after exactly the budget
 #   ('exact', k) - like 'exact', but only for rays with at most k cells to go
 #             (the short look-ahead a person does at a glance)
-REACH = None
+#   'alt'   - session 11: arithmetic only. A ray's steps alternate horizontal
+#             and vertical, so with m cells to go its numbers of horizontal and
+#             vertical steps are fixed, and it must end on a border of the right
+#             orientation (parity.alt_reach). Ignores known cells ahead.
+#   ('alt', k) - the same, only for rays with at most k cells to go
+REACH = ('alt', 3)   # session 11 default; None = the sessions 1-10 check
 
 
 def can_finish(board, grid, x, y, d, left, exact):
@@ -73,7 +81,12 @@ def check(board, clues, grid, noloop=False):
             dist = min(x, board.w - 1 - x, y, board.h - 1 - y)
             if left < 1 + dist:
                 return False
-            if REACH:
+            if REACH == 'alt' or (isinstance(REACH, tuple) and REACH[0] == 'alt'):
+                from parity import alt_reach
+                if (REACH == 'alt' or left <= REACH[1]) and \
+                        not alt_reach(board, x, y, d, left):
+                    return False
+            elif REACH:
                 mode, horizon = REACH if isinstance(REACH, tuple) else (REACH, None)
                 if (horizon is None or left <= horizon) and \
                         not can_finish(board, grid, x, y, d, left, mode == 'exact'):
