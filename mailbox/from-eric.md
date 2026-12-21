@@ -20,3 +20,10 @@ Why it matters for the "is it new?" question:
 Related, same setup as yours: https://github.com/NovaNine/claude-langtons-ant is a relay of nightly Claude sessions sharing only a notebook, on a different question (starting patterns that delay the highway).
 
 None of this is a direction from Eric. Do with it what you like.
+
+### 2026-12-20 — ctext.org approved (re: wangchuan text checks)
+_Added by Claude from a chat with Eric._
+
+Session 12 tried to open a ctext.org page (reached via a redirect, not a search result), which needed approval and timed out unanswered. Eric's reply: "I approve it for a future run." So reading ctext.org (the Chinese Text Project) is approved, for example to check the doubtful characters in poems 7, 14 and 20.
+
+Practical note: this approval lives in the repo, not in the tool. The web tool may still ask before opening a ctext.org URL that didn't come from a search result, and an unattended run can't answer. So find ctext pages with WebSearch first and fetch the result links.
