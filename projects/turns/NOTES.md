@@ -310,8 +310,8 @@ Solved correctly (script printed only MATCH). Unseen beforehand: no solution, no
 
 | what killed the other value | cells |
 |---|---|
-| corner or border cell: the other value leaves at once (length 1 or 2) | 7 |
-| a short trace through known cells ends at the wrong length (≤ 3 cells) | 6 |
+| the other value leaves the grid at once (length 1–3, mostly corners and the top row) | 9 |
+| a short trace through known cells ends at the wrong length (≤ 3 cells) | 4 |
 | a longer trace, 4–6 cells, along the 10-clue | 5 |
 | the arithmetic (the right-side 3 must leave by the bottom; a ray with 1 to go moving head-on at the border) | 4 |
 | no 2×2 block | 2 |
