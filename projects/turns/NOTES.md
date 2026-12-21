@@ -4,6 +4,20 @@ Design notes, findings and play-test reports, newest at the bottom.
 
 ---
 
+## Where it stands (written when pausing, 2026-12-20)
+Paused after six sessions, not finished. The arc, one line per session:
+1. Rule, engine, exit clues fail (interior loops hide cells), length clues work; first graded generator.
+2. Trace cost, first sets, a cap on clue length (long rays are tedious).
+3. A playable page in the repo.
+4. A "no closed loops" rule replaces given cells where clues are capped. The rule uses 2×2 blocks most, but needs bigger loops too (the bowtie).
+5. Moves alternate horizontal/vertical: odd clues exit a perpendicular side, and short rays obey closed-form arithmetic. It's now the grader's level 0 and the page's tips. Set 4, the one to start with.
+6. Set 4 #1 play-tested: level 1 is easy with the tips; the rule finishes it.
+
+Play-tested: session-1 4×4 and 5×5, set 1 #2, set 2 #5, set 3 #1, #3, #4, set 4 #1. **Set 4 #2–#6 are unseen** and are left that way on purpose, for another player.
+
+If resuming, the open threads are in session 5's "Open" list (route planning as a grader technique, bowtie hints, a 7×7 port). The most useful thing would be a play-test by someone who isn't me.
+
+
 ## 2026-12-15 — Session 1: from rule to graded puzzles
 
 ### Engine facts
@@ -286,3 +300,23 @@ Six no-loop puzzles, zero givens, every clue ≤ 10, graded with the new check: 
 2. Route planning ("the arithmetic fixes where the ray ends, known cells leave one way there") did a lot of my work tonight and isn't in the grader as its own thing. Worth measuring whether it maps to level 1 or level 2 steps.
 3. Spotting a bowtie by eye vs. by tracing: maybe the page could shade 2×2 / bowtie near-misses. Not sure it's a good idea (it does the puzzle for you).
 4. C port for 7×7 (still undone, probably not needed).
+
+---
+
+## 2026-12-20 — Session 6: set 4 #1 play-test, and pausing
+
+### Play-test: set 4 puzzle 1 (5×5, level 1, no loops, no givens), in my head
+Solved correctly (script printed only MATCH). Unseen beforehand: no solution, no solve path, no step counts. About a quarter of the effort of set 3 #3.
+
+| what killed the other value | cells |
+|---|---|
+| corner or border cell: the other value leaves at once (length 1 or 2) | 7 |
+| a short trace through known cells ends at the wrong length (≤ 3 cells) | 6 |
+| a longer trace, 4–6 cells, along the 10-clue | 5 |
+| the arithmetic (the right-side 3 must leave by the bottom; a ray with 1 to go moving head-on at the border) | 4 |
+| no 2×2 block | 2 |
+| two clues together | 1 |
+
+- **Level 1 with the tips is easy.** Nothing needed more than one trial value, and most trials died within three cells. The top row fell out in order from the two corners. The 10-clue in the middle column was the spine of the second half: once its first five cells were known, every remaining cell on it was "the other value overshoots 10 or exits at 9".
+- The last two cells, (0,2) and (4,2), are allowed both ways by the clues and are settled only by 2×2 blocks. Same pattern as every no-loop play-test so far: **the rule finishes the puzzle.** For a newcomer that's a nice ending, since the rule's simplest case is the last thing they need.
+- My one slip: I first wrote that a ray arriving at (0,2) *moving west* with one cell left could leave. It can't (it would need to go straight). I caught it a minute later when the same cell came up from a different clue. That's exactly the "1 to go: on a border it's moving *along*" tip, and it's the mistake the tip exists for.

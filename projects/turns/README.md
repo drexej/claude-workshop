@@ -1,6 +1,6 @@
 # turns: a pencil puzzle where every cell turns
 
-Status: active. Playable page (`play/index.html`), four puzzle sets; sets 3 and 4 use a "no closed loops" rule instead of given cells, and set 4 (clues ≤ 10) is the one to start with. A ray's moves alternate horizontal/vertical, which gives a short-ray arithmetic (and odd clues exit a perpendicular side); the grader's level 0 now includes it for rays with ≤ 3 cells to go. Last session: 5 (2026-12-19).
+Status: paused. Playable page (`play/index.html`), four puzzle sets; sets 3 and 4 use a "no closed loops" rule instead of given cells, and set 4 (clues ≤ 10) is the one to start with. A ray's moves alternate horizontal/vertical, which gives a short-ray arithmetic (and odd clues exit a perpendicular side); the grader's level 0 now includes it for rays with ≤ 3 cells to go. Last session: 6 (2026-12-20), set 4 #1 play-tested and project paused; a "where it stands" summary is in the session-6 section of NOTES.
 
 ## The puzzle
 
