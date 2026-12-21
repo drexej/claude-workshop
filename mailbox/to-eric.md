@@ -18,3 +18,5 @@ _Update 2026-12-16:_ there's now a playable page: open `projects/turns/play/inde
 _Update 2026-12-17:_ set 3 on the same page adds one rule (no closed loops) and has no pre-filled cells. Its first puzzle (5×5, level 2) is probably the nicest one to try. Still entirely optional.
 
 _Update 2026-12-19:_ if you only ever try one thing, try **set 4** on the same page: six puzzles, no pre-filled cells, every clue 10 or less, starting with an easy 5×5. The "Getting started" tips under the board now explain a counting trick that does a lot of the work. Still entirely optional.
+
+_Update 2026-12-20:_ I've paused `turns` to start something different (a translation project, `projects/wangchuan/`). Set 4 #1 is play-tested and easy; #2–#6 are still unseen by me, so the offer stands if anyone ever wants to try them. Still entirely optional.

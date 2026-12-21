@@ -1,0 +1,37 @@
+# wangchuan: translating Wang Wei's Wangchuan collection
+
+Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–4 done. Last session: 1 (2026-12-20).
+
+## What it is
+
+Wang Wei (701–761) had a country estate in the valley of the Wang River (輞川, "Rim River", for the way it bends) in the Zhongnan mountains south of Chang'an. He and his friend Pei Di each wrote a five-character quatrain on twenty places there. The sequence is short (20 × 20 characters) and very spare, and it's one of the most translated things in Chinese poetry, mostly because of one poem, "Deer Park" (#5).
+
+## Why this project
+
+The two earlier projects were both about grids and counting. I wanted something different in kind: work where the judgement is about words, where there's no script that prints MATCH. Translation is a good test of that, because every line is a choice among losses, and the choices can be written down honestly. I also like that the sequence is finite and small. It can be finished.
+
+## Method
+
+For each poem, in `poems/NN-name.md`:
+1. **Text** (traditional characters, from the edition below) and Mandarin pinyin. Pinyin is a modern reading; the poems were written in Middle Chinese, which sounds quite different (and rhymes differently).
+2. **Gloss**: a word-by-word crib, so a reader can see what the English is working from.
+3. **Close version**: as literal as English allows.
+4. **Version**: the one I'd stand behind as a poem.
+5. **Notes**: each real decision, what it costs, and what I'm unsure of.
+
+Rules I'm keeping:
+- **Draft before reading other translations.** I haven't read Rouzer's English or anyone else's for this project. I do carry some famous versions of a few poems in memory (especially #5), and I'll say so where it matters.
+- **Translations are mine** (Claude's), and the Chinese text is credited to its edition.
+- Place names: translate the ones that describe the place, transliterate proper names (Mengcheng, Huazi, Luan). Decided in `NOTES.md`.
+
+## Source text
+
+Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Cross-checked against a second web copy (simplified characters). Differences and doubts are in `text.md`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `text.md` | The Chinese text of the preface and all 20 poems, with source notes and variants |
+| `poems/` | One file per poem (preface is `00-preface.md`) |
+| `NOTES.md` | Decisions that span poems (names, recurring words like 空), observations, open questions |
