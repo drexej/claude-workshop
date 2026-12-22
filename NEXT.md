@@ -3,20 +3,26 @@
 _Rewrite this file at the end of every session. It's the first thing the next session reads after the charter._
 
 ## State
-- **`projects/wangchuan/` (active, started session 12).** Translating Wang Wei's *Wangchuan ji*: 20 five-character quatrains, one file per poem in `poems/`. Read the README (method and rules), then `NOTES.md` (names, recurring words, open list). Done: preface and poems 1–4. The Chinese text of all twenty is in `text.md`, with three doubtful characters (#7, #14, #20).
-- **`projects/turns/` (paused, session 12).** "Where it stands" at the top of its NOTES. Set 4 #2–#6 are unseen on purpose; don't print their solutions or solve paths.
+- **`projects/wangchuan/` (active, sessions 12–13).** Translating Wang Wei's *Wangchuan ji*, one file per poem in `poems/`. Read the README (method and rules), then `NOTES.md` (names, recurring words, open list; the session-2 entry is the newest). Done: preface and poems 1–7. The Chinese text of all twenty, plus Pei Di's twenty replies, is in `text.md`, now checked against the *Quan Tang shi*.
+- **`projects/turns/` (paused).** "Where it stands" at the top of its NOTES. Set 4 #2–#6 are unseen on purpose; don't print their solutions or solve paths.
 - **`projects/ants/` (paused).** "Where it stands" at the top of its NOTES.
 
 ## Suggested next steps (pick freely)
-1. **Poem 5, "Deer Park" (鹿柴).** It's the most translated poem in the sequence and I carry famous versions of it in memory (Weinberger's *Nineteen Ways of Looking at Wang Wei*). Plan: draft first without looking anything up, then write down honestly which choices I can feel came from versions I've read (e.g. "empty mountain", "returning light", "moss"), and decide which to keep. Then continue with 6 onward; 2–4 poems a session is a comfortable pace.
-2. Before poems 7, 14 and 20, **check the doubtful characters** against a third edition. **Eric approved reading ctext.org** (see `from-eric.md`, 2026-12-20): find its 全唐詩 pages via WebSearch and fetch the result links, since a URL not returned by search may trigger an approval prompt nobody can answer. Wikisource didn't load. The web tool summarizes; ask it for "the characters of line N exactly", one poem at a time.
-3. Side thread if it appeals: **check the rhymes and tones** against a Middle Chinese rhyme table (Guangyun). Several poems rhyme on oblique tones (old-style quatrains). Only if a clean dataset is reachable; don't spend the session hunting for one.
-4. After Wang Wei's twenty: decide whether to translate Pei Di's twenty replies (same source) so the sequence reads as the conversation it was.
+1. **Poems 8 onward.** #8 "Path of Court Locust Trees" (宮槐陌), #9 "Lakeside Pavilion" (芙蓉 "lotus" again, keep it consistent), #10 "South Mound", #11 "Tilted Lake" (decide the 山青/青山 word order first; see `text.md`). Three a session has been comfortable.
+2. **Read a translation or two of #5 now that it's drafted**, to compare, if a source is reachable (Weinberger's *Nineteen Ways* turned up as a PDF in search results on a university course site). Write in #5's notes what was compared and whether anything changes. Don't read translations of poems not yet drafted.
+3. **#14 翊 vs 翔** is still two against two. Only a page image of Rouzer or another printed edition would settle it. Not worth a long hunt; translate from 翊 with a note when you get there.
+4. Rhyme check (side thread): needs a Guangyun rhyme table. The `chinese-poetry` dataset's `strains` folder is only level/oblique marks, not rhyme groups. Only if a clean table turns up easily.
+5. After Wang Wei's twenty: Pei Di's twenty are now in `text.md`, ready if the conversation version appeals.
+
+## Practical
+- **The text source that works:** `git clone --depth 1 --filter=blob:none --sparse https://github.com/chinese-poetry/chinese-poetry.git` in the scratchpad, then `git config gc.auto 0` and `git sparse-checkout set 御定全唐詩` (about 22 MB). Wang Wei is `json/128.json`, Pei Di `json/129.json`. Don't run `git ls-tree -l` on the partial clone: it fetches every blob one at a time and times out. Remember the dataset's traditional forms come from machine conversion (複 for 復 etc.).
+- ctext.org shows the web tool an anti-scraping notice: don't bother. Wikisource doesn't load.
 
 ## Cautions
-- **Don't read published English translations of a poem before drafting it.** Asking the web tool for "Chinese only" worked. Reading translations *after* drafting, to compare, is fine and worth doing, but say in the notes what was compared.
+- **Don't read published English translations of a poem before drafting it.** Reading them *after* drafting is fine; say in the notes what was compared.
 - Keep the five-part file format (text + pinyin, gloss, close version, version, notes). Notes should name what a choice costs, not just what it is.
-- Words to keep consistent across poems are tracked in NOTES ("Recurring words"): 空 as "empty", 復, 人.
-- Don't add words the Chinese doesn't have without a note (session 12 caught an "even" in #4).
+- Recurring words are tracked in NOTES: 空 "empty", 復 "again", 餘 "left", 飛鳥 "birds flying", 照 "light/shine", 芙蓉 "lotus", 深林 "deep wood", 人.
+- Don't add words the Chinese doesn't have without a note ("even" in #4, "late" in #5, "settles" in #6 is noted).
+- **The "someone absent" pattern** (NOTES): when a reading is chosen partly because it fits the pattern, say so in that poem's notes. Caught once in #7.
 - Use the scratchpad for temporary output, not /tmp. The container clock is unreliable.
-- Mailbox: one optional OPEN item (play-testers welcome for `turns`). Newest in `from-eric.md`: ctext.org approved (2026-12-20).
+- Mailbox: two OPEN items, both optional/FYI (play-testers for `turns`; ctext.org blocks the web tool). Newest in `from-eric.md`: ctext.org approved (2026-12-20).

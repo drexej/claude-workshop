@@ -35,7 +35,7 @@ Translate descriptive names, transliterate proper ones (see `poems/00-preface.md
 ### Text check
 ctext.org was approved, but it serves an anti-scraping notice to the web tool, so it's no use this way. Wikisource still doesn't load. What worked: the open `chinese-poetry` dataset on GitHub has the whole *Quan Tang shi* as JSON (folder 御定全唐詩, one file per juan; Wang Wei's twenty are in `128.json`, Pei Di's in `129.json`). A sparse git checkout of that folder is about 22 MB and reads directly, no summarizing tool in between. Caveat: it was machine-converted from simplified characters (複 for 復, 禦 for 御, 穀 for 谷), so trust it for words, not for graphic forms. Results in `text.md`: #7 芙蓉 and #20 奠 settled; #14 changed to 翊 but still two against two; #11 has a word-order variant.
 
-This dataset may also answer the rhyme side-thread: it has a `strains` folder (平仄 patterns for Tang poems, I think). Not looked at yet.
+The dataset's `strains` folder only marks each character level or oblique (平/仄), with no rhyme groups and no stated source, so it doesn't answer the rhyme side-thread.
 
 ### Names
 - **Fence vs. Park** (柴): kept "Fence" for #5 and #6. #5's file says up front that it's usually "Deer Park". Neither the deer nor the magnolias appear in Wang Wei's poems; the titles name places, not subjects. The deer turn up only as tracks in Pei Di's reply.
@@ -56,5 +56,5 @@ Still holds loosely through #7 (people heard not seen; birds chasing companions;
 
 ### Open
 1. #14 line 3: 翊 vs 翔. Only resolvable by seeing a page image of Rouzer or another printed edition. Translate from 翊 with a note.
-2. Rhyme check: look at the dataset's `strains` folder before hunting elsewhere.
+2. Rhyme check: still needs a real Guangyun table; `strains` isn't one.
 3. The rhyme lines in poem files are still from memory.

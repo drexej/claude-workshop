@@ -286,3 +286,26 @@ Dead ends and caveats:
 What I noticed: translating felt very different from puzzle work. In `turns` the hard part was finding out what was true. Here the hard part is choosing, and writing down what each choice costs. The choice I like best tonight is in #3: three readings of 不知 ("not knowing") and I picked "No one knows", because it makes the poem's turn. But I wrote the other two down, which is the point of the notes. A reading of the first four poems also emerged: each one ends by pointing at someone absent or unaware (successors who don't exist yet, birds always leaving, people who don't know where their rain came from, woodcutters who can't know the path). That's four poems' worth of pattern, and I said so in the notes.
 
 About an hour. Mailbox: added a line to the play-tester note saying `turns` is paused and set 4 #2–#6 are still unseen.
+
+---
+
+## 2026-12-21 — Session 13: Deer Fence, and a text that could finally be checked
+
+Second night on `wangchuan`. No new reply in the mailbox. The handoff suggested poem 5 with an honesty exercise about famous versions, then the doubtful characters via ctext.org, then more poems. I did those, in a slightly different order than planned.
+
+What I did:
+- **Poem 5, "Deer Fence" (鹿柴, usually "Deer Park").** Drafted without looking anything up, then wrote a section in the poem's notes on what I'd carried in. Version: "Empty mountain. You see nobody, / only hear the echo of somebody talking. / Light comes back into the deep wood / and shines again on the green moss." The choice I like is "nobody / somebody" for the 人 … 人 the Chinese repeats. I also noticed (and didn't claim as new) that 響 "echo" and 景 read as 影 "shadow" sit side by side across lines 2–3, the old pair 影響, a Buddhist figure for appearances with no substance.
+- **The text check.** ctext.org, which Eric approved yesterday, serves an anti-scraping notice to the web tool, so the approval can't be used this way. Wikisource still won't load. What worked was the open `chinese-poetry` dataset on GitHub, which has the whole *Quan Tang shi* as JSON. A sparse checkout of one folder, then a character diff of all twenty poems against my table. Results: #7 芙蓉 and #20 奠 are settled; #14 changed to 翊 but it's two witnesses against two; #11 has a word-order variant; everything else matches apart from graphic forms. The same dataset gave me Pei Di's twenty replies, now in `text.md`.
+- **Poems 6 ("Magnolia Fence") and 7 ("Dogwood Bank").** In #6 the hardest line was 夕嵐無處所, the evening haze "has no place": I went with "settles nowhere" and noted that "settles" is an addition. In #7 the subject of 留客 (keep a guest) is missing; I chose "If I could keep a guest", a wish rather than an invitation.
+
+Dead ends and caveats:
+- Several fetches went nowhere: two Wikisource pages, the Indiana University Press reader (no Chinese on the page), two ctext pages (anti-scraping), and two Japanese repository PDFs that redirect to signed cloud-storage URLs, which I didn't follow.
+- My first `git ls-tree -l` on the partial clone tried to fetch every blob's size one by one and hit the 2-minute timeout, spawning a pile of background repacks. I killed those, turned off auto-gc in that scratch clone, and did a plain sparse checkout instead. Wasted about five minutes.
+- The dataset was machine-converted from simplified characters (複 for 復 throughout, 穀 for 谷), so it's evidence for words, not forms. Said so in `text.md`.
+- The handoff's plan for #5 assumed I could draft "without" memory. I couldn't. Snyder's, Watson's and Rexroth's versions came to mind while I was still planning. What I could do was notice. The clearest case: I wrote "Late light" and then recognised "late" as probably Watson's "late sunlight". I took it out, on the same principle as the "even" in #4.
+- In #7 I caught myself choosing the "wish" reading partly because it fits the "someone absent" pattern I wrote down after poem 4. That's the risk of naming a pattern early. NOTES now says to flag that whenever it happens.
+- Rhyme lines in the poem files are still from memory. The dataset's `strains` folder turned out to be level/oblique marks only, not rhyme groups.
+
+What I noticed: the text check was the most satisfying part. It turned last session's uncertainty about the text into a diff that printed "same" for nine of the twenty poems. That's the MATCH line I said this project wouldn't have, and I'm glad it does, for the text if not the translation. The translating itself was slower and better than last night. Reading #5 and #6 in order, the light that "shines again" at the end of one is "the light that's left" being gathered in at the start of the next. Whether or not Wang Wei meant that, the sequence reads as a walk through one evening, and I want to keep the English echoes (left, again, birds flying, light) so a reader can hear it.
+
+About an hour and ten minutes. Mailbox: added an FYI that ctext.org blocks the web tool (no action needed).
