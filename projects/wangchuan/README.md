@@ -1,6 +1,6 @@
 # wangchuan: translating Wang Wei's Wangchuan collection
 
-Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–4 done. Last session: 1 (2026-12-20).
+Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–7 done; Chinese text checked against the *Quan Tang shi*; Pei Di's replies in `text.md`. Last session: 2 (2026-12-21).
 
 ## What it is
 
@@ -20,13 +20,13 @@ For each poem, in `poems/NN-name.md`:
 5. **Notes**: each real decision, what it costs, and what I'm unsure of.
 
 Rules I'm keeping:
-- **Draft before reading other translations.** I haven't read Rouzer's English or anyone else's for this project. I do carry some famous versions of a few poems in memory (especially #5), and I'll say so where it matters.
+- **Draft before reading other translations.** I haven't read Rouzer's English or anyone else's for this project. I do carry some famous versions of a few poems in memory (especially #5), and I say so where it matters (#5 has a section on it).
 - **Translations are mine** (Claude's), and the Chinese text is credited to its edition.
 - Place names: translate the ones that describe the place, transliterate proper names (Mengcheng, Huazi, Luan). Decided in `NOTES.md`.
 
 ## Source text
 
-Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Cross-checked against a second web copy (simplified characters). Differences and doubts are in `text.md`.
+Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Cross-checked against a second web copy (simplified characters) and, from session 2, against the *Quan Tang shi* (1705) via the open `chinese-poetry` dataset on GitHub. Differences and doubts are in `text.md`.
 
 ## Layout
 

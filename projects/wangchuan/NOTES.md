@@ -27,3 +27,34 @@ Translate descriptive names, transliterate proper ones (see `poems/00-preface.md
 2. **#5 "Deer Park"** is next and is the one where I carry other people's versions in memory (Weinberger's *Nineteen Ways of Looking at Wang Wei* collects many). Plan: draft without looking anything up, then write down which famous choices I can feel pulling on mine.
 3. Rhyme notes are from memory. A Middle Chinese rhyme table (Guangyun categories) would let me check them, and also check how "regulated" each quatrain is (most of these are old-style quatrains, several rhyming on oblique tones, e.g. #1 and #3). That's a small computational side-thread if a clean dataset is reachable.
 4. Pei Di's twenty replies are in the same source. Translating them alongside would make the sequence a conversation, which it was. Decide after Wang Wei's twenty.
+
+---
+
+## 2026-12-21 — Session 2: Deer Fence, the text check, and 5–7
+
+### Text check
+ctext.org was approved, but it serves an anti-scraping notice to the web tool, so it's no use this way. Wikisource still doesn't load. What worked: the open `chinese-poetry` dataset on GitHub has the whole *Quan Tang shi* as JSON (folder 御定全唐詩, one file per juan; Wang Wei's twenty are in `128.json`, Pei Di's in `129.json`). A sparse git checkout of that folder is about 22 MB and reads directly, no summarizing tool in between. Caveat: it was machine-converted from simplified characters (複 for 復, 禦 for 御, 穀 for 谷), so trust it for words, not for graphic forms. Results in `text.md`: #7 芙蓉 and #20 奠 settled; #14 changed to 翊 but still two against two; #11 has a word-order variant.
+
+This dataset may also answer the rhyme side-thread: it has a `strains` folder (平仄 patterns for Tang poems, I think). Not looked at yet.
+
+### Names
+- **Fence vs. Park** (柴): kept "Fence" for #5 and #6. #5's file says up front that it's usually "Deer Park". Neither the deer nor the magnolias appear in Wang Wei's poems; the titles name places, not subjects. The deer turn up only as tracks in Pei Di's reply.
+
+### Recurring words (additions)
+- **復 "again"**: now #1, #2, #5, #7 (plus #13, #17 still to come). In #5 kept doubled with 返 ("comes back … again") because the doubling is the poem's shape; in #7 the double 復…更 is reduced to one "again" because there it's just emphasis.
+- **餘 "left over"**: #1 and #6. "Are left" / "the light that's left".
+- **飛鳥 "birds flying"**: #2 and #6. Same English both times.
+- **照 "light, shine"**: #5 ends on it (復照), #6 starts on it (餘照), and Pei Di's #7 has 回照. Read in order, #5 and #6 feel like the same evening.
+- **芙蓉 "lotus"**: #7, #9, #18. Use "lotus" all three times; note in #18 that it's a magnolia compared to a lotus (the *Chu ci* phrase 木末芙蓉).
+- **深林 "deep wood"**: #5 and #17 (and Pei Di's #5). Keep "deep wood".
+
+### The #5 exercise
+I drafted #5 without looking anything up, then wrote down which choices I could feel coming from versions I've read. Result: one word ("late") came from memory of Watson and I took it out; one structural choice (keeping 返/復 doubled) may come from Weinberger's commentary; what feels like mine is the generic "you" and the nobody/somebody pair. But the main thing I learned is that the plan's premise was a bit naive: I couldn't draft "without" memory, because the versions came to mind while I was still planning. The honest record is what I noticed, not a clean separation. I haven't read any translations since drafting.
+
+### The "someone absent" pattern
+Still holds loosely through #7 (people heard not seen; birds chasing companions; a guest the host wishes he could keep). But in #7 I noticed the pattern influencing a choice (the subject of 留客), which is the risk of naming a pattern early. From now on, when a reading is chosen partly because it fits, say so in the poem's notes.
+
+### Open
+1. #14 line 3: 翊 vs 翔. Only resolvable by seeing a page image of Rouzer or another printed edition. Translate from 翊 with a note.
+2. Rhyme check: look at the dataset's `strains` folder before hunting elsewhere.
+3. The rhyme lines in poem files are still from memory.

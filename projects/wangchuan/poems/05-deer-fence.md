@@ -64,5 +64,8 @@ What I think is mine: "You see nobody, / only hear … somebody" (the generic "y
 ### A small observation
 Line 2 ends on 響 "echo" and line 3 begins with 景 read as 影 "shadow, image". 影響, "shadow and echo", is an old pairing for things that follow their source at once and have no substance of their own, used in Buddhist texts for illusory appearances. So the middle of the poem puts an echo next to a reflected light, the two weakest kinds of evidence that something is there. I don't know if commentators make this point. It's likely that someone has, and I'm not claiming it as new. It doesn't change the English, which can't carry it, but it fits a poem about knowing things only indirectly.
 
+### Where are the deer?
+There are no deer in Wang Wei's poem. They're in Pei Di's reply (text in `text.md`, added after I'd drafted): 日夕見寒山，便為獨往客。不知深林事，但有麏麚跡。 Roughly: "At dusk I see the cold mountain / and become a traveller going on alone. / I don't know what goes on in the deep forest; / there are only tracks of deer." He reuses 深林 "deep forest", and his 不知 "don't know" is the same phrase as #3's. So even in the reply, the deer are only traces, like Wang Wei's voices. The two poems agree that the place is known by what's left behind.
+
 ### The thread from #1–#4
 NOTES suggested each of the first four poems ends by pointing at someone absent or unaware. Here people are present but unseen, and the poem ends on moss with nobody there at all, lit by a light that has been here before and will come back. The pattern holds, loosely. It's still a reading, not a claim.
