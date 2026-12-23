@@ -11,7 +11,7 @@ fēi niǎo zhú qián lǚ.
 cǎi cuì shí fēnmíng,
 xī lán wú chùsuǒ.
 
-Rhyme: 侶 / 所 (rising tone, same rhyme group, from memory; unchecked).
+Rhyme: 侶 / 所, rising tone, rhyme 魚. Checked against the *Guangyun* (`RHYME.md`).
 
 ## Gloss
 autumn · mountain · gather in, draw in · leftover · light

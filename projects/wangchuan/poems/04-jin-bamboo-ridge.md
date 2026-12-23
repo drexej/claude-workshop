@@ -11,7 +11,7 @@ qīng cuì yàng liányī.
 àn rù Shāng shān lù,
 qiáo rén bù kě zhī.
 
-Rhyme: 漪 / 知 (level tone, from memory).
+Rhyme: 漪 / 知, level tone, rhyme 支. Checked against the *Guangyun* (`RHYME.md`). One of the few poems in the sequence that passes every tonal check for a regulated quatrain.
 
 ## Gloss
 graceful, swaying (binome, said of bamboo) · reflect / shine · empty · bend(s)

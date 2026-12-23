@@ -11,7 +11,7 @@ gǔ mù yú shuāi liǔ.
 lái zhě fù wéi shuí,
 kōng bēi xī rén yǒu.
 
-Rhyme: 柳 / 有 (rising tone, same rhyme group in Middle Chinese, from memory; not yet checked).
+Rhyme: 柳 / 有, rising tone, rhyme 尤; line 1's 口 (rhyme 侯, rising) rhymes too. Checked against the *Guangyun* in session 3 (see `RHYME.md`); memory had missed the line-1 rhyme.
 
 ## Gloss
 new · home · Mengcheng · mouth (entrance of the hollow)

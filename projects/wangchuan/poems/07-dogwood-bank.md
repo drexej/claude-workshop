@@ -13,7 +13,7 @@ zhì cǐ fúróng bēi.
 
 Text checked (session 2): line 4 is 芙蓉杯 in three witnesses; one copy's 茱萸杯 is set aside (see `text.md`). 儻 is the *Quan Tang shi* form; Rouzer as read has 倘. Same word.
 
-Rhyme: 開 / 杯, level tone (two neighbouring Middle Chinese rhymes that could be used together, from memory; unchecked).
+Rhyme: 開 / 杯, level tone, rhymes 咍 and 灰, two neighbours that could be used together (the data confirms the rhymes; that they were allowed together is from memory). Checked against the *Guangyun* (`RHYME.md`).
 
 ## Gloss
 form · fruit · red · and also · green

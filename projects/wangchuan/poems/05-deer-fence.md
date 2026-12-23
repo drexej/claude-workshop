@@ -15,7 +15,7 @@ fù zhào qīng tái shàng.
 
 景 is read *yǐng* here, as 影 ("light, shadow, image"). 柴 in the title is *zhài*.
 
-Rhyme: 響 / 上, the *-ang* group. 響 is rising tone. 上 has two readings in Middle Chinese (rising as a verb "go up", departing as "above, on"), and I'm not sure which the rhyme uses. Old-style quatrains can rhyme rising with departing, so it rhymes either way. From memory, unchecked.
+Rhyme: 響 / 上, rhyme 陽. 響 is rising tone. 上 has both a rising reading (verb, "go up") and a departing one ("above, on"); the rhyme with rising 響 points to the rising one, but old-style quatrains can rhyme rising with departing, so it doesn't settle it. Checked against the *Guangyun* (`RHYME.md`).
 
 ## Gloss
 empty · mountain · not · see · people

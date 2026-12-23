@@ -11,7 +11,7 @@ lián shān fù qiū sè.
 shàng xià Huázǐ gāng,
 chóuchàng qíng hé jí.
 
-Rhyme: 色 / 極, an entering-tone rhyme (both ended in -k in Middle Chinese, from memory). Mandarin *sè / jí* lost it.
+Rhyme: 色 / 極, entering tone, rhyme 蒸 (both ended in -k in Middle Chinese). Mandarin *sè / jí* lost it. Checked against the *Guangyun* (`RHYME.md`).
 
 ## Gloss
 flying · birds · go away · not · end

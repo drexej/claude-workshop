@@ -11,7 +11,7 @@ xiāng máo jié wéi yǔ.
 bù zhī dòng lǐ yún,
 qù zuò rénjiān yǔ.
 
-Rhyme: 宇 / 雨 (rising tone, from memory).
+Rhyme: 宇 / 雨, rising tone, rhyme 虞 (雨 also has a departing reading, as a verb "to rain"). Checked against the *Guangyun* (`RHYME.md`).
 
 ## Gloss
 patterned / fine-grained · apricot · cut · into · beams

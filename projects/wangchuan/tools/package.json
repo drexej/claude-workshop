@@ -1,0 +1,7 @@
+{
+  "name": "wangchuan-tools",
+  "private": true,
+  "type": "module",
+  "description": "Rhyme and tone checks for the Wangchuan poems against the Qieyun/Guangyun data in the qieyun package (nk2028).",
+  "dependencies": { "qieyun": "0.13.5" }
+}
