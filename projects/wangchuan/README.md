@@ -1,6 +1,6 @@
 # wangchuan: translating Wang Wei's Wangchuan collection
 
-Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–7 done; Chinese text checked against the *Quan Tang shi*; Pei Di's replies in `text.md`. Last session: 2 (2026-12-21).
+Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–11 done; Chinese text checked against the *Quan Tang shi*; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`. Last session: 3 (2026-12-22).
 
 ## What it is
 
@@ -35,3 +35,5 @@ Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access), juan 13, 
 | `text.md` | The Chinese text of the preface and all 20 poems, with source notes and variants |
 | `poems/` | One file per poem (preface is `00-preface.md`) |
 | `NOTES.md` | Decisions that span poems (names, recurring words like 空), observations, open questions |
+| `RHYME.md` | Rhyme words and tones of all forty poems checked against the *Guangyun* |
+| `tools/` | `rhyme.mjs`, `reg.mjs`: the checks behind `RHYME.md` (`npm install` there first; needs the `qieyun` package) |

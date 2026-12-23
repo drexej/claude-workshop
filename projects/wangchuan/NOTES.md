@@ -58,3 +58,29 @@ Still holds loosely through #7 (people heard not seen; birds chasing companions;
 1. #14 line 3: 翊 vs 翔. Only resolvable by seeing a page image of Rouzer or another printed edition. Translate from 翊 with a note.
 2. Rhyme check: still needs a real Guangyun table; `strains` isn't one.
 3. The rhyme lines in poem files are still from memory.
+
+---
+
+## 2026-12-22 — Session 3: rhyme check, and 8–11
+
+### Rhyme and tone (closed)
+The side-thread is done; see `RHYME.md`. The `qieyun` npm package (nk2028) carries the *Guangyun* readings, so `tools/rhyme.mjs` and `tools/reg.mjs` check every rhyme word and every tone directly. All seven memory-based rhyme lines held (#1 also rhymes in line 1). Twelve of the twenty rhyme on oblique tones, so the sequence is mostly old-style quatrains, now counted rather than remembered. Pei Di doesn't reuse Wang Wei's rhymes (only #9 shares a group). What the data doesn't have: which rhymes the *Guangyun* allowed together (同用). Those remarks in `RHYME.md` are marked as memory.
+
+### Recurring words (additions)
+- **迎 "meet, welcome"**: #8 (the boy sweeps to welcome), #9 (a boat to meet the guest), #20 (a cup to welcome a goddess). "Welcome" / "to meet". The three are a little arc: a guest who may come, a guest who comes, a god invited down.
+- **輕 "light" (boat)**: #9 輕舸, #10 輕舟. "Light boat" both times, so #9 and #10 read as a pair.
+- **苔 "moss"**: #5 青苔, #8 綠苔, two different greens, both "green moss".
+- **浦**: #10 "inlet", #11 "the farthest shore" (a *Chu ci* phrase). Inconsistent on purpose; noted in #11.
+- **Doubled words**: #9 悠悠 (not doubled in English, "unhurried"), #10 遙遙 (doubled, "far, far away"). Decide case by case: double when the doubling is the meaning.
+- **開 "open"**: #7 and #9 rhyme on it; both "opening".
+
+### The "someone absent" pattern
+Broke at #9 (the guest arrives; nothing is missing) and came back at once in #10 (people across the water, 不相識) and #11 (seeing someone off). #8's monk is expected, not present. So: a strong tendency, not a rule. I'm glad #9 broke it; I'd started to expect it.
+
+### The *Chu ci*
+#11 borrows three words from the "Lord of the Xiang" (夫君, 吹參差 → 吹簫, 極浦), and #20 is a "Nine Songs" pastiche. Kept "my lord" for 夫君 in #11 at the cost of sounding stagey. When #20 comes, translate it so the two can be heard together.
+
+### Open
+1. #14 翊 vs 翔: unchanged.
+2. #8's 應門 is possibly a palace-gate pun (with 宮槐). Only noted.
+3. A reading of #7 → #9 (wished-for guest, then a guest arriving) is noted in #9 as available, not claimed.

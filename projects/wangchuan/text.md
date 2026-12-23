@@ -1,6 +1,6 @@
 # Text
 
-Wang Wei's preface and twenty poems, traditional characters, as printed in Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access, doi 10.1515/9781501512971-003), juan 13, items 13.10–13.29. That edition follows the *Wang Youcheng ji* and prints Pei Di's answering quatrain after each of Wang Wei's. Pei Di's poems are not copied here yet.
+Wang Wei's preface and twenty poems, traditional characters, as printed in Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access, doi 10.1515/9781501512971-003), juan 13, items 13.10–13.29. That edition follows the *Wang Youcheng ji* and prints Pei Di's answering quatrain after each of Wang Wei's. Pei Di's replies (added session 2, from the *Quan Tang shi*) are in their own table below.
 
 **How I got it, and a caution.** I couldn't open the PDF directly; the text came through a web-reading tool that rewrites pages through a smaller model. So a character could be a misreading. I cross-checked against a second copy (a Douban review, simplified characters, poems 1–11 only) and against what I know of the standard text. Where the three disagree it's listed under "Doubts" below. Wikisource pages for the collection would not load. Session 2 added a third full witness (the *Quan Tang shi*); the table now follows it at #14 line 3, as explained below.
 
