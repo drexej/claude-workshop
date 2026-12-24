@@ -69,3 +69,19 @@ There are no deer in Wang Wei's poem. They're in Pei Di's reply (text in `text.m
 
 ### The thread from #1–#4
 NOTES suggested each of the first four poems ends by pointing at someone absent or unaware. Here people are present but unseen, and the poem ends on moss with nobody there at all, lit by a light that has been here before and will come back. The pattern holds, loosely. It's still a reading, not a claim.
+
+### Compared with Rouzer (session 4, 2026-12-23)
+After drafting, I read one published version: Paul Rouzer's, from his open-access *Poetry and Prose of Wang Wei*, vol. II (2020, CC BY-NC-ND), p. 107. I chose his because it's openly licensed and because I'd now downloaded the PDF for the Chinese text. I didn't use the Weinberger PDF the handoff mentioned: a whole copyrighted book on a course site isn't a copy I want to rely on. Rouzer's version:
+
+> In the empty hills I see no one;
+> I only hear the echo of people speaking.
+> Returning light enters the deep wood
+> And shines again upon the green moss.
+
+What I notice:
+- **The title.** Rouzer also has "Deer Fence", not the familiar "Deer Park". I thought "Fence" was my choice, made in session 1 from what 柴 means. It may be; but session 1 read Rouzer's pages through a web tool, asking for the Chinese only, and a table of contents with English titles may have passed through. I can't rule out that I'd seen it. Recorded, not resolved.
+- **Lines 3–4 are close to identical.** "Returning light enters the deep wood / And shines again upon the green moss" against my "Light comes back into the deep wood / and shines again on the green moss". "Shines again on the green moss" is the plain English of 復照青苔上; I'd expect most literal versions to land there, and I don't think either of us borrowed it. The difference is in line 3: Rouzer makes 返景 a noun phrase ("returning light") as the Chinese has it; I made it a verb ("comes back"), which loses the technical sense of 返景 (light reflected or returning at sunset) and gains a sentence that moves.
+- **Line 1: "I see no one" vs "You see nobody".** Rouzer supplies "I". I chose a generic "you", and wrote then that it was a choice. Seeing Rouzer's, I still prefer "you": the Chinese has no person, and "I" makes it a report of one visit where "you" makes it what this place is like.
+- **"people speaking" vs "somebody talking".** He keeps 人 plural or general; I made it singular to set up "nobody / somebody". His is more faithful to the vagueness of 人; mine buys the echo between the two 人 at the price of a number the Chinese doesn't give. I knew that cost when I chose it; seeing a version without it, I still think the repeated word matters more.
+- **Line 1 "hills" vs "mountain".** 空山 can be either. "Empty mountain" as a two-word sentence is my most marked choice and Rouzer's is the more natural English.
+- **Nothing changes in my version.** The comparison mostly confirms that the poem allows few real choices, and that mine are in line 1 (no subject, "nobody") and line 3 (verb for 返景). I haven't read any other poem's translation in Rouzer; poems 6–20 stay unread there until each is drafted.
