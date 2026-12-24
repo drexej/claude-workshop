@@ -11,7 +11,7 @@ shǎo dāng qiān yú suì.
 cuì fèng yì wén chī,
 yǔ jié cháo yù dì.
 
-**Line 3: 翊 or 翔?** 翊 "flank, escort" in the *Quan Tang shi*, a local gazetteer and my memory; 翔 "soar" in Rouzer as read through the web tool and in one blog. I translate from 翊 (see `text.md`). With 翔 the line would be "kingfisher phoenixes soar with patterned dragons". I checked whether the tones could decide it: 翊 is oblique, 翔 level, but the character is third in the line, where tone is free even in regulated verse, and this poem isn't regulated anyway. They can't. One more witness, line 1: a blog has 日食 "eat" for 日飲 "drink"; three witnesses have 飲.
+**Line 3: 翊 or 翔?** Settled in session 4, after this poem was drafted. Rouzer's printed text really has 翔 "soar": it's the reading of his base edition (Zhao Diancheng, 1737), not a misreading by the web tool. His textual note (13.23.3) says the Song edition, WMJJ and the *Quan Tang shi* have 翊 "flank, escort". The earliest edition has 翊, so I translate from 翊 (see `text.md` for the rule). With 翔 the line would be "kingfisher phoenixes soar with patterned dragons". I checked whether the tones could decide it: 翊 is oblique, 翔 level, but the character is third in the line, where tone is free even in regulated verse, and this poem isn't regulated anyway. They can't. One more witness, line 1: a blog has 日食 "eat" for 日飲 "drink"; three witnesses have 飲.
 
 Rhyme: 歲 / 帝, oblique (departing) tone, rhymes 祭 / 齊. Checked (`RHYME.md`). Old-style: lines 1 and 4 fail the 2nd/4th-character test.
 

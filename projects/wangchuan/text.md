@@ -1,8 +1,8 @@
 # Text
 
-Wang Wei's preface and twenty poems, traditional characters, as printed in Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access, doi 10.1515/9781501512971-003), juan 13, items 13.10–13.29. That edition follows the *Wang Youcheng ji* and prints Pei Di's answering quatrain after each of Wang Wei's. Pei Di's replies (added session 2, from the *Quan Tang shi*) are in their own table below.
+Wang Wei's preface and twenty poems, traditional characters, as printed in Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, open access, CC BY-NC-ND; doi 10.1515/9781501512971; PDF from OAPEN, handle 20.500.12657/46622), juan 13, items 13.10–13.29. That edition follows the *Wang Youcheng ji* and prints Pei Di's answering quatrain after each of Wang Wei's. Pei Di's replies (added session 2, from the *Quan Tang shi*) are in their own table below.
 
-**How I got it, and a caution.** I couldn't open the PDF directly; the text came through a web-reading tool that rewrites pages through a smaller model. So a character could be a misreading. I cross-checked against a second copy (a Douban review, simplified characters, poems 1–11 only) and against what I know of the standard text. Where the three disagree it's listed under "Doubts" below. Wikisource pages for the collection would not load. Session 2 added a third full witness (the *Quan Tang shi*); the table now follows it at #14 line 3, as explained below.
+**How I got it.** Sessions 1–3 read Rouzer through a web tool that rewrites pages through a smaller model, and cross-checked against a second copy and the *Quan Tang shi*. **Session 4 (2026-12-23) downloaded the open-access PDF of Rouzer's volume II from OAPEN and read the Chinese directly from its text layer**, with no tool in between. The table below matches Rouzer's printed text in every character except three, marked in bold: #11, #14 and #20, where I follow other editions (see below). Rouzer's base edition is Zhao Diancheng's *Wang Youcheng ji jianzhu* (王右丞集箋注, 1737), and his textual notes give variants from older editions, so the doubts below now have named editions behind them.
 
 ## Preface (序)
 
@@ -22,20 +22,20 @@ Wang Wei's preface and twenty poems, traditional characters, as printed in Paul 
 | 8 | 宮槐陌 | 仄逕蔭宮槐，幽陰多綠苔。應門但迎掃，畏有山僧來。 |
 | 9 | 臨湖亭 | 輕舸迎上客，悠悠湖上來。當軒對尊酒，四面芙蓉開。 |
 | 10 | 南垞 | 輕舟南垞去，北垞淼難即。隔浦望人家，遙遙不相識。 |
-| 11 | 欹湖 | 吹簫凌極浦，日暮送夫君。湖上一迴首，山青卷白雲。 |
+| 11 | 欹湖 | 吹簫凌極浦，日暮送夫君。湖上一迴首，**青山**卷白雲。 |
 | 12 | 柳浪 | 分行接綺樹，倒影入清漪。不學御溝上，春風傷別離。 |
 | 13 | 欒家瀨 | 颯颯秋雨中，淺淺石溜瀉。跳波自相濺，白鷺驚復下。 |
-| 14 | 金屑泉 | 日飲金屑泉，少當千餘歲。翠鳳翊文螭，羽節朝玉帝。 |
+| 14 | 金屑泉 | 日飲金屑泉，少當千餘歲。翠鳳**翊**文螭，羽節朝玉帝。 |
 | 15 | 白石灘 | 清淺白石灘，綠蒲向堪把。家住水東西，浣紗明月下。 |
 | 16 | 北垞 | 北垞湖水北，雜樹映朱欄。逶迤南川水，明滅青林端。 |
 | 17 | 竹里館 | 獨坐幽篁裏，彈琴復長嘯。深林人不知，明月來相照。 |
 | 18 | 辛夷塢 | 木末芙蓉花，山中發紅萼。澗戶寂無人，紛紛開且落。 |
 | 19 | 漆園 | 古人非傲吏，自闕經世務。偶寄一微官，婆娑數株樹。 |
-| 20 | 椒園 | 桂尊迎帝子，杜若贈佳人。椒漿奠瑤席，欲下雲中君。 |
+| 20 | 椒園 | 桂尊迎帝子，杜若贈佳人。椒漿**奠**瑤席，欲下雲中君。 |
 
 ## Pei Di's replies (裴迪)
 
-From Q (*Quan Tang shi* juan 129, `chinese-poetry` dataset, `json/129.json`), added session 2. Not yet checked against Rouzer. Because Q was machine-converted from simplified characters, I've corrected two obvious conversion errors and marked them: 複 → **復** (#3, #4, #15) and 穀 → **谷** (#9, 谷口 "valley mouth"). Other forms are left as Q has them.
+From Q (*Quan Tang shi* juan 129, `chinese-poetry` dataset, `json/129.json`), added session 2. Checked against Rouzer directly in session 4; the differences are listed at the end. Because Q was machine-converted from simplified characters, I've corrected two obvious conversion errors and marked them: 複 → **復** (#3, #4, #15) and 穀 → **谷** (#9, 谷口 "valley mouth"). Other forms are left as Q has them.
 
 | # | title | text |
 |---|---|---|
@@ -62,24 +62,45 @@ From Q (*Quan Tang shi* juan 129, `chinese-poetry` dataset, `json/129.json`), ad
 
 ## Doubts and variants
 
-### Witnesses (added 2026-12-21, session 2)
-- **R**: Rouzer 2020, read through the web tool (twice, possibly the same cached copy).
-- **D**: a Douban review, simplified, poems 1–11.
-- **Q**: the *Quan Tang shi* (全唐詩, 1705), juan 128, from the open `chinese-poetry` dataset on GitHub (folder 御定全唐詩, `json/128.json`). Read directly as a file, so no tool rewriting. But it was evidently converted from simplified characters by machine: it writes 複 for 復 everywhere, 淩 for 凌, 禦 for 御. So Q is good evidence for *which word*, and no evidence at all for graphic forms. The dataset's `129.json` also has Pei Di's twenty replies.
-- **G**: a Shaanxi local gazetteer PDF (dfz.shaanxi.gov.cn), simplified, read through the web tool for these three lines only.
-- **B**: a Tang-poetry blog (tangpoetry.substack.com), simplified, #14 only.
-- ctext.org (approved by Eric 2026-12-20) serves an anti-scraping notice to the web tool, so it can't be used this way. Wikisource still doesn't load.
+### Witnesses
+- **R**: Rouzer 2020, volume II, read directly from the OAPEN PDF (session 4). Its text is **ZDC**: Zhao Diancheng's edition (1737), which Rouzer follows except where his notes say otherwise. Rouzer's textual notes (pp. 335 ff.) also report:
+  - **SSB**: *Wang Mojie wenji*, the Song Shu edition (宋蜀本), probably Northern Song: the earliest surviving edition.
+  - **WMJJ**: *Wang Mojie ji*, 10 juan, probably early 16th century, mostly from the Masha Song lineage.
+  - **QTS**: the *Quan Tang shi* (1705). Also others (SGTB, LCW, GKJ, LMC, WSTR, TSJS) for single readings.
+- **Q**: the *Quan Tang shi* from the open `chinese-poetry` dataset (`json/128.json`, `129.json`), read directly. Machine-converted from simplified characters (複 for 復, 禦 for 御, 穀 for 谷), so good for words, not for graphic forms.
+- **D**: a Douban review, simplified, poems 1–11. **G**: a Shaanxi gazetteer PDF, three lines. **B**: a blog, #14 only. These were read through the web tool in sessions 1–2 and matter less now.
+- ctext.org serves an anti-scraping notice to the web tool. Wikisource doesn't load. Neither is needed now.
 
-A full character-by-character diff of my table against Q (session 2) found only the differences below plus the graphic forms listed at the end. Poems 3, 4, 6, 9, 10, 15, 18, 19, 20 match Q exactly.
+### Variants in Wang Wei's twenty (from Rouzer's notes unless marked)
 
-### Resolved
-- **#7, last line: 芙蓉.** 置此**芙蓉**杯 in R, Q and G; 茱萸 only in D. D's reading looks like assimilation to the title plant.
-- **#20, line 3: 奠.** 椒漿**奠**瑤席 in Q and G (and my memory); 尊 only in R as read by the tool, probably a slip from 桂尊 in line 1, by the tool or the edition. My table already had 奠.
+**Rule from session 4:** follow ZDC (Rouzer's text) except where the Song edition (SSB), WMJJ and QTS all agree against it. Those three stand for the two Song lineages and the Qing court anthology, and ZDC is the latest of the four. That gives 芙蓉 in #7 (as Rouzer himself prints), 青山 in #11 and 翊 in #14. A reading in SSB alone (#6) isn't enough.
+
+Numbering: Rouzer's 13.10 is poem #1, so 13.N is poem #(N−9).
+
+| # | line | ZDC (Rouzer's text) | other editions | what I follow |
+|---|---|---|---|---|
+| 6 | 3 | 彩翠時分明 | SSB 彩**峯** | 翠 (ZDC, Q). "Peaks" for "kingfisher green" would change #6's line 3; not taken up. |
+| 7 | 4 | 置此**茱萸**杯 | SSB, WMJJ, QTS **芙蓉** | 芙蓉, as Rouzer prints it (he emends ZDC). So D's 茱萸 was ZDC's reading, not D's slip, as session 2 thought. |
+| 9 | 1 | 輕舸迎**上**客 | WSTR **仙**客 | 上 |
+| 11 | 3 | 湖上一迴**首** | SGTB, LCW 一迴**看** | 首 |
+| 11 | 4 | **山青**卷白雲 | SSB, WMJJ, QTS **青山** | **青山** from session 4 (see #11's notes): the Song edition has it. |
+| 14 | 3 | 翠鳳**翔**文螭 | SSB, WMJJ, QTS **翊** | **翊**: the Song edition has it. 翔 is a real ZDC reading, not the web tool's misreading. |
+| 15 | 2 | 綠蒲**向**堪把 | TSJS **尚** | 向 (see #15's notes) |
+| 18 | 4 | **紛紛**開且落 | SGTB, LCW, GKJ **絲絲** | 紛紛 for now; decide when translating #18 |
+| 19 | 3 | **偶**寄一微官 | GKJ, LMC **惟** | 偶 for now; decide when translating #19 |
+| 20 | 3 | 椒漿**尊**瑤席 | Q and G have **奠**; Rouzer gives no note here | **奠** for now, but reopened (below) |
+| 20 | 4 | 欲下雲中**君** | SGTB, LCW, GKJ **身** | 君 (it's the god's name, 雲中君, from the *Chu ci*) |
 
 ### Still open
-- **#14, line 3: 翊 or 翔?** 翠鳳**翊**文螭 in Q, G and my memory ("kingfisher phoenixes flank the patterned dragons"). 翠鳳**翔**文螭 in R (as read) and B ("soar over"). Two against two, but Q is a standard edition read without a summarizing tool, and B could descend from R. I've changed the table to **翊**. 翔 may be a real variant in Rouzer's base edition; I can't tell without seeing the page. The meaning changes a little (escort vs. fly), so the translation of #14 should note it.
-- **#14, line 1:** B has 日**食** ("eat") for 日**飲** ("drink"). R, Q and G all have 飲. Kept 飲; B alone.
-- **#11, line 4:** 山青卷白雲 in R and D; **青山**卷白雲 in Q. Same words, different order: "the mountains are green, rolling up white clouds" vs. "green mountains roll up white clouds". Decide when translating #11.
+- **#20, line 3: 奠 or 尊?** Session 2 called this settled for 奠 and blamed the web tool for 尊. Wrong: Rouzer's printed text really has 尊, so 尊 is ZDC's reading. Rouzer's notes say nothing about this line, but they don't mention the QTS reading 奠 either, so his silence doesn't tell me what SSB has. 奠 "set out as an offering" is the better sense with 椒漿 "pepper wine" and 瑤席 "jade mat"; 尊 "goblet" would repeat 桂尊 from line 1. I'll translate from 奠 with a note, unless SSB turns up.
+- **#14, line 1:** B alone has 日**食** for 日**飲**. Not a real variant as far as Rouzer's notes go.
 
-### Graphic variants only (not meaning)
+### Pei Di's twenty: R against Q
+Read directly from R in session 4. My table follows Q. Real differences of word:
+- **#10 line 1:** R 孤舟信**風**泊 "a lone boat, moored where the wind takes it"; Q 信**一**泊.
+- **#13 line 2:** R 沿**步** "walk along"; Q 沿**涉** "go along and wade".
+- **#14 line 1:** R **瀠**渟; Q **縈**渟. Near-synonyms (swirl / coil).
+Graphic only: 迴/回 (#3, #7), 麇/麏 (#5), 徘徊/裴回 (#9), 汎汎/泛泛 (#13), 淡/澹 (#15), 竹里/竹裏 and 惟/唯 (#17), 翫/玩 (#18). Pei Di's variants aren't in Rouzer's notes for this section, as far as I saw.
+
+### Graphic variants in Wang Wei's twenty (not meaning)
 逕/徑 (#8), 裏/裡 (#3, #17), 迴/回 (#11), 尊/樽 (#9), 倘/儻 (#7, Q has 儻), 欄/闌 (#16, Q has 闌).

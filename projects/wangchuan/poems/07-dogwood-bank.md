@@ -11,7 +11,7 @@ fù rú huā gèng kāi.
 shān zhōng tǎng liú kè,
 zhì cǐ fúróng bēi.
 
-Text checked (session 2): line 4 is 芙蓉杯 in three witnesses; one copy's 茱萸杯 is set aside (see `text.md`). 儻 is the *Quan Tang shi* form; Rouzer as read has 倘. Same word.
+Text checked (session 2): line 4 is 芙蓉杯 in three witnesses; one copy's 茱萸杯 is set aside (see `text.md`). Session 4 learned more from Rouzer's textual notes: 茱萸杯 is the reading of Zhao Diancheng's edition (1737), and Rouzer himself prints 芙蓉 from the Song edition, WMJJ and the *Quan Tang shi*. So 茱萸 is a real edition's reading, not a copyist's slip as session 2 guessed, though still the weaker one. 儻 is the *Quan Tang shi* form; Rouzer as read has 倘. Same word.
 
 Rhyme: 開 / 杯, level tone, rhymes 咍 and 灰, two neighbours that could be used together (the data confirms the rhymes; that they were allowed together is from memory). Checked against the *Guangyun* (`RHYME.md`).
 

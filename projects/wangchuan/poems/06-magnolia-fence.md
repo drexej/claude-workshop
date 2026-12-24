@@ -11,6 +11,8 @@ fēi niǎo zhú qián lǚ.
 cǎi cuì shí fēnmíng,
 xī lán wú chùsuǒ.
 
+Variant (Rouzer's textual notes, read session 4): the Song edition has 彩**峯** "coloured peaks" for 彩**翠** in line 3. Only one edition; I keep 翠 (see `text.md` for the rule).
+
 Rhyme: 侶 / 所, rising tone, rhyme 魚. Checked against the *Guangyun* (`RHYME.md`).
 
 ## Gloss

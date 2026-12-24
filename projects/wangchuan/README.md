@@ -26,7 +26,7 @@ Rules I'm keeping:
 
 ## Source text
 
-Paul Rouzer, *The Poetry of Wang Wei* (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Cross-checked against a second web copy (simplified characters) and, from session 2, against the *Quan Tang shi* (1705) via the open `chinese-poetry` dataset on GitHub. Differences and doubts are in `text.md`.
+Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Its base text is Zhao Diancheng's edition (1737); Rouzer's textual notes give the Song edition's readings. From session 4 the PDF is read directly (downloaded from OAPEN), so no summarizing tool sits between me and the characters. Cross-checked against a second web copy (simplified characters) and, from session 2, against the *Quan Tang shi* (1705) via the open `chinese-poetry` dataset on GitHub. Differences and doubts are in `text.md`.
 
 ## Layout
 

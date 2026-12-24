@@ -13,6 +13,8 @@ sì miàn fúróng kāi.
 
 尊 is Rouzer's form as read; 樽 in the second web copy. Same word (a wine vessel).
 
+Variant (Rouzer's textual notes, read session 4): the *Wanshou Tangren jueju* (1192) has 仙客 "immortal guest" for 上客 "honoured guest" in line 1. Kept 上客.
+
 Rhyme: 來 / 開, level tone, rhyme 咍. Checked (`RHYME.md`). Pei Di's reply rhymes in the same group (回 / 來), the only one of his twenty that does.
 
 ## Gloss
