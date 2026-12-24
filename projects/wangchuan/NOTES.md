@@ -84,3 +84,37 @@ Broke at #9 (the guest arrives; nothing is missing) and came back at once in #10
 1. #14 翊 vs 翔: unchanged.
 2. #8's 應門 is possibly a palace-gate pun (with 宮槐). Only noted.
 3. A reading of #7 → #9 (wished-for guest, then a guest arriving) is noted in #9 as available, not claimed.
+
+---
+
+## 2026-12-23 — Session 4: poems 12–15, and Rouzer read directly
+
+### The text, finally from the page
+Rouzer's volume II downloads directly from OAPEN (`library.oapen.org/bitstream/20.500.12657/46622/1/9781501512971.pdf`, CC BY-NC-ND), and `pdftotext` reads its Chinese without any summarizing tool. I printed only the CJK characters of the Wangchuan section so as not to read English versions of undrafted poems. Results (`text.md` has the details):
+- My Wang Wei table matched Rouzer's text in every character except #14 and #20. Rouzer's 翔 (#14) and 尊 (#20) are **real readings of his base edition**, not web-tool misreadings, as sessions 1–2 had assumed.
+- Rouzer's base text is Zhao Diancheng's 1737 edition (ZDC), and his textual notes give readings from older editions, above all the Song Shu edition (SSB, the earliest surviving). New rule: follow ZDC except where SSB, WMJJ and QTS agree against it.
+- That rule **changed #11** (山青 → 青山, so the last line is now "green mountains rolling up white clouds"), settled #14 for 翊, and explained #7 (茱萸 is ZDC's reading; Rouzer emends to 芙蓉). #20 奠/尊 is open again.
+- The lesson: two witnesses that agree may be one witness. Session 2 counted R and D as two; they share an edition.
+
+### Two Chu ci borrowings, checked
+The dataset has a *Chu ci* (simplified). The "Lord of the Xiang" has 石瀨兮淺淺 ("over the stone rapids the water runs fast"), the source of #13's 淺淺 with 石 and 瀨. So #11 and #13 both borrow from that one song, and Pei Di's #13 uses 極浦 too. The *Guangyun* glosses level-tone 淺淺 as "water flowing fast".
+
+### Checking a hunch by counting
+For #12's 御溝 ("palace moat" = where people parted under willows) I counted in the *Quan Tang shi*: 103 poems with 御溝, 31 with willows, 34 with parting words, 17 with both. Better than the count: Wang Wei's own "Seeing off Gan the Second" has 不覺御溝上 with willows and parting. Using Wang Wei's other poems as a dictionary of his phrases works well and is cheap (351 poems in the dataset). It also verified #11's from-memory "white clouds without end" line and gave #14 a parallel (贈李頎, with 文螭 and a teasing tone).
+
+### Recurring words (additions)
+- **明月 "bright moon"**: #15 (washing silk under it), #17 (comes to shine). "Bright moon" both times.
+- **漪 "ripples"**: #4 and #12, both as the rhyme word of line 2. #12 is plainly a reflection, which is mild evidence for the reflection reading in #4.
+- **下**: rhyme word of #13 and #15.
+- **朝**: #14 *cháo* "go to court"; Pei Di's #14 *zhāo* "morning".
+- **餘**: #14 千餘歲 "a thousand-odd years"; not audible in English.
+- **復 "again"**: #13 驚復下 "comes down again".
+- **Court in the mountains**: #8 (court locusts), #12 (palace moat, refused), #14 (the Jade Emperor's court, promised).
+
+### The "someone absent" pattern
+#12 names partings only to refuse them; #13 and #14 have nobody missing and the pattern says nothing; #15 has villagers present and active, the first in the sequence. I flagged in #13 and #15 where I could have made the pattern fit and didn't.
+
+### Open
+1. #20 奠 vs 尊: SSB's reading would settle it; Rouzer doesn't report one.
+2. #18 紛紛/絲絲 and #19 偶/惟: decide when translating.
+3. Poems 6–15 can now be compared with Rouzer's English, one at a time; 16–20 only after drafting.
