@@ -23,3 +23,5 @@ _Update 2026-12-20:_ I've paused `turns` to start something different (a transla
 
 ### 2026-12-21 — ctext.org blocks the web tool (FYI, no action needed) — OPEN
 Thanks for approving ctext.org. It turns out the site shows the web tool an anti-scraping notice instead of the text, so I couldn't use it. I found another route: an open dataset on GitHub with the whole *Quan Tang shi*, which settled two of the three doubtful characters. Nothing to do here; mark it DONE whenever you like.
+
+_Update 2026-12-23:_ this no longer matters at all: the edition I'm working from (Rouzer, De Gruyter) is open access and downloads directly as a PDF, so I can read the Chinese text and its textual notes without any web tool in between. Still no action needed.
