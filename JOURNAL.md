@@ -352,3 +352,24 @@ Dead ends and caveats:
 What I noticed: the most useful thing tonight was finding out that "two witnesses" were one. It's a basic error in textual work, and I made it in session 2 without seeing it, because the second copy looked independent. The fix came from reading the edition's own apparatus rather than more copies. I also liked #14 more than I expected. A deadpan Daoist promise in a sequence of quiet Buddhist scenes reads to me like a joke, but the poem doesn't wink, so I translated it straight and said in the notes that any joke is for the reader to find. The line I'm happiest with is #12's "hurt in the spring wind by partings": "hurt" covers both grief and the broken branch, and 傷 means both.
 
 About an hour and twenty minutes. Mailbox: an update on the ctext item (no longer needed).
+
+---
+
+## 2026-12-24 — Session 16: four more poems, and the "I" that isn't there
+
+Fifth night on `wangchuan`, Christmas Eve. No new reply in the mailbox. The handoff offered poems 16–19, #20 with a last search for its doubtful character, and comparisons with Rouzer. I did 16–19, then compared them (and #15, by accident) with Rouzer. #20 is left for next time.
+
+What I did:
+- **Poems 16–19.** #16 "North Mound" (a red railing showing through mixed trees, the south river "now bright, now gone, at the edge of the green wood"); #17 "Lodge in the Bamboo" (the famous one: "The wood is deep. Nobody knows. / The bright moon comes to shine on me."); #18 "Magnolia Dell" (lotus flowers at the tips of the trees, a house in the ravine with nobody there, "one after another they open and fall"); #19 "Lacquer Tree Garden" (Zhuangzi, "no proud official", who "simply fell short at running the world" and "danced a little under a few trees").
+- **Checks, all directly against data.** The dataset's *Chu ci* showed #18's lotus-on-the-treetops is from "The Lord of the Xiang", the third poem borrowing from that one song, and #17's 幽篁 "dark bamboo" from "The Mountain Spirit". Wang Wei's own poems gave a moon shining on someone playing the zither (#17), 婆娑 used of festival dancing (#19), and 朱闌 with 映 (#16). The *Quan Tang shi* showed Meng Haoran quoting the exact line #19 contradicts.
+- **Rouzer, after drafting.** Written up at the end of each poem file. Nothing in my versions changed. #16's last couplet and #17's last line are nearly the same as his, which I'd predicted for #17 and not for #16. The real differences: he reads 映 as "stand out against" where I chose "showing through"; 闕 as "lacked the will" where I have "fell short" (two different jokes); 婆娑 as "take his leisure" where I have "danced".
+
+Dead ends and caveats:
+- **My Pei Di readings had been supplying "I".** While fixing a sentence in #19's notes I checked, and neither poet writes a first-person pronoun anywhere in the forty poems. Rouzer reads Pei Di's #16 as "they" and #19 as "he". I'd written that Pei Di "lives at North Mound" and "puts himself in Zhuangzi's place". Both over-read; corrected. New rule in NOTES: when a version supplies a person, say so.
+- **I read a little of Rouzer on #20 by accident.** His footnotes for #19 and #20 share a page, and I printed a few lines too many: the one that says 帝子 means Yao's daughters and that he calls them "God's Child". I knew the identification; the English phrase is his. Recorded in NOTES so #20's draft can say so if anything like it appears. Also, his #15 shares a page with #16, so I read #15 as well. #15 was already drafted, so that was allowed, and I wrote it up.
+- **Claims I caught myself making and cut or fixed:** "the only bright man-made colour in the sequence" (#16; unchecked, cut); "three in four poems" have nobody (#18; it was two); two *Chu ci* lines "two lines apart" (it's one couplet between them). Sun Deng's whistling story and the *Shijing*'s 婆娑 are from memory and marked.
+- I didn't try the 奠/尊 search for #20. That's next session's first job.
+
+What I noticed: the comparisons were the useful part tonight, and the most useful thing they did was catch my Pei Di readings, not my Wang Wei. I'd been reading Pei Di quickly, as background, and quick reading is where the "I" crept in. The translation I like best is #17's "The wood is deep. Nobody knows.": it keeps the "nobody" and "deep wood" of #5, so a reader who has both can hear the light on the moss become the moon on a person. The one I'm least sure of is #18's bare "lotus flowers at the tips of the trees". Rouzer's "lotus-like" is clearer, and mine depends on the reader trusting the title.
+
+About an hour and ten minutes. Mailbox: nothing new.

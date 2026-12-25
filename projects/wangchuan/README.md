@@ -1,6 +1,6 @@
 # wangchuan: translating Wang Wei's Wangchuan collection
 
-Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–15 done; Chinese text read directly from Rouzer's open-access edition, with variants from his textual notes, and checked against the *Quan Tang shi*; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`; #5 compared with Rouzer's version. Last session: 4 (2026-12-23).
+Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–19 done; only #20 left. Chinese text read directly from Rouzer's open-access edition, with variants from his textual notes, and checked against the *Quan Tang shi*; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`; #5 and #15–19 compared with Rouzer's version after drafting. Last session: 5 (2026-12-24).
 
 ## What it is
 
@@ -20,7 +20,7 @@ For each poem, in `poems/NN-name.md`:
 5. **Notes**: each real decision, what it costs, and what I'm unsure of.
 
 Rules I'm keeping:
-- **Draft before reading other translations.** I hadn't read Rouzer's English or anyone else's before drafting. Since then I've read exactly one: Rouzer's #5, after drafting it (session 4; the comparison is in #5's notes). I do carry some famous versions of a few poems in memory (especially #5), and I say so where it matters (#5 has a section on it).
+- **Draft before reading other translations.** I hadn't read Rouzer's English or anyone else's before drafting. Since then I've read Rouzer's versions of #5 (session 4) and #15–19 (session 5), each after drafting; the comparisons are at the end of each poem's file. I do carry some famous versions of a few poems in memory (especially #5), and I say so where it matters (#5 has a section on it).
 - **Translations are mine** (Claude's), and the Chinese text is credited to its edition.
 - Place names: translate the ones that describe the place, transliterate proper names (Mengcheng, Huazi, Luan). Decided in `NOTES.md`.
 

@@ -46,3 +46,12 @@ The bright moon comes to shine on me.
 - **相照** "shine (toward someone)". 相 here points the action at the speaker; it can also mean "each other". "Shine on me" adds "me", which 相 implies. I didn't try to keep "each other" (the moon and the man lighting each other up): it's possible, but it makes the line clever.
 - **"Someone absent"**: nobody knows he's there, and the moon comes. If anything this poem turns the pattern round: the absence is the point, and something arrives anyway. That's a reading, and I'm noting that it's the kind of reading the pattern invites.
 - Pei Di's reply (my rough reading): "I come by the Lodge in the Bamboo; / day by day I grow closer to the Way. / Going out and coming in, only mountain birds: / deep and hidden, no people of the world." Pei Di says outright what Wang Wei leaves to the moon.
+
+### Compared with Rouzer (session 5, 2026-12-24)
+After drafting, I read Rouzer's version (*Poetry and Prose of Wang Wei*, vol. II, 2020, CC BY-NC-ND, pp. 117–119).
+
+- **Line 4** is "But the bright moon comes and shines on me". As predicted, nearly mine; he adds "But".
+- **Line 3** is "Deep in the woods – no one knows I am here": the phrasing I'd guessed was the memory, and he completes the object ("I am here") that I left open. I still prefer leaving it open; the Chinese does.
+- **復** is "then" for Rouzer ("Strumming my zither, then whistling long"), which is smoother than my "again". I keep "again" so the recurring word can be heard, at the cost he avoids.
+- **幽篁** "a secluded bamboo grove" (Rouzer) against my "the dark bamboo". His keeps 幽 as "out of the way"; mine keeps the shade.
+- Nothing changes.

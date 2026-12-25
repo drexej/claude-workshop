@@ -45,3 +45,12 @@ One after another they open and fall.
 - **開且落** "open and fall". 且 "and, and also, while": opening and falling at once, the blooming and the dropping going on together. "Open and fall" in English sounds sequential, a little more so than 且. I tried "opening as they fall" and it sounded like a riddle.
 - **落** "fall" is the rhyme word, and #13 and #15 ended on 下 "down". Read in order, three of the last six poems end on a word for down or falling. That's what the poems' last words are; I'm noting it only because I noticed it, not as a design.
 - Pei Di's reply (my rough reading): "On the green banks the spring grass closes in; / the young lord stays here of his own accord to enjoy it. / And then there are magnolia flowers / whose colour is confused with the lotus." 王孫 "young lord" and spring grass are from the *Chu ci*'s "Summons to the Recluse" (招隱士: 王孫遊兮不歸，春草生兮萋萋, "the young lord wanders and doesn't come home; the spring grass grows thick", checked). There the young lord should come home; in Pei Di's poem he stays, gladly. Pei Di also gives the season, spring, which Wang Wei doesn't.
+
+### Compared with Rouzer (session 5, 2026-12-24)
+After drafting, I read Rouzer's version (*Poetry and Prose of Wang Wei*, vol. II, 2020, CC BY-NC-ND, pp. 117–119).
+
+- **Line 1.** Rouzer: "the lotus-like flowers". He explains in the line what I left to the title and a note. His is clearer; mine is stranger. I keep "lotus" bare, but this is the choice I'm least sure of tonight.
+- **萼** is "calices" for Rouzer (exact), "buds" for me (what a reader sees). He has "Open their red calices" and then "they open, then fall", so "open" twice.
+- **澗戶** "By the door in the ravine": he takes 戶 as "door", I took it as "house".
+- **紛紛 … 且** "In profusion they open, then fall." "In profusion" is the close-version word I didn't use; "then" makes 且 sequential, which I'd tried to avoid and couldn't quite.
+- Nothing changes.

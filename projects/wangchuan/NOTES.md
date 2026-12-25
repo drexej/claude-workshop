@@ -118,3 +118,45 @@ For #12's 御溝 ("palace moat" = where people parted under willows) I counted i
 1. #20 奠 vs 尊: SSB's reading would settle it; Rouzer doesn't report one.
 2. #18 紛紛/絲絲 and #19 偶/惟: decide when translating.
 3. Poems 6–15 can now be compared with Rouzer's English, one at a time; 16–20 only after drafting.
+
+---
+
+## 2026-12-24 — Session 5: poems 16–19, and Rouzer on 15–19
+
+### Done
+Poems 16 "North Mound", 17 "Lodge in the Bamboo", 18 "Magnolia Dell", 19 "Lacquer Tree Garden", each drafted before reading anything, then compared with Rouzer's English (written up at the end of each file). Variants decided by the session-4 rule: #18 紛紛, #19 偶. Only #20 is left.
+
+### No first-person pronoun in forty poems
+Checking a claim in #19's notes, I found that neither Wang Wei nor Pei Di writes 我, 吾, 余 or 予 in any of the forty quatrains (the preface has 余). Every "I" in my versions and in my rough readings of Pei Di is supplied. That matters in two places so far: #17 ("I sit alone", "on me": supplied, noted) and my readings of Pei Di, where I'd been assuming "I" throughout. Rouzer reads Pei Di's #16 as "they" and #19 as "he", both possible. **Rule from now: when a version supplies a person (I, you, they, he), say so in the notes.** #5 already does ("you"); #17 now does.
+
+### The *Chu ci*, counted
+- "The Lord of the Xiang" (湘君): #11 (夫君, 吹參差, 極浦), #13 (石瀨兮淺淺), #18 (搴芙蓉兮木末). In the song, #18's line and #13's are one couplet apart.
+- "The Mountain Spirit" (山鬼): #17's 幽篁, the only 幽篁 in the *Chu ci*. The same song has 辛夷車 (a magnolia chariot) and 杜若, which is in #20. Noted, not used.
+- "Summons to the Recluse" (招隱士): Pei Di's #18 (王孫, spring grass).
+- #20 is a "Nine Songs" pastiche.
+All checked in the dataset's *Chu ci*. For #20: Rouzer's footnote to #20 says 帝子 refers to Ehuang and Nüying, daughters of Yao, and that he renders it "God's Child". I read that by accident (it shares a page with #19's footnote). I knew the Ehuang/Nüying identification already; the English phrase is his, and I'll say so if anything like it turns up in my draft.
+
+### Wang Wei's own usage, again the best dictionary
+- 朱闌 with 映 in a send-off poem (#16).
+- 山月照彈琴 "the mountain moon shines on my playing" (#17): the same picture in another poem.
+- 婆娑 only otherwise of village festival dancing (#19), with the *Guangyun*'s 舞者之容, so "danced". Rouzer takes the other sense ("take his leisure").
+- 微官 of himself twice (#19).
+- Meng Haoran quotes Guo Pu's 漆園有傲吏 verbatim, so the phrase #19 contradicts was current in Wang Wei's circle. Rouzer's footnote confirms the Guo Pu source.
+
+### Recurring words (additions)
+- **人 "nobody"**: #5 不見人, #17 人不知, #18 無人. "Nobody" all three times.
+- **明 "bright"**: #15 and #17 明月, #16 明滅 ("now bright, now gone"). Kept "bright".
+- **映**: #4 "bright in", #16 "showing through". Inconsistent on purpose; #16's notes say why and Rouzer disagrees ("stand out against").
+- **林 "wood"**: #5, #17 深林 "deep wood", #16 青林 "green wood".
+- **青 "green"**: #4 青翠, #5 青苔, #11 青山, #16 青林.
+- **照**: #17 相照 "shine on me", the third "shine" after #5 and #6.
+- **復**: #17 "again" (Rouzer: "then").
+- **Endings on down or falling**: #13 下, #15 下, #18 落. Noticed, not made anything of.
+
+### The "someone absent" pattern
+#16 has no one and doesn't say so; #17 says nobody knows, and the moon comes (the pattern turned round); #18 says "nobody there" outright; #19's one person is a man long dead. The pattern didn't drive a choice tonight. The temptation it did produce was the *Chu ci*'s Mountain Spirit, who waits alone in the dark bamboo; noted in #17, not translated.
+
+### Open
+1. #20 奠 vs 尊: one more search for the Song edition's reading, then translate.
+2. Compare 6–14 with Rouzer (15–19 done tonight).
+3. After #20: the essay on the sequence, or Pei Di's twenty. The pronoun finding makes Pei Di harder than I'd assumed.

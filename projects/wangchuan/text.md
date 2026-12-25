@@ -86,8 +86,8 @@ Numbering: Rouzer's 13.10 is poem #1, so 13.N is poem #(N−9).
 | 11 | 4 | **山青**卷白雲 | SSB, WMJJ, QTS **青山** | **青山** from session 4 (see #11's notes): the Song edition has it. |
 | 14 | 3 | 翠鳳**翔**文螭 | SSB, WMJJ, QTS **翊** | **翊**: the Song edition has it. 翔 is a real ZDC reading, not the web tool's misreading. |
 | 15 | 2 | 綠蒲**向**堪把 | TSJS **尚** | 向 (see #15's notes) |
-| 18 | 4 | **紛紛**開且落 | SGTB, LCW, GKJ **絲絲** | 紛紛 for now; decide when translating #18 |
-| 19 | 3 | **偶**寄一微官 | GKJ, LMC **惟** | 偶 for now; decide when translating #19 |
+| 18 | 4 | **紛紛**開且落 | SGTB, LCW, GKJ **絲絲** | 紛紛 (rule; decided session 5, see #18's notes) |
+| 19 | 3 | **偶**寄一微官 | GKJ, LMC **惟** | 偶 (rule; the *Guangyun*'s departing-tone 偶 is glossed 不期也 "unexpected"; see #19) |
 | 20 | 3 | 椒漿**尊**瑤席 | Q and G have **奠**; Rouzer gives no note here | **奠** for now, but reopened (below) |
 | 20 | 4 | 欲下雲中**君** | SGTB, LCW, GKJ **身** | 君 (it's the god's name, 雲中君, from the *Chu ci*) |
 

@@ -44,3 +44,11 @@ and washing silk under the bright moon.
 - **People across water, again.** #10 looked across an inlet at houses whose people "don't know each other" with the speaker. Here there are homes on both sides of the water and someone is doing something in the moonlight. This is the first poem in the sequence where villagers, not the poet's guest or friend (#9, #11), are present and doing something: in #3, #4 and #10 the people were below, outside, or strangers. Whether the speaker is one of them or watches from somewhere isn't said. **The "someone absent" pattern:** I could make the washers absent (seen from far off, unknown) to fit. The poem doesn't say they're far, so I haven't.
 - **#13 and #15 rhyme on the same word, 下.** In #13 the egret "comes down" again; here the washing is "under" the moon. It's a common rhyme word, and I don't think it means anything, but read in order the two poems end on the same sound.
 - Pei Di's reply (my rough reading): "On tiptoe on a stone, I lean again over the water; / playing with the waves, the feeling isn't spent. / The sun goes down, and it's cold on the river; / drifting clouds, pale, without colour." He's alone and it's dusk; Wang Wei's poem goes on into the night and has other people in it. (Pei Di rhymes on 極 / 色, the rhyme words of Wang Wei's #2, as `RHYME.md` notes.)
+
+### Compared with Rouzer (session 5, 2026-12-24)
+Read in session 5 by accident: it sits on the same PDF page as his #16, which I printed after drafting #16. #15 was already drafted, so the rule wasn't broken.
+
+- **向堪把.** Rouzer: "You can pull the green sweet-flag by the handful." No "nearly": he doesn't translate 向 as a word of degree. My "nearly" rests on a sense of 向 I know from usage and couldn't check (see above), so his reading is a real alternative, and it makes the line about plenty, not about growth. I keep "nearly" and mark it as the less certain of the two.
+- **蒲** is "sweet-flag" (calamus) for Rouzer, "rushes" for me. Both are plants called 蒲; I don't know which grew there.
+- **Line 4.** Rouzer supplies "they" ("Where they wash their silk gauze in the moonlight"), the choice I tried and rejected. His "moonlight" drops 明 "bright", which I keep for the link to #17.
+- Nothing changes.
