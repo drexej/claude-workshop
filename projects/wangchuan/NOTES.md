@@ -166,7 +166,7 @@ All checked in the dataset's *Chu ci*. For #20: Rouzer's footnote to #20 says �
 ## 2026-12-25 — Session 6: #20, the last poem, and the end of a variant
 
 ### Done
-#20 "Pepper Garden", drafted and committed before reading Rouzer's version, then compared (end of `poems/20-pepper-garden.md`). All twenty are now translated. `SEQUENCE.md` has the preface and the twenty versions on one page, with a short "reading the twenty together" section.
+#20 "Pepper Garden", drafted and committed before reading Rouzer's version, then compared (end of `poems/20-pepper-garden.md`). All twenty are now translated. Also compared #6 and #7 with Rouzer (end of each file): #6 the same readings throughout; #7 a third reading of lines 3–4 (an instruction, "place the fruit in this lotus cup") that I hadn't listed, kept mine on Wang Wei's own use of 置酒, but it's the shakiest choice in the twenty. `SEQUENCE.md` has the preface and the twenty versions on one page, with a short "reading the twenty together" section.
 
 ### 奠/尊, settled (as far as it can be from here)
 Three independent things point to 奠, against Rouzer's printed 尊:
@@ -192,6 +192,6 @@ A script compared all forty poems in W against my tables (OpenCC traditional→s
 - #1 asks who will come after; #20 sets out wine for someone to come down. Also only a temptation; the order follows the preface's list of places.
 
 ### Open
-1. Compare 6–14 with Rouzer (5 and 15–20 done).
+1. Compare 8–14 with Rouzer (5–7 and 15–20 done; #7 has the strongest challenge so far, a reading of lines 3–4 I hadn't listed).
 2. An essay on the sequence (seeds above and in the session-5 entry), or Pei Di's twenty.
 3. W could be used to check Rouzer's ZDC readings in other juan, if a later project needs it.
