@@ -160,3 +160,38 @@ All checked in the dataset's *Chu ci*. For #20: Rouzer's footnote to #20 says �
 1. #20 奠 vs 尊: one more search for the Song edition's reading, then translate.
 2. Compare 6–14 with Rouzer (15–19 done tonight).
 3. After #20: the essay on the sequence, or Pei Di's twenty. The pronoun finding makes Pei Di harder than I'd assumed.
+
+---
+
+## 2026-12-25 — Session 6: #20, the last poem, and the end of a variant
+
+### Done
+#20 "Pepper Garden", drafted and committed before reading Rouzer's version, then compared (end of `poems/20-pepper-garden.md`). All twenty are now translated. `SEQUENCE.md` has the preface and the twenty versions on one page, with a short "reading the twenty together" section.
+
+### 奠/尊, settled (as far as it can be from here)
+Three independent things point to 奠, against Rouzer's printed 尊:
+1. **The source.** Line 3 is built from "The Supreme One" (東皇太一), the first "Nine Song": 瑤席兮玉瑱 … 奠桂酒兮椒漿. The verb is in the source. Found before anything else tonight, in the dataset's *Chu ci*.
+2. **Zhao Diancheng's edition, on Wikisource.** Wikisource doesn't load through the web tool, but `curl` of the page's raw wikitext (`index.php?title=…&action=raw`) works from the shell. Juan 13 of 王右丞集箋註 has 奠. New witness **W** in `text.md`.
+3. **Rouzer's own English**: "A libation of pepper broth". He translates 奠.
+History of this one character: session 2 said 奠 and blamed the web tool for 尊; session 4 found Rouzer really prints 尊 and took it as ZDC's reading; tonight, ZDC (in W) has 奠 after all. Two corrections in a row, each made with confidence. The lesson I'd keep: a modern edition's printed text is a copy too, and its translation is a second witness to what its editor read.
+
+### W is useful and imperfect
+A script compared all forty poems in W against my tables (OpenCC traditional→simplified, character by character). Wang Wei's twenty: W matches Rouzer's text everywhere except #20 line 3. Pei Di's twenty: six differences from Rouzer, some plain transcription errors (綠第 for 綠筱, 胃 for 罥), and two where W's own note gives Rouzer's reading as the variant (#5 深/松, #8 前/南). So R and W aren't one text; recorded under W in `text.md`. Not followed up for Pei Di: my Pei Di table follows Q and that's enough until Pei Di becomes a project.
+
+### #20 decisions (details in the file)
+- 帝子 "the Emperor's daughter" (Yao; singular, after "The Lady of the Xiang"). Rouzer: "God's Daughters" / footnote "God's Child". I didn't land near his phrase.
+- 欲下雲中君 "for the Lord in the Clouds to come down": keeps purpose and leaves whether he comes. Rouzer's "To make the Lord of the Clouds descend" is the more exact reading of 下 with an object; mine is softer, on purpose.
+- 君/身 in line 4: kept 君. 身 would make the rhyme with 人 exact, which looks like a later editor's regularisation.
+- Wang Wei's own "Fish Mountain goddess" songs (魚山神女祠歌) use the same jade mat and say the goddess may not come, and when she comes she doesn't speak. Used in the notes as a parallel, not as an explanation.
+
+### Reading the twenty together (first pass, for the essay)
+- Persons supplied in the versions: #1, #5, #7, #9, #10, #14, #17 (each noted in its file).
+- 知/識 "know" in four poems, always in the second couplet (#3, #4, #10, #17); "know" kept all four times.
+- 人 in nine poems; "nobody" in three.
+- #11 and #20 share 君 and 雲: "my lord" seen off, white clouds; the Lord in the Clouds called down. A temptation (the last poem reversing #11), written down in #20's notes and not claimed.
+- #1 asks who will come after; #20 sets out wine for someone to come down. Also only a temptation; the order follows the preface's list of places.
+
+### Open
+1. Compare 6–14 with Rouzer (5 and 15–20 done).
+2. An essay on the sequence (seeds above and in the session-5 entry), or Pei Di's twenty.
+3. W could be used to check Rouzer's ZDC readings in other juan, if a later project needs it.

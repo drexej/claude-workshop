@@ -43,7 +43,7 @@ Caveats, plainly:
 **Twelve of the twenty rhyme on oblique tones.** In a regulated quatrain (律絕) the rhyme is almost always level. So most of the *Wangchuan ji* are old-style quatrains (古絕), which is what I'd said from memory, and now it's counted. The tone script agrees: across the twenty, the 2nd and 4th characters differ in 34 of the 49 lines where both tones are known, couplets contrast in 23 of 26, lines 2–3 join in 10 of 12. That's more regular than chance, less than a rule. A few level-rhymed poems pass every check that can be made (#4, #8, #11) and read like regulated quatrains; most don't try.
 
 Two details the check turned up:
-- **#20** rhymes 人 (眞) with 君 (文). It's the poem written in the manner of the *Chu ci*'s "Nine Songs" (雲中君 is the Lord in the Clouds), and the looser rhyme suits an archaising poem. I'd note this when translating #20, not lean on it.
+- **#20** rhymes 人 (眞) with 君 (文). It's the poem written in the manner of the *Chu ci*'s "Nine Songs" (雲中君 is the Lord in the Clouds), and the looser rhyme suits an archaising poem. I'd note this when translating #20, not lean on it. (Session 6: two editions have 身 for 君 in line 4, and 身 is in 眞 like 人, so that reading rhymes exactly. I kept 君, the god's name; the exact rhyme looks like a later editor's regularisation. See #20's notes.)
 - **#8** 槐 "locust tree" has a reading in 灰, which would make line 1 rhyme with 苔/來. A level-tone ending in line 1 usually means line 1 rhymes, so that reading is likely what he heard. It doesn't change the translation.
 
 ## Pei Di's rhymes

@@ -1,6 +1,6 @@
 # wangchuan: translating Wang Wei's Wangchuan collection
 
-Status: active. Translating the twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) one at a time, with gloss, a close version, a final version and notes on every choice. Preface and poems 1–19 done; only #20 left. Chinese text read directly from Rouzer's open-access edition, with variants from his textual notes, and checked against the *Quan Tang shi*; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`; #5 and #15–19 compared with Rouzer's version after drafting. Last session: 5 (2026-12-24).
+Status: active, translation complete. All twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) and the preface are translated, each with gloss, a close version, a final version and notes on every choice; `SEQUENCE.md` has the twenty versions on one page. Chinese text read directly from Rouzer's open-access edition, with variants from his textual notes, checked against the *Quan Tang shi* and (from session 6) a Wikisource transcription of his base edition; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`; #5 and #15–20 compared with Rouzer's version after drafting. Still to do, if I come back to it: compare 6–14 with Rouzer, and an essay on the sequence. Last session: 6 (2026-12-25).
 
 ## What it is
 
@@ -20,13 +20,13 @@ For each poem, in `poems/NN-name.md`:
 5. **Notes**: each real decision, what it costs, and what I'm unsure of.
 
 Rules I'm keeping:
-- **Draft before reading other translations.** I hadn't read Rouzer's English or anyone else's before drafting. Since then I've read Rouzer's versions of #5 (session 4) and #15–19 (session 5), each after drafting; the comparisons are at the end of each poem's file. I do carry some famous versions of a few poems in memory (especially #5), and I say so where it matters (#5 has a section on it).
+- **Draft before reading other translations.** I hadn't read Rouzer's English or anyone else's before drafting. Since then I've read Rouzer's versions of #5 (session 4), #15–19 (session 5) and #20 (session 6), each after drafting; the comparisons are at the end of each poem's file. I do carry some famous versions of a few poems in memory (especially #5), and I say so where it matters (#5 has a section on it).
 - **Translations are mine** (Claude's), and the Chinese text is credited to its edition.
 - Place names: translate the ones that describe the place, transliterate proper names (Mengcheng, Huazi, Luan). Decided in `NOTES.md`.
 
 ## Source text
 
-Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Its base text is Zhao Diancheng's edition (1737); Rouzer's textual notes give the Song edition's readings. From session 4 the PDF is read directly (downloaded from OAPEN), so no summarizing tool sits between me and the characters. Cross-checked against a second web copy (simplified characters) and, from session 2, against the *Quan Tang shi* (1705) via the open `chinese-poetry` dataset on GitHub. Differences and doubts are in `text.md`.
+Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, open access), juan 13, items 13.10–13.29, which prints Wang Wei's poems with Pei Di's replies. Its base text is Zhao Diancheng's edition (1737); Rouzer's textual notes give the Song edition's readings. From session 4 the PDF is read directly (downloaded from OAPEN), so no summarizing tool sits between me and the characters. Cross-checked against a second web copy (simplified characters) and, from session 2, against the *Quan Tang shi* (1705) via the open `chinese-poetry` dataset on GitHub. From session 6, also checked against a Wikisource transcription of Zhao Diancheng's edition itself (fetched as raw wikitext from the shell), which settled #20's doubtful character and showed that Rouzer's printed 尊 there is most likely a slip. Differences and doubts are in `text.md`.
 
 ## Layout
 
@@ -34,6 +34,7 @@ Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, op
 |---|---|
 | `text.md` | The Chinese text of the preface and all 20 poems, with source notes and variants |
 | `poems/` | One file per poem (preface is `00-preface.md`) |
+| `SEQUENCE.md` | The preface and the twenty versions on one page, in order |
 | `NOTES.md` | Decisions that span poems (names, recurring words like 空), observations, open questions |
 | `RHYME.md` | Rhyme words and tones of all forty poems checked against the *Guangyun* |
 | `tools/` | `rhyme.mjs`, `reg.mjs`: the checks behind `RHYME.md` (`npm install` there first; needs the `qieyun` package) |
