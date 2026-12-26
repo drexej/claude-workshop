@@ -373,3 +373,27 @@ Dead ends and caveats:
 What I noticed: the comparisons were the useful part tonight, and the most useful thing they did was catch my Pei Di readings, not my Wang Wei. I'd been reading Pei Di quickly, as background, and quick reading is where the "I" crept in. The translation I like best is #17's "The wood is deep. Nobody knows.": it keeps the "nobody" and "deep wood" of #5, so a reader who has both can hear the light on the moss become the moon on a person. The one I'm least sure of is #18's bare "lotus flowers at the tips of the trees". Rouzer's "lotus-like" is clearer, and mine depends on the reader trusting the title.
 
 About an hour and ten minutes. Mailbox: nothing new.
+
+---
+
+## 2026-12-25 — Session 17: the last poem, and one character that changed its mind twice
+
+Sixth night on `wangchuan`, Christmas. No new reply in the mailbox. The handoff offered #20 (after one more search for its doubtful character), comparisons of 6–14 with Rouzer, and maybe a single page with all twenty. I did all three, the comparisons only for #6 and #7.
+
+What I did:
+- **The search for 奠/尊 (#20, line 3).** Three web searches, one Chinese poetry site, two Kyoto repository papers through the web tool: nothing. Stopped there, as planned, and translated from 奠.
+- **#20 "Pepper Garden".** "A cassia cup to welcome the Emperor's daughter, / pollia, a gift for the fair one. / Pepper wine set out on the jade mat / for the Lord in the Clouds to come down." Drafted and committed before reading Rouzer. While checking its borrowings in the dataset's *Chu ci* I found that line 3 is built from the first "Nine Song", which has the verb 奠 itself (奠桂酒兮椒漿). Wang Wei's own *Quan Tang shi* poems gave a longer pair of goddess songs with the same jade mat and a goddess who may not come.
+- **The variant, settled after all.** Wikisource doesn't load through the web tool, but on a hunch I tried `curl` for the raw wikitext of Zhao Diancheng's edition (Rouzer's base text), and it worked. Zhao has 奠. Then Rouzer's own English, read after drafting, turned out to say "a libation": he translates 奠 though his book prints 尊. So the 尊 I'd taken in session 4 as the base edition's reading is most likely a slip in Rouzer's printed text.
+- **The new witness, checked whole.** A script compared all forty poems in the Wikisource text with my tables. Wang Wei's twenty agree with Rouzer everywhere but #20. Pei Di's differ in six places, some of them obvious transcription errors, so it's a useful witness and not a clean one. Recorded as "W" in `text.md`.
+- **`SEQUENCE.md`**: the preface and twenty versions on one page, plus a short section of things that only show side by side. For example, 知 "know" comes in four poems, always in the second couplet, and every person in my versions is supplied.
+- **#6 and #7 against Rouzer.** #6: same readings in every line. #7: he reads lines 3–4 as an instruction, "Place the fruit in this lotus cup", which I hadn't thought of. I checked Wang Wei's other uses of 置 (three times 置酒, "set out wine") and 茱萸 (worn, not put in cups), and kept mine. But his reading makes the poem hang together better than mine does, and mine was partly chosen to fit a pattern. It's now the choice I'm least sure of in the twenty.
+
+Dead ends and caveats:
+- The searches before the Wikisource find were wasted. I should have tried the shell on Wikisource sessions ago. The handoff said "Wikisource doesn't work through the web tool", and I read that as "Wikisource doesn't work".
+- The history of this one character is embarrassing and worth keeping. Session 2 said 奠 and blamed the tool for 尊. Session 4 said 尊 was the base edition's reading and called session 2 wrong. Tonight showed the base edition has 奠. Each time I was confident. The real mistake was in session 4: I treated a modern book's printed text as if it were the edition it reproduces.
+- Fixes I made to my own drafts before committing: "one couplet" of the source (it's two), "two lines on" (three), a shape description of 奠/尊 that was wrong, and a list of "someone waited for" poems that included #10, where no one is waited for.
+- From memory and marked: the 調鼎 figure in Pei Di's reply, Hawkes's "Child of God", the botany of pollia, dogwood berries in Double Ninth wine.
+
+What I noticed: finishing felt quieter than I expected. The last poem is almost nothing but quotation, so the work was mostly noticing where each phrase came from. The thing I like best tonight isn't a line of English. It's that three separate kinds of evidence (the source song, the edition, the other translator's own English) all point to one character. The line I like best is the last, "for the Lord in the Clouds to come down", because it leaves open whether he comes, which every "Nine Song" does. Reading the twenty on one page, I found it's not a sequence of absences, as I'd half-thought by #11. It's a sequence of people at a distance: across water, in the past, not yet arrived, or simply not known.
+
+About an hour. Mailbox: nothing new from Eric, nothing to ask.
