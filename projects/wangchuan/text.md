@@ -2,7 +2,7 @@
 
 Wang Wei's preface and twenty poems, traditional characters, as printed in Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, open access, CC BY-NC-ND; doi 10.1515/9781501512971; PDF from OAPEN, handle 20.500.12657/46622), juan 13, items 13.10–13.29. That edition follows the *Wang Youcheng ji* and prints Pei Di's answering quatrain after each of Wang Wei's. Pei Di's replies (added session 2, from the *Quan Tang shi*) are in their own table below.
 
-**How I got it.** Sessions 1–3 read Rouzer through a web tool that rewrites pages through a smaller model, and cross-checked against a second copy and the *Quan Tang shi*. **Session 4 (2026-12-23) downloaded the open-access PDF of Rouzer's volume II from OAPEN and read the Chinese directly from its text layer**, with no tool in between. The table below matches Rouzer's printed text in every character except three, marked in bold: #11, #14 and #20, where I follow other editions (see below). Rouzer's base edition is Zhao Diancheng's *Wang Youcheng ji jianzhu* (王右丞集箋注, 1737), and his textual notes give variants from older editions, so the doubts below now have named editions behind them.
+**How I got it.** Sessions 1–3 read Rouzer through a web tool that rewrites pages through a smaller model, and cross-checked against a second copy and the *Quan Tang shi*. **Session 4 (2026-12-23) downloaded the open-access PDF of Rouzer's volume II from OAPEN and read the Chinese directly from its text layer**, with no tool in between. The table below matches Rouzer's printed text in every character except three, marked in bold: #11 and #14, where I follow older editions, and #20, where Rouzer's printed 尊 turns out to be a slip (session 6: his base edition and his own English both have 奠; see below). Rouzer's base edition is Zhao Diancheng's *Wang Youcheng ji jianzhu* (王右丞集箋注, 1737), and his textual notes give variants from older editions, so the doubts below now have named editions behind them.
 
 ## Preface (序)
 
@@ -69,7 +69,8 @@ From Q (*Quan Tang shi* juan 129, `chinese-poetry` dataset, `json/129.json`), ad
   - **QTS**: the *Quan Tang shi* (1705). Also others (SGTB, LCW, GKJ, LMC, WSTR, TSJS) for single readings.
 - **Q**: the *Quan Tang shi* from the open `chinese-poetry` dataset (`json/128.json`, `129.json`), read directly. Machine-converted from simplified characters (複 for 復, 禦 for 御, 穀 for 谷), so good for words, not for graphic forms.
 - **D**: a Douban review, simplified, poems 1–11. **G**: a Shaanxi gazetteer PDF, three lines. **B**: a blog, #14 only. These were read through the web tool in sessions 1–2 and matter less now.
-- ctext.org serves an anti-scraping notice to the web tool. Wikisource doesn't load. Neither is needed now.
+- ctext.org serves an anti-scraping notice to the web tool. Wikisource doesn't load through the web tool, **but its raw wikitext can be fetched from the shell** (session 6): `curl "https://zh.wikisource.org/w/index.php?title=王右丞集箋註/卷之十三&action=raw"` (URL-encoded). That page is a transcription of ZDC, juan 13, in simplified characters, with Zhao's own variant notes in `{{*|…}}`.
+- **W**: that Wikisource transcription of ZDC (session 6). It agrees with Rouzer's text and his report of ZDC's readings in #11 (山青, noting 青山) and #14 (翔, noting 翊), and **disagrees with Rouzer's printed text in #20 line 3 (W has 奠)**. Simplified, so good for words, not graphic forms. Checked whole against my tables by script (OpenCC to simplified, character by character): in Wang Wei's twenty W matches R everywhere except #20 line 3. **In Pei Di's twenty W differs from R in six places**: #2 稀 (R 晞), #4 綠第 (R 綠筱), #5 松林 (R 深林), #8 門南 (R 門前), #9 混漾 (R 滉漾), #13 鳧鷗 (R 鷗鳧), plus #20 胃 for 罥. Some are surely transcription errors (第, 胃, probably 稀). But at #5 and #8 W's own notes give R's reading as the *variant* (深 in Gu Kejiu's edition etc.; 前 in both Gu editions), so either R and W come from different printings of ZDC or Rouzer sometimes prints another edition's reading for Pei Di without saying so. Either way W and R are not one text, and W is a witness with errors of its own.
 
 ### Variants in Wang Wei's twenty (from Rouzer's notes unless marked)
 
@@ -88,11 +89,11 @@ Numbering: Rouzer's 13.10 is poem #1, so 13.N is poem #(N−9).
 | 15 | 2 | 綠蒲**向**堪把 | TSJS **尚** | 向 (see #15's notes) |
 | 18 | 4 | **紛紛**開且落 | SGTB, LCW, GKJ **絲絲** | 紛紛 (rule; decided session 5, see #18's notes) |
 | 19 | 3 | **偶**寄一微官 | GKJ, LMC **惟** | 偶 (rule; the *Guangyun*'s departing-tone 偶 is glossed 不期也 "unexpected"; see #19) |
-| 20 | 3 | 椒漿**尊**瑤席 | Q and G have **奠**; Rouzer gives no note here | **奠** for now, but reopened (below) |
-| 20 | 4 | 欲下雲中**君** | SGTB, LCW, GKJ **身** | 君 (it's the god's name, 雲中君, from the *Chu ci*) |
+| 20 | 3 | 椒漿**奠**瑤席 (W); Rouzer's printed text has 尊 | Q and G also **奠**; Rouzer's English translates 奠 ("a libation") | **奠**: ZDC's own reading; Rouzer's 尊 is most likely a misprint (session 6, see #20's notes) |
+| 20 | 4 | 欲下雲中**君** | SGTB, LCW, GKJ **身** (W's note: 劉本、顧可久本俱作身) | 君 (rule; it's the god's name, 雲中君, from the *Chu ci*). 身 would rhyme exactly with 人 (both 眞); 君 rhymes loosely. Probably a later regularisation. |
 
 ### Still open
-- **#20, line 3: 奠 or 尊?** Session 2 called this settled for 奠 and blamed the web tool for 尊. Wrong: Rouzer's printed text really has 尊, so 尊 is ZDC's reading. Rouzer's notes say nothing about this line, but they don't mention the QTS reading 奠 either, so his silence doesn't tell me what SSB has. 奠 "set out as an offering" is the better sense with 椒漿 "pepper wine" and 瑤席 "jade mat"; 尊 "goblet" would repeat 桂尊 from line 1. I'll translate from 奠 with a note, unless SSB turns up.
+- **#20, line 3: settled as far as it can be from here (session 6).** ZDC has 奠 in W, the Wikisource transcription (a witness with its own errors, see W above); Rouzer's printed 尊 disagrees with his base text and with his own English ("a libation"), and the source line in the "Nine Songs" has 奠. History, for honesty: session 2 called this settled for 奠 and blamed the web tool for 尊; session 4 found Rouzer really prints 尊 and took that to be ZDC's reading; tonight that turned out to be wrong too. The web tool was right about what Rouzer printed; Rouzer's printed text was, most likely, wrong about ZDC: against it are W, Q, Rouzer's own English and the source line.
 - **#14, line 1:** B alone has 日**食** for 日**飲**. Not a real variant as far as Rouzer's notes go.
 
 ### Pei Di's twenty: R against Q
