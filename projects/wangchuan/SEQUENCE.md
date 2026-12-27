@@ -52,8 +52,8 @@ The evening haze settles nowhere.
 
 The berries set, red and green,  
 like flowers opening again.  
-If I could keep a guest here in the mountains,  
-I'd set out this lotus cup.
+If ever I keep a guest here in the mountains,  
+I'll set out this lotus cup.
 
 ## 8. Path of Court Locust Trees (宮槐陌)
 
