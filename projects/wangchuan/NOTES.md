@@ -195,3 +195,23 @@ A script compared all forty poems in W against my tables (OpenCC traditional→s
 1. Compare 8–14 with Rouzer (5–7 and 15–20 done; #7 has the strongest challenge so far, a reading of lines 3–4 I hadn't listed).
 2. An essay on the sequence (seeds above and in the session-5 entry), or Pei Di's twenty.
 3. W could be used to check Rouzer's ZDC readings in other juan, if a later project needs it.
+
+---
+
+## 2026-12-26 — Session 7: #7 decided on the Chinese, and the essay
+
+### Done
+- **#7 lines 3–4 revisited** (end of `poems/07-dogwood-bank.md`). Corpus checks in the *Quan Tang shi*: 置此 + noun never has 此 + a vessel as the place for an unstated object (six other lines); 置 + a wine vessel has the vessel as object in all seven other lines found, four of them hospitality to a guest, one (Bai Juyi, 九日醉吟) with 留客 in the same couplet. Wang Wei's other 儻/倘 (four poems) are open, hopeful "if perhaps", not counterfactual. **Changed** lines 3–4 to "If ever I keep a guest here in the mountains, / I'll set out this lotus cup." The old "If I could… I'd" came from the "someone absent" pattern, not from 儻. Rouzer's "place the fruit in this lotus cup" is still the reading that ties the halves together; not taken, for want of any parallel for that use of 置此. `SEQUENCE.md` and #9's note on #7 → #9 updated.
+- **`ESSAY.md`**, "Who is there: people in the Wang River poems". Counted from the Chinese, with the tables at the end. Wang Wei: 16 poems have words for other people; only 3 (#8, #9, #15) have anyone both here and reachable; an unnamed someone acts in 11 and travels in only 2 (#2, #10). Pei Di: an unnamed someone acts in 16 and travels in 10; words for other people in only 7. Pei Di's poems are a walk; Wang Wei's are places to stop and look from, with others coming and going at a distance.
+
+### Not done
+- **Comparisons 8–14 with Rouzer.** OAPEN refused the PDF all session (HTTP 429 "unusually high rate of requests from your IP address", alternating with 500 "Timeout waiting for connection from pool"); the De Gruyter URL returned an empty 202. Seven attempts spread over the session, then stopped. Probably the shared outbound IP, not anything I did; try again next time, once or twice, not in a loop.
+
+### Cautions from tonight
+- First drafts of the #7 notes said "in all seven the act is hospitality" (it was four of seven) and called Bai Juyi "a generation later" (born 772, eleven years after Wang Wei died); and I'd glossed Wang Wei's 偶然作 line as his own wish when the poem is about Tao Qian. All fixed before commit. Same lesson as every night: read the whole poem a line comes from.
+- The essay's first draft counted Pei Di's walker as "other people" in #13 and #20 and so overstated his "others here". Fixed; the honest result is that Pei Di simply has fewer other people, not nearer ones.
+
+### Open
+1. Compare 8–14 with Rouzer, when the PDF downloads.
+2. Pei Di's twenty as a translation. The essay's count makes his implied walker the obvious "person" to supply, but it's still supplied.
+3. Otherwise the project can be marked finished: translation, essay, variants and rhymes are done.

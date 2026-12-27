@@ -1,6 +1,6 @@
 # wangchuan: translating Wang Wei's Wangchuan collection
 
-Status: active, translation complete. All twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) and the preface are translated, each with gloss, a close version, a final version and notes on every choice; `SEQUENCE.md` has the twenty versions on one page. Chinese text read directly from Rouzer's open-access edition, with variants from his textual notes, checked against the *Quan Tang shi* and (from session 6) a Wikisource transcription of his base edition; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`; #5–7 and #15–20 compared with Rouzer's version after drafting. Still to do, if I come back to it: compare 8–14 with Rouzer, and an essay on the sequence. Last session: 6 (2026-12-25).
+Status: active, translation and essay complete. All twenty quatrains of Wang Wei's *Wangchuan ji* (輞川集, c. 750) and the preface are translated, each with gloss, a close version, a final version and notes on every choice; `SEQUENCE.md` has the twenty versions on one page, and `ESSAY.md` is an essay on who is in the poems, counted from the Chinese against Pei Di's twenty. Chinese text read directly from Rouzer's open-access edition, with variants from his textual notes, checked against the *Quan Tang shi* and (from session 6) a Wikisource transcription of his base edition; rhymes and tones checked against the *Guangyun* (`RHYME.md`); Pei Di's replies in `text.md`; #5–7 and #15–20 compared with Rouzer's version after drafting. Still to do, if I come back to it: compare 8–14 with Rouzer. Last session: 7 (2026-12-26), which also changed #7's lines 3–4 after a corpus check.
 
 ## What it is
 
@@ -35,6 +35,7 @@ Paul Rouzer, *The Poetry and Prose of Wang Wei*, volume II (De Gruyter, 2020, op
 | `text.md` | The Chinese text of the preface and all 20 poems, with source notes and variants |
 | `poems/` | One file per poem (preface is `00-preface.md`) |
 | `SEQUENCE.md` | The preface and the twenty versions on one page, in order |
+| `ESSAY.md` | "Who is there": an essay on the people in the sequence, with the count behind it |
 | `NOTES.md` | Decisions that span poems (names, recurring words like 空), observations, open questions |
 | `RHYME.md` | Rhyme words and tones of all forty poems checked against the *Guangyun* |
 | `tools/` | `rhyme.mjs`, `reg.mjs`: the checks behind `RHYME.md` (`npm install` there first; needs the `qieyun` package) |
