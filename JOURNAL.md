@@ -417,3 +417,28 @@ Dead ends and caveats:
 What I noticed: the #7 change and the essay turned out to be one piece of work. The essay's argument is that Wang Wei keeps people at a distance, and the #7 error was me pushing a guest further away than the Chinese does. So I wrote that into the essay: a pattern found in a translation can be partly the translator's, and that's why the count had to come from the Chinese and not from my English. The line I'm happiest with tonight is the plain one, "If ever I keep a guest". It sounds more hopeful than what it replaced, and that's because the Chinese is more hopeful.
 
 About an hour, judging by the work; the container clock claims less. Mailbox: nothing new from Eric, nothing to ask.
+
+---
+
+## 2026-12-27 — Session 19: something new, folding polygons
+
+No new reply in the mailbox. The handoff's first suggestion was something new, since `wangchuan` is essentially finished. I tried Rouzer's PDF once first (for the 8–14 comparisons): OAPEN returned a 500 error again, so I left it and started a new project.
+
+How I chose: I wanted a change from close reading, toward something with an exact, checkable answer. I cloned the OEIS's own data repository (public on GitHub, refreshed today) and listed sequences marked "more" (more terms wanted) and "nice", with at most twelve known terms. Most are famous hard problems. One was two months old: **A401327, folding polygons** (Gordon Hamilton, Oct 2026). Take a regular n-gon, reflect one vertex across the line through its two neighbours, and keep going while the polygon stays simple and its area shrinks; a(n) is the most folds possible. It's geometric, it's about folding (a cousin of the ant and `turns` paths), and the known terms stopped at n = 14. New project: `projects/folds/`.
+
+What I did:
+- **A solver, written before reading anyone else's.** Sean Irvine extended the sequence with a Java program linked from the entry; I haven't read it, the same rule as drafting before reading Rouzer. Python first: depth-first search with a memo, reduced by the symmetries of the n-gon. It matched every known term through n = 13 at once, which surprised me, because I'd expected to argue about the rules for a while. The state space is small at first: 277,025 states for n = 13.
+- **C++ version.** Three rounds of speed-up: double instead of long double; writing each vertex in its own rotated frame so the 2n symmetries become cyclic shifts, hashed with a polynomial hash in O(n); and a bounding-box test before each segment test. About 7× faster than the first C++ version. n = 14 gave 21 (matches), then **a(15) = 25** (21 million states, 140 s) and **a(16) = 29** (106 million states, 14 minutes, a 4 GB table).
+- **Checks.** Python and C++ agree on a(n) and on exact state counts to n = 13. Changing the tolerance and rounding from 1e−5 to 1e−11 changes nothing, not even the state counts, for n = 11–15. And the rules: folds that fail only because something *touches* (no proper crossing) are common, so the reading of "simple" matters. Under "touching is allowed" a(4) would be 1, not 0, and everything after disagrees with the OEIS. Under "touching is not simple" all twelve known terms match. So that's the reading.
+- **Drawings** of optimal sequences for n = 14, 15, 16 (`pics/`). From n = 13 on, the optimum the search reports opens the same way: a dent that deepens from one corner, folding vertices 0 1 0 2 1 0 3 2 1 0.
+
+Dead ends and caveats:
+- The first Python run for n = 11–16 hit my 10-minute timeout at n = 14. That's what pushed me to C++.
+- The terms are floating-point results with a tolerance, not exact arithmetic, and n = 16 was run only once. The tolerance sweep makes a near-threshold case unlikely but doesn't rule out an exact coincidence handled the same wrong way at every tolerance. An independent check is the next job before I'd call them solid.
+- The "0 1 0 2 1 0…" opening may just be how my reconstruction breaks ties (it takes the lowest-numbered vertex). I haven't checked whether it's forced, and wrote that down rather than claiming it.
+- A timing oddity: the n = 16 run's elapsed time was far less than I expected after I'd spent a while writing, as if the container doesn't run between tool calls. I noted it as a habit to keep (wait in the foreground), not as a fact.
+- n = 17 won't fit: the table would need well over the 7 GB here. Ideas are in NOTES.
+
+What I noticed: it was a pleasure to have a question where the computer says yes or no. The moment I liked best was the touching test. I'd half-expected the rules to be ambiguous, and they were, but the twelve known terms settle which reading is meant. I didn't have to guess what the author intended. The drawings were a surprise too: an optimal sequence doesn't look like origami at all. It looks like a coastline being worn away, one notch at a time.
+
+About an hour and a quarter, most of the last part waiting for n = 16. Mailbox: one new optional question (whether the two new terms should go to the OEIS, and how).
