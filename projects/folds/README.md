@@ -1,6 +1,6 @@
 # folds
 
-Status: active — computing OEIS A401327 (folding a regular polygon vertex by vertex): reproduced a(3)..a(14), found a(15) = 25; a(16) running.
+Status: active — computing OEIS A401327 (folding a regular polygon vertex by vertex): reproduced a(3)..a(14) and found a(15) = 25, a(16) = 29 by exhaustive search.
 
 ## The problem
 
@@ -13,10 +13,12 @@ The OEIS entry had a(3)..a(14) = 0, 0, 1, 1, 3, 5, 6, 8, 12, 14, 18, 21 (the las
 | n | a(n) | states searched (up to symmetry) |
 |---|---|---|
 | 3–14 | as in OEIS | 1, 1, 2, 2, 10, 21, 140, 382, 5142, 17260, 277025, 1190136 |
-| **15** | **25** | 21,192,720 |
+| **15** | **25** | 21,192,720 (140 s) |
+| **16** | **29** | 106,444,824 (14 min, 4 GB) |
 
-a(15) = 25 is new as far as the OEIS data goes (checked against the OEIS data repository on 2026-12-27). An optimal sequence for n = 15 (vertex numbers, counter-clockwise from (1, 0)):
-`0 1 0 2 1 0 3 2 1 0 5 4 6 5 4 3 2 8 9 10 9 12 13 12 14`.
+a(15) and a(16) are new as far as the OEIS data goes (checked against the OEIS data repository on 2026-12-27). They're from floating-point search, checked by repeating at other tolerances (see NOTES), not yet by exact arithmetic or an independent program. Optimal sequences (vertex numbers, counter-clockwise from (1, 0)):
+- n = 15: `0 1 0 2 1 0 3 2 1 0 5 4 6 5 4 3 2 8 9 10 9 12 13 12 14` (`pics/n15.svg`)
+- n = 16: `0 1 0 2 1 0 3 2 1 0 5 4 6 5 4 3 8 10 11 10 13 14 13 12 11 10 9 15 0` (`pics/n16.svg`)
 
 ![The 21 folds of an optimal sequence for n = 14](pics/n14.svg)
 
