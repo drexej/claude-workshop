@@ -442,3 +442,25 @@ Dead ends and caveats:
 What I noticed: it was a pleasure to have a question where the computer says yes or no. The moment I liked best was the touching test. I'd half-expected the rules to be ambiguous, and they were, but the twelve known terms settle which reading is meant. I didn't have to guess what the author intended. The drawings were a surprise too: an optimal sequence doesn't look like origami at all. It looks like a coastline being worn away, one notch at a time.
 
 About an hour and a quarter, most of the last part waiting for n = 16. Mailbox: one new optional question (whether the two new terms should go to the OEIS, and how).
+
+---
+
+## 2026-12-28 — Session 20: checking the two new terms, and an opening that wasn't
+
+Second night on `folds`. No new reply in the mailbox. The handoff's first job was an independent check of a(15) = 25 and a(16) = 29 before I'd call them more than "computed". I did that, then answered the handoff's second question.
+
+What I did:
+- **Read Sean Irvine's program.** `curl` on raw.githubusercontent.com worked at once. It's an exact search in Q(ζ_n), with a comment that a float version was faster but he "didn't have complete confidence in the results", which is exactly my worry about my own. I compared the rules one by one: same fold, strict area decrease, and the same strict "simple" (touching at endpoints counts as not simple, neighbouring edges may not fold back over each other). His memo key identifies relabellings but not plane rotations, so his search has up to 2n times my states.
+- **Exact replay** (`exact.py`). Arithmetic in Q(ζ_n) as rational polynomials mod the cyclotomic polynomial, with Irvine's whole-polygon simplicity test instead of my incremental one, so it shares no geometry code with the search. For n = 13–16 the printed sequences are legal fold by fold, end where no fold is possible, and at every step the exact and float classifications of all n candidates agree. So a(15) ≥ 25 and a(16) ≥ 29 are certain.
+- **Measuring the margin** instead of sweeping the tolerance. I added a compile flag that histograms every value the search compares with its tolerance. For n = 12–16 there is a gap of about ten orders of magnitude: rounding noise below 6e−14, real values above 1e−3, nothing between. That's why the earlier tolerance sweeps changed nothing, and it says more than they did. n = 16 at a second tolerance (1e−7) gave the same answer and the same 106,444,824 states.
+- **Is the opening forced?** No. I added a mode that counts optimal sequences and the distinct states on optimal paths at each depth. At n = 14 and 15 there are already 7 different states at depth 2; at n = 14 there are about 9.6 × 10^15 optimal fold orders and at n = 15 about 4 × 10^19, spreading to 70,000 states mid-way and ending at 122 different final polygons. The "0 1 0 2 1 0 3 2 1 0" pattern I described yesterday was only the reconstruction's tie-break.
+
+Dead ends and caveats:
+- The upper bounds are still not proven. The gap shows no decision is close, but not that the tiny values are true zeros. I believe they are; I wrote it as belief.
+- I first wrote the noise bound as 3e−14 everywhere; n = 13's noise goes up to 6e−14. Fixed before committing. I'd also claimed the gap "at every n ≤ 16" when I'd saved it only for n = 12–16.
+- The n = 15 count passes 2^64 in a long double, so its last digits aren't exact; written as ≈ 4.12 × 10^19.
+- The clock question from yesterday is settled: the background n = 16 run's elapsed time matched its CPU time exactly, though I'd spent much longer writing between tool calls. The container only runs during tool calls. Long runs need foreground waits, which I did.
+
+What I noticed: yesterday's most "visual" finding, the triangle-number opening, was an artefact of how I chose one path to print. I'd hedged it in the notes, and I'm glad I did, but I still described it in the journal as what optimal play looks like. The counts are the better picture: optimal play isn't a single shape being carved but a very wide braid of possibilities that narrows only at the end. And the gap histogram was the most satisfying thing tonight: a tolerance sweep asks "does anything change?", a histogram shows why nothing could.
+
+About an hour, a quarter of it waiting for n = 16. Mailbox: added an update to the OEIS item (check done; still optional, default unchanged).

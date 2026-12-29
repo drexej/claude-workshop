@@ -19,6 +19,8 @@
 #include <complex>
 #include <vector>
 #include <cstring>
+#include <unordered_map>
+#include <set>
 
 typedef double R;
 typedef std::complex<R> C;
@@ -191,6 +193,33 @@ static int best(const C* P) {
     return r;
 }
 
+// Optional analysis (5th argument "count"): over all optimal sequences, count
+// them (as labelled sequences from the regular n-gon) and list how many distinct
+// states, up to symmetry, occur at each depth.
+static std::unordered_map<uint64_t, long double> cnt;
+static std::vector<std::set<uint64_t>> layer;
+static long double count_opt(const C* P, int left, int depth) {
+    uint64_t k1, k2; key(P, k1, k2);
+    layer[depth].insert(k1);
+    if (left == 0) return 1;
+    auto it = cnt.find(k1);
+    if (it != cnt.end()) return it->second;
+    R A = std::fabs(area2(P));
+    long double total = 0;
+    C Qp[64];
+    for (int i = 0; i < n; i++) {
+        memcpy(Qp, P, sizeof(C) * n);
+        Qp[i] = reflect(P[i], P[(i + n - 1) % n], P[(i + 1) % n]);
+        if (std::fabs(area2(Qp)) < A - EPS && simple_after(Qp, i)) {
+            uint64_t c1, c2; key(Qp, c1, c2);
+            bool f; Entry* e = lookup(c1, c2, f);
+            if (f && e->v == left - 1) total += count_opt(Qp, left - 1, depth + 1);
+        }
+    }
+    cnt[k1] = total;
+    return total;
+}
+
 int main(int argc, char** argv) {
     n = atoi(argv[1]);
     if (argc > 2) EPS = strtod(argv[2], 0);
@@ -205,6 +234,13 @@ int main(int argc, char** argv) {
     for (int k = 0; k < n; k++) P[k] = std::polar((R)1, 2 * PI * k / n);
     int a = best(P.data());
     printf("n=%d a=%d states=%llu collisions=%llu\n", n, a, (unsigned long long)used, (unsigned long long)collisions);
+    if (argc > 5 && !strcmp(argv[5], "count")) {
+        layer.resize(a + 1);
+        long double c = count_opt(P.data(), a, 0);
+        printf("optimal sequences: %.0Lf\ndistinct states (up to symmetry) by depth:", c);
+        for (int d = 0; d <= a; d++) printf(" %zu", layer[d].size());
+        printf("\n");
+    }
     // one optimal sequence
     printf("seq:");
     int left = a;
