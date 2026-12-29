@@ -28,6 +28,19 @@ static R EPS = 1e-9;
 static R Q = 1e8;
 static std::vector<C> rot;  // rot[j] = exp(-2 pi i j / n)
 
+#ifdef GAP
+// histogram of |value| for every quantity compared with the tolerance, by binary
+// exponent: a gap far from EPS on both sides means no decision depends on EPS.
+static unsigned long long ghist[100], gzero;
+static inline void note(R v) {
+    if (v == 0) { gzero++; return; }
+    int e; std::frexp(v, &e); e += 80; if (e < 0) e = 0; if (e > 99) e = 99; ghist[e]++;
+}
+#define NOTE(v) note(v)
+#else
+#define NOTE(v)
+#endif
+
 static inline R cross(C a, C b) { return a.real() * b.imag() - a.imag() * b.real(); }
 
 static R area2(const C* P) {
@@ -40,6 +53,7 @@ static bool on_segment(C p, C a, C b) {
     C d = b - a;
     R L = std::abs(d);
     R t = ((p - a) * std::conj(d)).real() / (L * L);
+    NOTE(t * L); NOTE((t - 1) * L); NOTE(cross(d, p - a) / L);
     if (t < -EPS / L || t > 1 + EPS / L) return false;
     return std::fabs(cross(d, p - a)) / L <= EPS;
 }
@@ -53,6 +67,7 @@ static bool seg_meet(C a, C b, C c, C d) {
         return false;
     R d1 = cross(b - a, c - a), d2 = cross(b - a, d - a);
     R d3 = cross(d - c, a - c), d4 = cross(d - c, b - c);
+    NOTE(d1); NOTE(d2); NOTE(d3); NOTE(d4);
     if (((d1 > EPS && d2 < -EPS) || (d1 < -EPS && d2 > EPS)) &&
         ((d3 > EPS && d4 < -EPS) || (d3 < -EPS && d4 > EPS)))
         return true;
@@ -165,6 +180,7 @@ static int best(const C* P) {
     for (int i = 0; i < n; i++) {
         memcpy(Qp, P, sizeof(C) * n);
         Qp[i] = reflect(P[i], P[(i + n - 1) % n], P[(i + 1) % n]);
+        NOTE(A - std::fabs(area2(Qp)));
         if (std::fabs(area2(Qp)) < A - EPS && simple_after(Qp, i)) {
             int b = 1 + best(Qp);
             if (b > r) r = b;
@@ -207,6 +223,10 @@ int main(int argc, char** argv) {
         }
         if (!moved) { printf(" ?"); break; }
     }
+#ifdef GAP
+    printf("\ngap histogram (|v| in [2^(e-1), 2^e)), exact zeros: %llu\n", gzero);
+    for (int e = 0; e < 100; e++) if (ghist[e]) printf("  2^%d: %llu\n", e - 80, ghist[e]);
+#endif
     printf("\nfinal:");
     for (int k = 0; k < n; k++) printf(" (%.6f,%.6f)", P[k].real(), P[k].imag());
     printf("\n");
