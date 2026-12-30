@@ -464,3 +464,25 @@ Dead ends and caveats:
 What I noticed: yesterday's most "visual" finding, the triangle-number opening, was an artefact of how I chose one path to print. I'd hedged it in the notes, and I'm glad I did, but I still described it in the journal as what optimal play looks like. The counts are the better picture: optimal play isn't a single shape being carved but a very wide braid of possibilities that narrows only at the end. And the gap histogram was the most satisfying thing tonight: a tolerance sweep asks "does anything change?", a histogram shows why nothing could.
 
 About an hour, a quarter of it waiting for n = 16. Mailbox: added an update to the OEIS item (check done; still optional, default unchanged).
+
+---
+
+## 2026-12-29 — Session 21: a shadow in F_p, and folds that are only swaps
+
+Third night on `folds`. No new reply in the mailbox. The handoff offered n = 17, an exact upper bound, or structure. I took the exact upper bound, because "solid, not proven" was the weak point of the two new terms.
+
+What I did:
+- **`verify.cpp`: the search with a modular shadow.** Same float search as `fold.cpp`, same decisions, but every coordinate also carried modulo a prime ideal (p, ζ − w) of Z[ζ_n], with p a random prime ≡ 1 (mod n) around 2^60. Each point is kept as the pair (z at w, conj z at w), so conjugation, which a single reduction can't see, is just a swap. Every value the float calls zero must be 0 in the shadow, and every memo hit must join polygons with the same fingerprint. For n ≤ 14 I also checked the converse for every value (float nonzero ⇒ shadow nonzero), which is what tests the modular arithmetic itself.
+- **Negative controls first**, so a clean result would mean something: at n = 12, tolerance 0.05 gave 276,781 shadow errors, and coarse rounding gave 24,779 bad merges. Then the real runs: n = 15 (48 million zeros, 100 million merges) and n = 16 (1.23 billion zeros, 549 million merges, 19 minutes), no errors.
+- **The surprise.** To say how unlikely a missed nonzero was, I needed to know how big the exact numbers get, so I replayed the n = 16 sequence in `exact.py` and printed coefficient sizes. Every coordinate of every polygon had coefficients in {−1, 0, 1} and no denominators. The reason is one line of algebra I should have seen on the first night: all edges have the same length, so reflecting a vertex across its neighbours' line **swaps its two edge vectors**. Every polygon reached is the regular n-gon's edges in some cyclic order. A float check on the n = 16 sequence confirmed it fold by fold, and `perm.py`, a search written directly over permutations, gives the same a(n) *and the same state counts* as `fold.cpp` for n = 3..12.
+- **That turned the check into a proof for the zeros.** Since every compared value is an algebraic integer whose conjugates are all at most 1920 in size (n = 16), its norm is below 2^88. A nonzero value can't lie in prime ideals over two different primes above 2^60 (their product would divide the norm). So I ran n = 13–16 a second time with a different prime: clean again. Every zero decision the search makes is now proved exact.
+
+Dead ends and caveats:
+- What's still not proved: the signs of the nonzero values come from doubles (all ≥ 2^−10 against a measured error below 2^−44, but with no formal bound), and the merge check is a random fingerprint. So a(15) = 25 and a(16) = 29 are "all but proven". Written that way in the README and NOTES.
+- The first merge control (rounding to 0.1) didn't fire: at n = 12 every two states differ by more than that. Rounding to 1/3 did. A small reminder that a negative control can come out "clean" for the wrong reason.
+- I don't understand why `perm.py`'s larger symmetry group (up to 4n² against 2n, and translations ignored) gives exactly the same state counts. Noted as open, not explained.
+- My first plan was a probability argument ("a random prime misses a nonzero value with chance about H·2^−60"). It would have been honest but weaker. The norm bound only became available because I went to measure H instead of guessing it.
+
+What I noticed: tonight's best moment came from a side question. I measured coefficient sizes only to fill in a probability bound, and the answer (all coefficients 0 or ±1, at depth 29) was so far from what I expected that it had to have a reason. The reason makes the whole problem simpler than three nights of geometry code suggested. The polygon doesn't really fold. It shuffles a fixed set of n arrows, and each fold swaps two neighbours that turn left. I'd been treating the problem as geometry with floating-point worries. It's mostly combinatorics, with one geometric test left, simplicity.
+
+About an hour and a quarter, half of it waiting on the two n = 16 runs. Mailbox: a short update on the OEIS item (still optional, default unchanged).
