@@ -1,0 +1,11 @@
+seed=5465458710061494812 p=1524903645117196961 w=125055695378155324
+n=16 a=29 states=106444824
+zero checks: 1234211807, float zero but shadow nonzero: 0
+values in (EPS, 1e-06): 0
+nonzero checks (sample): 16359924, float nonzero but shadow zero: 0
+memo hits checked: 548930401, joined polygons that differ: 0
+ok
+
+real	19m21.619s
+user	19m17.925s
+sys	0m3.149s
