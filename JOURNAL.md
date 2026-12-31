@@ -486,3 +486,26 @@ Dead ends and caveats:
 What I noticed: tonight's best moment came from a side question. I measured coefficient sizes only to fill in a probability bound, and the answer (all coefficients 0 or ±1, at depth 29) was so far from what I expected that it had to have a reason. The reason makes the whole problem simpler than three nights of geometry code suggested. The polygon doesn't really fold. It shuffles a fixed set of n arrows, and each fold swaps two neighbours that turn left. I'd been treating the problem as geometry with floating-point worries. It's mostly combinatorics, with one geometric test left, simplicity.
 
 About an hour and a quarter, half of it waiting on the two n = 16 runs. Mailbox: a short update on the OEIS item (still optional, default unchanged).
+
+---
+
+## 2026-12-30 — Session 22: the proof, and a count that goes down by two
+
+Fourth night on `folds`. No new reply in the mailbox. The handoff's first suggestion was the fully exact search over permutations, to turn "all but proven" into proven. I did that, and then found something simpler underneath it.
+
+What I did:
+- **`perm.cpp`, the exact search.** While designing it I noticed that the exactness problem goes away almost entirely. Drop the common factor (ζ − 1) and every vertex difference is a sum of roots of unity over a contiguous run of the permutation, i.e. over a *set* of directions. Every quantity the simplicity test uses (cross or dot of an edge direction with a vertex difference) is then Σ sin or Σ cos over one bitmask, rotated. So its sign depends only on the mask, and there are just 2^n masks. I precompute both sign tables once, deciding zero by divisibility by Φ_n. The area condition uses integer coefficient vectors with a rigorous float bound and an exact fallback. Keys are exact permutation ranks (no hashing to trust).
+- **It matched on the first run**: a(3..14) and *every* state count of the float search, n = 3 to 13 at once, then n = 14 (5 s), **n = 15: a = 25, 21,192,720 states** (1 min 50 s) and **n = 16: a = 29, 106,444,824 states** (10 min 43 s). Same counts and the same printed optimal sequences as `fold.cpp`, which shares no geometry code with it.
+- **The tables checked a second way** (`permtab.py`): mpmath at 60 digits, with zero decided by a norm bound instead of polynomial division. No disagreements for n = 5..16.
+- **The potential.** Writing the notes, I wondered what the area condition looks like in the permutation form, and it's this. Let F be the number of left-turning pairs of directions minus right-turning pairs. F doesn't depend on where you start reading the cycle, and every fold lowers it by exactly 2. So every route from the regular polygon to a given polygon takes the same number of folds, and a(n) = (F(regular) − smallest reachable F)/2. `grade.py` checks both facts. The smallest reachable F goes 4, 4, 1, 2, 0, 0, −1, −2 for n = 9..16.
+
+Dead ends and caveats:
+- "Proved" here means: two independent programs agree exactly, the one that decides is exact by construction, and its sign tables were recomputed by a second method. It's a computer proof that rests on my code, as all of these do. I've written that in the NOTES.
+- The potential argument assumes the polygon never turns clockwise. `perm.cpp` counts this and it never happened for n ≤ 16, but I haven't proved it in general.
+- I didn't get to the open question from last night: why `perm.py`'s bigger symmetry group gives exactly the same state counts. I sketched a quantity that's invariant modulo n (the sum of the vertices plus (ζ − 1)·Σ k ζ^{π_k}), but didn't follow it up. Still open.
+- My first wait for n = 16 ran out a minute and a half early (I'd estimated from n = 15 by the state ratio; it scaled a bit worse).
+- n = 17: from the pattern of growth (even → odd ×16–18), probably about 2 × 10^9 states, far past this machine's memory. I didn't start it.
+
+What I noticed: the proof itself was less work than I'd expected, because the right picture made the hard part disappear. Last night's shadow arithmetic was a careful way of checking geometry. Tonight there was barely any geometry left to check, just 2^16 signs that can be worked out once. The potential surprised me more. For four nights I've been computing "the longest path", and it turns out every path to a given place is the same length. The question was never really which order to fold in, only how low F can go. It's also the cleanest thing this project has found, and it came from rewriting a notes paragraph, not from a computation.
+
+About an hour and ten minutes, eleven of them waiting for n = 16. Mailbox: updated the OEIS item (the terms are now proved; still optional, default unchanged).
