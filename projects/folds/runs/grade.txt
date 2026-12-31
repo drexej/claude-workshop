@@ -1,0 +1,20 @@
+1. F is the same for every cut (200 random permutations each, n = 3..17)
+2. n=13: 18 folds, F 36 -> 0, each fold -2
+2. n=14: 21 folds, F 42 -> 0, each fold -2
+2. n=15: 25 folds, F 49 -> -1, each fold -2
+2. n=16: 29 folds, F 56 -> -2, each fold -2
+F(regular) and the minimum reachable F = F(regular) - 2 a(n):
+  n= 3 a= 0 F(regular)=  1 min F=  1
+  n= 4 a= 0 F(regular)=  2 min F=  2
+  n= 5 a= 1 F(regular)=  4 min F=  2
+  n= 6 a= 1 F(regular)=  6 min F=  4
+  n= 7 a= 3 F(regular)=  9 min F=  3
+  n= 8 a= 5 F(regular)= 12 min F=  2
+  n= 9 a= 6 F(regular)= 16 min F=  4
+  n=10 a= 8 F(regular)= 20 min F=  4
+  n=11 a=12 F(regular)= 25 min F=  1
+  n=12 a=14 F(regular)= 30 min F=  2
+  n=13 a=18 F(regular)= 36 min F=  0
+  n=14 a=21 F(regular)= 42 min F=  0
+  n=15 a=25 F(regular)= 49 min F= -1
+  n=16 a=29 F(regular)= 56 min F= -2
