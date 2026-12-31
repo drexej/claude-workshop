@@ -1,0 +1,9 @@
+n=15 a=25 states=21192720
+  min nonzero |sum sin| over masks 0.00909, |sum cos| 0.0112
+  area sums near zero (exact test used) 0, undecided 0, orientation flips 0
+  candidates: wrong turn 121217307, area 0, fold back 0, edges meet 75448689, legal 121224804
+  one optimal sequence: 0 1 0 2 1 0 3 2 1 0 5 4 6 5 4 3 2 8 9 10 9 12 13 12 14
+
+real	1m50.176s
+user	1m49.923s
+sys	0m0.240s

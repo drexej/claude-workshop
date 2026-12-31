@@ -30,6 +30,7 @@
 //   permutation (< (n-1)!), so there are no hash collisions to worry about.
 //
 // usage: perm n [log2 table size]
+//        perm n 0 dump file      (write the two sign tables, for permtab.py)
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>
@@ -330,6 +331,14 @@ int main(int argc, char** argv) {
     FULL = (1u << n) - 1;
     phi = cyclo(n);
     build_tables();
+    if (argc > 4 && !strcmp(argv[3], "dump")) {   // perm n 0 dump file: write the sign tables
+        FILE* f = fopen(argv[4], "wb");
+        fwrite(sgnS.data(), 1, sgnS.size(), f);
+        fwrite(sgnT.data(), 1, sgnT.size(), f);
+        fclose(f);
+        printf("n=%d tables written; min nonzero |sum sin| %.6g |sum cos| %.6g\n", n, min_nonzero_S, min_nonzero_T);
+        return 0;
+    }
     tmask = (1ULL << bits) - 1;
     tab = (ull*)calloc(tmask + 1, sizeof(ull));
     if (!tab) { fprintf(stderr, "no memory\n"); return 1; }

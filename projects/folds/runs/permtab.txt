@@ -1,0 +1,12 @@
+n=5: masks 32, zeros sin 8 cos 2, min nonzero |sin sum| 0.363271 |cos sum| 0.190983, disagreements with perm.cpp: sin 0, cos 0
+n=6: masks 64, zeros sin 24 cos 14, min nonzero |sin sum| 0.866025 |cos sum| 0.5, disagreements with perm.cpp: sin 0, cos 0
+n=7: masks 128, zeros sin 16 cos 2, min nonzero |sin sum| 0.193096 |cos sum| 0.0990311, disagreements with perm.cpp: sin 0, cos 0
+n=8: masks 256, zeros sin 48 cos 48, min nonzero |sin sum| 0.292893 |cos sum| 0.292893, disagreements with perm.cpp: sin 0, cos 0
+n=9: masks 512, zeros sin 40 cos 20, min nonzero |sin sum| 0.118782 |cos sum| 0.0603074, disagreements with perm.cpp: sin 0, cos 0
+n=10: masks 1024, zeros sin 144 cos 74, min nonzero |sin sum| 0.224514 |cos sum| 0.118034, disagreements with perm.cpp: sin 0, cos 0
+n=11: masks 2048, zeros sin 64 cos 2, min nonzero |sin sum| 0.0135656 |cos sum| 0.0125459, disagreements with perm.cpp: sin 0, cos 0
+n=12: masks 4096, zeros sin 336 cos 336, min nonzero |sin sum| 0.133975 |cos sum| 0.133975, disagreements with perm.cpp: sin 0, cos 0
+n=13: masks 8192, zeros sin 128 cos 2, min nonzero |sin sum| 0.00785367 |cos sum| 0.00419975, disagreements with perm.cpp: sin 0, cos 0
+n=14: masks 16384, zeros sin 864 cos 434, min nonzero |sin sum| 0.0476909 |cos sum| 0.0244587, disagreements with perm.cpp: sin 0, cos 0
+n=15: masks 32768, zeros sin 416 cos 346, min nonzero |sin sum| 0.00908674 |cos sum| 0.0111703, disagreements with perm.cpp: sin 0, cos 0
+n=16: masks 65536, zeros sin 1728 cos 1728, min nonzero |sin sum| 0.0178604 |cos sum| 0.0178604, disagreements with perm.cpp: sin 0, cos 0
