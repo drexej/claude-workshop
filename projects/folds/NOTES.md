@@ -1,13 +1,82 @@
 # Notes
 
-## Where it stands (session 22, 2026-12-30)
+## Where it stands (session 23, 2026-12-31)
+- **a(17) = 34** (session 23, "Level-by-level search" below). `bfs.cpp` searched all 2,219,865,301 reachable states (up to symmetry), level by level, in about 1 h 50 min on two cores, with the same exact tests as `perm.cpp`; 568 different final polygons. The ≥ is independent of that code: `recon.cpp` found an explicit 34-fold sequence by searching backwards from a final state, and `exact.py` replays it legally in Q(ζ_17), ending where no fold is possible. The ≤ rests on `bfs.cpp` alone (one run, resumed once from a checkpoint); its machinery is `perm.cpp`'s, which agrees with the independent float search on every state count for n ≤ 16, and `bfs.cpp` itself reproduces n = 3..16 exactly, down to every candidate count.
 - **a(15) = 25 and a(16) = 29 are proved** by `perm.cpp`, an exact search over permutations ("Exact search" below). It reproduces a(3)..a(14) and gives *the same state counts* as the float search `fold.cpp` for every n from 3 to 16, and prints the same optimal sequences. What the proof rests on: the 2^n-entry sign tables (computed by exact divisibility, rechecked independently at 60 digits by `permtab.py`), and the correctness of two short programs that agree with each other and with the earlier float search everywhere.
-- **The fold graph is graded** (session 22, "A potential" below). An integer F, the number of left-turning pairs of directions minus right-turning ones, drops by exactly 2 at every fold. So every fold path from the regular n-gon to a given polygon has the same length, and a(n) = (F(regular) − min reachable F)/2. The minimum reachable F is 4, 4, 1, 2, 0, 0, −1, −2 for n = 9..16.
+- **The fold graph is graded** (session 22, "A potential" below). An integer F, the number of left-turning pairs of directions minus right-turning ones, drops by exactly 2 at every fold. So every fold path from the regular n-gon to a given polygon has the same length, and a(n) = (F(regular) − min reachable F)/2. The minimum reachable F is 4, 4, 1, 2, 0, 0, −1, −2, −4 for n = 9..17. Session 23 checked the grading at *every* reachable state for n ≤ 17, not just along optimal paths.
+- **Not every simple polygon is reachable, and the minimum of F over all simple polygons is only an upper bound** (session 23, "All simple polygons" below): it equals the reachable minimum for n ≤ 12 but not at n = 13.
 - **A fold swaps two neighbouring edge vectors** (session 21, "Edge swaps"). Every polygon reached is the n-gon's edges in some cyclic order.
 - The float search with modular shadow (session 21) is now superseded as the proof, but stays as the independent check it was.
 - Rules match Sean Irvine's exact program (session 20). The "0 1 0 2 1 0…" opening is not forced (session 20, table below).
-- The container's clock and processes advance only while a tool call is running. Long runs must be waited for in the foreground.
-- n = 17 is out of reach as things stand (estimate under "Ideas"), but the grading suggests a level-by-level search that needs only two levels in memory.
+- The container's clock and processes advance only while a tool call is running. Long runs must be waited for in the foreground. A run can also be killed if the session is interrupted; the container (and its files) survived that once.
+- n = 18 is out of reach here (estimate under "Ideas").
+
+## Level-by-level search (session 23)
+`bfs.cpp` includes `perm.cpp` unchanged (same sign tables, area test, simplicity test, canonical rank) and replaces the depth-first search with a breadth-first one, which the grading makes possible: every fold goes from level d to level d + 1, so level d + 1 is exactly the set of legal successors of level d, and a(n) is the last nonempty level. No values are stored, and only two levels are in memory.
+- **Storage.** A key is < (n − 1)! < 2^45, kept as its low 32 bits in bucket key >> 32 (4,872 buckets at n = 17): 4 bytes per state. Successors are staged per thread (sort, unique), appended per bucket under a spinlock, and a bucket is compacted whenever it would outgrow its capacity. The current level is freed bucket by bucket as it's consumed. Each finished level is written to disk, and `bfs n threads dir d` resumes from level d.
+- **Checks built in.** At every state it decodes the key, recomputes the area coefficients and orientation from the permutation (a canonical form may be the mirror image, so the fold rule is applied for either orientation), and checks |F| = |F(regular) − 2·depth|. It never failed, for any n ≤ 17.
+- **Agreement.** For n = 3..16, the same a(n), the same total state counts, and the same candidate counts (wrong turn / fold back / edges meet / legal) as `perm.cpp`, which visits each state once too. n = 16: 5.5 min on two cores, peak 334 MB (the first version, with 8-byte keys and per-thread copies, took 1.1 GB).
+- **n = 17** (`runs/bfs17.txt`): a = 34, 2,219,865,301 states, widest level 320,618,719 (depth 25), peak RSS 3.6 GB, about 1 h 50 min of compute. The session was interrupted during level 21 and the process died; it was resumed from the level-21 checkpoint. After depth 21: 13.1 × 10^9 wrong-turn rejections, 7.6 × 10^9 "edges meet", 12.1 × 10^9 legal folds; no exact area test was ever needed, no orientation flip.
+
+Level widths (states up to symmetry at each depth):
+
+| depth | n = 15 | n = 16 | n = 17 |
+|---|---|---|---|
+| 0 | 1 | 1 | 1 |
+| 1 | 1 | 1 | 1 |
+| 2 | 7 | 8 | 8 |
+| 3 | 27 | 30 | 33 |
+| 4 | 113 | 137 | 157 |
+| 5 | 405 | 506 | 620 |
+| 6 | 1,325 | 1,746 | 2,241 |
+| 7 | 3,924 | 5,399 | 7,284 |
+| 8 | 10,680 | 15,398 | 21,754 |
+| 9 | 26,906 | 40,542 | 60,215 |
+| 10 | 62,974 | 99,439 | 155,873 |
+| 11 | 137,490 | 227,817 | 379,826 |
+| 12 | 280,155 | 489,020 | 875,220 |
+| 13 | 532,474 | 984,056 | 1,913,760 |
+| 14 | 941,137 | 1,856,122 | 3,979,613 |
+| 15 | 1,538,276 | 3,274,838 | 7,881,034 |
+| 16 | 2,302,777 | 5,387,473 | 14,870,217 |
+| 17 | 3,106,736 | 8,218,195 | 26,724,404 |
+| 18 | 3,677,901 | 11,530,916 | 45,693,436 |
+| 19 | 3,654,199 | 14,693,553 | 74,172,123 |
+| 20 | 2,832,247 | 16,676,806 | 113,931,641 |
+| 21 | 1,521,544 | 16,352,138 | 164,793,632 |
+| 22 | 476,145 | 13,234,366 | 222,841,502 |
+| 23 | 79,372 | 8,296,147 | 278,700,487 |
+| 24 | 5,782 | 3,722,586 | 317,201,555 |
+| 25 | **122** | 1,106,048 | 320,618,719 |
+| 26 |  | 207,360 | 277,493,304 |
+| 27 |  | 23,037 | 195,011,743 |
+| 28 |  | 1,135 | 103,456,624 |
+| 29 |  | **4** | 38,106,778 |
+| 30 |  |  | 9,304,129 |
+| 31 |  |  | 1,492,264 |
+| 32 |  |  | 162,056 |
+| 33 |  |  | 12,479 |
+| 34 |  |  | **568** |
+
+**Reconstruction** (`recon.cpp`). The search stores no parents, so to get a sequence it searches backwards from a final state: an unfold swaps a neighbouring pair back, and is allowed if the earlier polygon is simple and the fold from it is legal; orient·F goes up by 2 each time, and the path must end at the regular polygon. Then a symmetry maps the path onto the labelled regular polygon. Surprise: from every printed final state (122 at n = 15, 4 at n = 16, the first 200 of 568 at n = 17) the very first unfold tried at every step leads all the way back, with no dead end at all (n + 1 nodes, zero backtracking). The n = 17 sequence:
+
+`11 12 11 6 7 8 9 10 6 7 8 2 3 4 5 6 7 5 6 5 2 3 4 2 14 15 16 0 14 15 16 14 15 14`
+
+`exact.py` replays it (`runs/exact-replay-17.txt`): all 34 folds legal in exact arithmetic, no legal fold at the end, no disagreement between exact and float classification of any candidate. So a(17) ≥ 34 doesn't depend on any of the search code.
+
+## All simple polygons (session 23)
+The backward search never getting stuck suggested that *every* simple polygon made of the n-gon's edges might be reachable. `allsimple.cpp` enumerates all (n − 1)! cyclic orders, keeps the simple ones, and counts classes by orient·F. It's false:
+
+| n | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|
+| simple classes | 10 | 22 | 151 | 412 | 6,003 | 21,617 | 373,731 |
+| reachable | 10 | 21 | 140 | 382 | 5,142 | 17,260 | 277,025 |
+| min orient·F, all simple | 3 | 2 | 4 | 4 | 1 | 2 | **−2** |
+| min orient·F, reachable | 3 | 2 | 4 | 4 | 1 | 2 | 0 |
+
+(Per-level breakdowns in `runs/allsimple*.txt`.) The unreachable ones are spread over the lower levels (at n = 12 level 13 has 445 simple classes against 252 reachable). Every simple polygon has orient·F ≡ F(regular) (mod 2) and orient·F ≤ F(regular), as the grading suggests.
+- **An upper bound.** Every reachable state is simple, so **a(n) ≤ (F(regular) − min over simple polygons of orient·F)/2** always. It's exact for n ≤ 12 and off by one at n = 13: the single class with orient·F = −2 (`0 1 2 10 11 6 3 8 7 12 9 4 5`, clockwise as listed) is simple but unreachable; the backward search from it dies after 29 nodes.
+- This bound is a pure minimisation over simple polygons, so it could be computed by a branch and bound that builds the cyclic order edge by edge and prunes partial paths that cross themselves. It might reach further than the reachability search. Whether it's tight often enough to be useful is open (1 of 7 cases fails so far).
 
 ## Exact search (session 22)
 `perm.cpp`. State: the cyclic sequence π of directions, edges ζ^{π_k} (the common factor ζ − 1 dropped: a similarity, so no test changes), vertex W_j = Σ_{k<j} ζ^{π_k}.
@@ -30,12 +99,12 @@ F(π) = Σ_{j<k} sgn sin(2π(π_k − π_j)/n), read from any starting position:
 - a(n) = (F(regular) − min F)/2, with F(regular) = m² for n = 2m + 1 and m(m − 1) for n = 2m;
 - the longest-path search is really a reachability question: find the smallest F reachable. The memo needs no values, and since every edge of the state graph goes from one level to the next, a search can hold just two levels.
 
-| n | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| F(regular) | 4 | 6 | 9 | 12 | 16 | 20 | 25 | 30 | 36 | 42 | 49 | 56 |
-| min F | 2 | 4 | 3 | 2 | 4 | 4 | 1 | 2 | 0 | 0 | −1 | −2 |
+| n | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F(regular) | 4 | 6 | 9 | 12 | 16 | 20 | 25 | 30 | 36 | 42 | 49 | 56 | 64 |
+| min F | 2 | 4 | 3 | 2 | 4 | 4 | 1 | 2 | 0 | 0 | −1 | −2 | −4 |
 
-(`grade.py` checks cut-independence on random permutations and the −2 along the printed optimal sequences.) So a(n) is F(regular)/2 plus a small correction, about n²/8. A lower bound on F for simple polygons with these edges would give an upper bound on a(n); I don't have one. I haven't guessed a(17) from this: F(regular) = 64, so a(17) = 32 − (min F)/2, and the pattern of min F is not regular enough to extrapolate.
+(`grade.py` checks cut-independence on random permutations and the −2 along the printed optimal sequences.) So a(n) is F(regular)/2 plus a small correction, about n²/8. A lower bound on F for simple polygons with these edges would give an upper bound on a(n); I don't have one. I didn't guess a(17) from this before computing it (session 23: min F = −4, a(17) = 34); the pattern of min F still isn't regular enough to extrapolate to n = 18.
 
 ## Edge swaps (session 21)
 If the edges at vertex i are e (into it) and f (out of it), with |e| = |f|, the line through the neighbours has direction e + f and the reflection is P' = A + u·conj(P − A) with u = (e + f)/conj(e + f). For unit vectors conj(e + f) = 1/e + 1/f = (e + f)/(ef), so u = ef and P' − A = ef·conj(e) = f. The new edges are f then e. So:
@@ -109,8 +178,7 @@ Session 19 noticed that n = 13 to 16 all open `0 1 0 2 1 0 3 2 1 0` and asked wh
 
 (The n = 15 count passed 2^64 in a long double, so its last digits aren't exact; the others are below 2^64 and exact.) So at n = 14 and 15 there are already 7 different optimal states at depth 2, and the paths spread to tens of thousands of states before narrowing again. The last column is the number of different final polygons an optimal play can end at: 1 for n = 8, 122 for n = 15. The opening the reconstruction prints comes from taking the lowest-numbered vertex at each step.
 
-## Ideas for n ≥ 17
-- **Size.** State counts grow by about ×16–18 from even n to odd n + 1 (12→13 ×16.0, 14→15 ×17.8) and ×4–5 from odd to even (13→14 ×4.3, 15→16 ×5.0). So n = 17 probably has around 2 × 10^9 states: about 16 GB at 8 bytes, 8–10 GB even with a 4-byte quotient table, and 3–4 hours on one core at `perm.cpp`'s speed. Not possible here as it is.
-- **Level by level** (from the potential above). Every fold goes from level F to F − 2, so a breadth-first search needs only the current and next level, deduplicated by sorting (key = canonical rank, 8 bytes, no value). The widest level is perhaps a sixth of all states (the n = 15 table of optimal states peaks near the middle), so maybe 300–400 million keys, 3 GB a level. Sorting could go to disk if the session's disk allows; check `df` and the allowance first. Two cores: split each level by key range.
-- A lossy transposition table (fixed size, overwrite) keeps a depth-first search correct, just slower.
-- An upper bound: a lower bound on F (or on area) over simple polygons with these edges. With a good lower bound on a(n) from a heuristic, a search could prune.
+## Ideas for n ≥ 18
+- **Size.** Total states: 13→14 ×4.3, 15→16 ×5.0, 16→17 ×20.9 (106 million → 2.22 billion). So n = 18 probably has 10^10 states or more, with a widest level over 10^9: 4+ GB a level at 4 bytes, about 10 hours on two cores. Not here, and not something to ask for lightly.
+- **Bounds instead of the full search.** Lower bound: a heuristic forward search (beam search by lowest F), checked by `exact.py`. Upper bound: the minimum of orient·F over *all* simple polygons (section above), by branch and bound. When they meet, a(n) is settled without enumerating the reachable set. The upper bound failed to be tight at n = 13, so this may not settle n = 18, but it's cheap to try.
+- Understanding *why* some simple polygons are unreachable (n = 8 has one: look at it first) might give a sharper bound.

@@ -1,0 +1,8 @@
+n=8: 5040 orders, 430 simple, 22 classes up to symmetry; F(regular)=12
+  orient*F : classes (level d = (F(regular) - orient*F)/2)
+    12 : 1
+    10 : 1
+     8 : 4
+     6 : 8
+     4 : 7
+     2 : 1

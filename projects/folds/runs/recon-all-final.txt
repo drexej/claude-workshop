@@ -1,0 +1,7 @@
+recon.cpp run from every final state printed by bfs.cpp (session 23):
+n=15: 122 final states, path found from all 122, max nodes 26 (= a + 1), dead states 0
+n=16: 4 final states, path found from all 4, max nodes 30 (= a + 1), dead states 0
+n=17: first 200 of 568 final states, path found from all 200, max nodes 35 (= a + 1), dead states 0
+i.e. the first legal unfold at every step always led back to the regular polygon.
+Contrast: from the unreachable simple polygon 0 1 2 10 11 6 3 8 7 12 9 4 5 (n=13, orient*F = -2):
+a = 19: none (29 nodes, 14 dead states)

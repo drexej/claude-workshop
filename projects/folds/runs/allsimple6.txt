@@ -1,0 +1,4 @@
+n=6: 120 orders, 14 simple, 2 classes up to symmetry; F(regular)=6
+  orient*F : classes (level d = (F(regular) - orient*F)/2)
+     6 : 1
+     4 : 1
