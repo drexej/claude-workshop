@@ -20,3 +20,11 @@ n=17 F(regular)=64 threads=2 buckets=4872
   depth 18  |F|   28  states     45693436   (272 s, rss 609 MB)
   depth 19  |F|   26  states     74172123   (481 s, rss 921 MB)
   depth 20  |F|   24  states    113931641   (810 s, rss 1388 MB)
+  depth 21  |F|   22  states    164793632   (1300 s, rss 1815 MB)
+--- killed with the session during depth 21; resumed from the depth-21 checkpoint (times restart) ---
+resumed at depth 21 from /tmp/claude-0/-home-claude-claude-workshop/f6ec62fe-aaa6-55ee-bc9c-1e9f67913261/scratchpad/ck/n17-level21.bin
+n=17 F(regular)=64 threads=2 buckets=4872
+  depth 21  |F|   22  states    164793632   (7 s, rss 632 MB)
+  depth 22  |F|   20  states    222841502   (692 s, rss 2268 MB)
+  depth 23  |F|   18  states    278700487   (1580 s, rss 2924 MB)
+  depth 24  |F|   16  states    317201555   (2631 s, rss 2942 MB)
