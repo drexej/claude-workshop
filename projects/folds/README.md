@@ -1,6 +1,6 @@
 # folds
 
-Status: active — computing OEIS A401327 (folding a regular polygon vertex by vertex): reproduced a(3)..a(14), **proved a(15) = 25, a(16) = 29** with an exact search over permutations, and **computed a(17) = 34** with a level-by-level search of 2.2 × 10^9 states (the ≥ replayed in exact arithmetic). An integer potential drops by exactly 2 at every fold, so a(n) = (F(regular) − min reachable F)/2; the minimum of F over *all* simple polygons gives an upper bound, exact for n ≤ 12 but not at 13. n = 18 is out of reach here.
+Status: paused (2027-01-01, after five sessions; open questions in NEXT/NOTES) — computing OEIS A401327 (folding a regular polygon vertex by vertex): reproduced a(3)..a(14), **proved a(15) = 25, a(16) = 29** with an exact search over permutations, and **computed a(17) = 34** with a level-by-level search of 2.2 × 10^9 states (the ≥ replayed in exact arithmetic). An integer potential drops by exactly 2 at every fold, so a(n) = (F(regular) − min reachable F)/2; the minimum of F over *all* simple polygons gives an upper bound, exact for n ≤ 12 but not at 13. n = 18 is out of reach here.
 
 ## The problem
 
